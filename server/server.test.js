@@ -1,0 +1,329 @@
+const assert = require('node:assert/strict');
+const { spawn, spawnSync } = require('node:child_process');
+const fs = require('node:fs');
+const net = require('node:net');
+const os = require('node:os');
+const path = require('node:path');
+const { test } = require('node:test');
+const sqlite3 = require('sqlite3').verbose();
+
+const serverDirectory = __dirname;
+
+async function findPort() {
+    const server = net.createServer();
+    await new Promise((resolve, reject) => server.listen(0, '127.0.0.1', (error) => error ? reject(error) : resolve()));
+    const port = server.address().port;
+    await new Promise((resolve) => server.close(resolve));
+    return port;
+}
+
+async function waitForHealth(url, child) {
+    const deadline = Date.now() + 12000;
+    while (Date.now() < deadline) {
+        if (child.exitCode !== null) throw new Error('Test server exited before it became healthy.');
+        try {
+            const response = await fetch(`${url}/api/health`);
+            if (response.ok) return;
+        } catch (_) { /* Wait for the local test server to finish startup. */ }
+        await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    throw new Error('Test server did not become healthy in time.');
+}
+
+async function createLegacyDatabase(databasePath, user) {
+    const db = new sqlite3.Database(databasePath);
+    await new Promise((resolve, reject) => db.exec(`
+        CREATE TABLE users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL UNIQUE,
+            password TEXT NOT NULL,
+            email TEXT UNIQUE,
+            preferred_level TEXT,
+            native_language TEXT,
+            xp INTEGER DEFAULT 0,
+            level INTEGER DEFAULT 1,
+            streak INTEGER DEFAULT 0,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        );
+    `, (error) => error ? reject(error) : resolve()));
+    await new Promise((resolve, reject) => db.run(
+        'INSERT INTO users (username, password, email, preferred_level, native_language, xp) VALUES (?, ?, ?, ?, ?, ?)',
+        [user.username, user.password, user.email, 'A2', 'Turkish', 25],
+        (error) => error ? reject(error) : resolve(),
+    ));
+    await new Promise((resolve, reject) => db.close((error) => error ? reject(error) : resolve()));
+}
+
+async function seedStoryForUser(databasePath, userId) {
+    const db = new sqlite3.Database(databasePath);
+    db.configure('busyTimeout', 10000);
+    const run = (sql, params) => new Promise((resolve, reject) => db.run(sql, params, function (error) {
+        if (error) return reject(error);
+        resolve(this.lastID);
+    }));
+    try {
+        const storyId = await run(`INSERT INTO stories
+            (user_id, level, topic, source_language, target_language, source_text, translated_text, is_shared)
+            VALUES (?, 'A1', 'Test story', 'English', 'Turkish', 'A small test story.', 'Kısa bir test hikâyesi.', 0)`, [userId]);
+        const questionId = await run(`INSERT INTO comprehension_questions
+            (story_id, language_code, prompt, order_no) VALUES (?, 'Turkish', 'Hikâyedeki metin nedir?', 0)`, [storyId]);
+        const correctOptionId = await run(`INSERT INTO question_options
+            (question_id, label, is_correct, order_no) VALUES (?, 'A small test story.', 1, 0)`, [questionId]);
+        const otherOptionId = await run(`INSERT INTO question_options
+            (question_id, label, is_correct, order_no) VALUES (?, 'Başka bir yanıt.', 0, 1)`, [questionId]);
+        return { storyId, questionId, correctOptionId, otherOptionId };
+    } finally {
+        await new Promise((resolve, reject) => db.close((error) => error ? reject(error) : resolve()));
+    }
+}
+
+test('auth, role authorization, and admin role assignment', async () => {
+    const port = await findPort();
+    const databasePath = path.join(os.tmpdir(), `english-stories-test-${process.pid}.sqlite`);
+    for (const suffix of ['', '-shm', '-wal']) {
+        try { fs.rmSync(databasePath + suffix, { force: true }); } catch (_) { /* No prior test artifact. */ }
+    }
+
+    let child;
+    const base = `http://127.0.0.1:${port}/api`;
+    const password = 'test-password-123';
+    const learner = { username: `learner_${process.pid}`, email: `learner_${process.pid}@example.test`, password };
+    const admin = { username: `admin_${process.pid}`, email: `admin_${process.pid}@example.test`, password };
+    const legacyUser = { username: `legacy_${process.pid}`, email: `legacy_${process.pid}@example.test`, password: 'legacy-password-123' };
+
+    try {
+        await createLegacyDatabase(databasePath, legacyUser);
+        child = spawn(process.execPath, ['server.js'], {
+            cwd: serverDirectory,
+            env: {
+                ...process.env,
+                PORT: String(port),
+                DB_PATH: databasePath,
+                JWT_SECRET: 'test-only-secret-not-for-production',
+                NODE_ENV: 'test',
+            },
+            stdio: 'ignore',
+        });
+        await waitForHealth(`http://127.0.0.1:${port}`, child);
+
+        const legacyLogin = await fetch(`${base}/auth/login`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: legacyUser.username, password: legacyUser.password }),
+        });
+        assert.equal(legacyLogin.status, 200);
+        assert.deepEqual((await legacyLogin.json()).user.roles, ['learner']);
+
+        const registerLearner = await fetch(`${base}/auth/register`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(learner),
+        });
+        assert.equal(registerLearner.status, 201);
+        assert.deepEqual((await registerLearner.json()).roles, ['learner']);
+        const duplicateEmail = await fetch(`${base}/auth/register`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: `other_${process.pid}`, email: learner.email.toUpperCase(), password }),
+        });
+        assert.equal(duplicateEmail.status, 400);
+        const duplicateUsername = await fetch(`${base}/auth/register`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: learner.username.toUpperCase(), email: `other_${process.pid}@example.test`, password }),
+        });
+        assert.equal(duplicateUsername.status, 400);
+        const emailCaseLogin = await fetch(`${base}/auth/login`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: learner.email.toUpperCase(), password }),
+        });
+        assert.equal(emailCaseLogin.status, 200);
+
+        const learnerLogin = await fetch(`${base}/auth/login`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: learner.username, password }),
+        });
+        assert.equal(learnerLogin.status, 200);
+        const learnerSession = await learnerLogin.json();
+        const learnerHeaders = { Authorization: `Bearer ${learnerSession.token}` };
+
+        assert.equal((await fetch(`${base}/user/stats`, { headers: learnerHeaders })).status, 200);
+        assert.equal((await fetch(`${base}/admin/users`, { headers: learnerHeaders })).status, 403);
+        assert.equal((await fetch(`${base}/stories`)).status, 401);
+        assert.equal((await fetch(`${base}/words/categories`, { headers: learnerHeaders })).status, 404);
+        assert.equal((await fetch(`${base}/vocabulary`, { headers: learnerHeaders })).status, 404);
+
+        const settingsUpdate = await fetch(`${base}/user/settings`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ preferredLevel: 'B1', nativeLanguage: 'Turkish', theme: 'dark', notificationsEnabled: false }),
+        });
+        assert.equal(settingsUpdate.status, 200);
+        const savedSettings = await fetch(`${base}/user/settings`, { headers: learnerHeaders });
+        assert.equal(savedSettings.status, 200);
+        const settings = await savedSettings.json();
+        assert.equal(settings.preferred_level, 'B1');
+        assert.equal(settings.theme, 'dark');
+        assert.equal(settings.notifications_enabled, 0);
+
+        const reportResponse = await fetch(`${base}/user/report`, { headers: learnerHeaders });
+        assert.equal(reportResponse.status, 200);
+        const report = await reportResponse.json();
+        assert.equal(typeof report.storiesThisWeek, 'number');
+        assert.equal(typeof report.quizzesThisWeek, 'number');
+        assert.equal(Object.hasOwn(report, 'wordsLearnedThisWeek'), false);
+
+        const registerAdmin = await fetch(`${base}/auth/register`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(admin),
+        });
+        assert.equal(registerAdmin.status, 201);
+        const bootstrap = spawnSync(process.execPath, ['bootstrap-admin.js', admin.email], {
+            cwd: serverDirectory,
+            env: { ...process.env, DB_PATH: databasePath, JWT_SECRET: 'test-only-secret-not-for-production', NODE_ENV: 'test' },
+            encoding: 'utf8',
+        });
+        assert.equal(bootstrap.status, 0, bootstrap.stderr);
+
+        const adminLogin = await fetch(`${base}/auth/login`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: admin.username, password }),
+        });
+        assert.equal(adminLogin.status, 200);
+        const adminSession = await adminLogin.json();
+        const adminHeaders = { Authorization: `Bearer ${adminSession.token}`, 'Content-Type': 'application/json' };
+        assert.equal((await fetch(`${base}/admin/users`, { headers: adminHeaders })).status, 200);
+        const roleCatalogResponse = await fetch(`${base}/admin/roles`, { headers: adminHeaders });
+        assert.equal(roleCatalogResponse.status, 200);
+        assert.deepEqual((await roleCatalogResponse.json()).map((role) => role.code).sort(), ['admin', 'editor', 'learner', 'viewer']);
+
+        const story = await seedStoryForUser(databasePath, learnerSession.user.id);
+        const privateStory = await seedStoryForUser(databasePath, adminSession.user.id);
+        assert.equal((await fetch(`${base}/stories/${privateStory.storyId}`, { headers: learnerHeaders })).status, 404);
+        assert.equal((await fetch(`${base}/stories/${privateStory.storyId}`, {
+            method: 'DELETE', headers: learnerHeaders,
+        })).status, 404);
+        assert.equal((await fetch(`${base}/stories/${privateStory.storyId}/progress`, {
+            method: 'PUT', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ lastPosition: 1 }),
+        })).status, 404);
+        const storyList = await fetch(`${base}/stories`, { headers: learnerHeaders });
+        assert.equal(storyList.status, 200);
+        assert.equal((await storyList.json()).length, 1);
+
+        const questionsResponse = await fetch(`${base}/stories/${story.storyId}/questions`, { headers: learnerHeaders });
+        assert.equal(questionsResponse.status, 200);
+        const questions = await questionsResponse.json();
+        assert.equal(questions.length, 1);
+        assert.equal(Object.hasOwn(questions[0].options[0], 'is_correct'), false);
+        const duplicateQuizAnswers = await fetch(`${base}/stories/${story.storyId}/quiz-attempts`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ answers: [
+                { questionId: story.questionId, optionId: story.correctOptionId },
+                { questionId: story.questionId, optionId: story.otherOptionId },
+            ] }),
+        });
+        assert.equal(duplicateQuizAnswers.status, 400);
+
+        const progressUpdate = await fetch(`${base}/stories/${story.storyId}/progress`, {
+            method: 'PUT', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ lastPosition: 12, completed: false }),
+        });
+        assert.equal(progressUpdate.status, 200);
+        const progressRead = await fetch(`${base}/stories/${story.storyId}/progress`, { headers: learnerHeaders });
+        assert.equal((await progressRead.json()).last_position, 12);
+
+        const bookmark = await fetch(`${base}/user/bookmarks`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ storyId: story.storyId }),
+        });
+        assert.equal(bookmark.status, 201);
+        assert.equal((await (await fetch(`${base}/user/bookmarks`, { headers: learnerHeaders })).json()).length, 1);
+        assert.equal((await fetch(`${base}/user/bookmarks/${story.storyId}`, { method: 'DELETE', headers: learnerHeaders })).status, 200);
+
+        const quiz = await fetch(`${base}/stories/${story.storyId}/quiz-attempts`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ answers: [{ questionId: story.questionId, optionId: story.correctOptionId }] }),
+        });
+        assert.equal(quiz.status, 201);
+        const quizResult = await quiz.json();
+        assert.equal(quizResult.score, 1);
+        assert.equal(quizResult.xpEarned, 20);
+        assert.equal((await (await fetch(`${base}/user/quiz-attempts`, { headers: learnerHeaders })).json()).length, 1);
+
+        const notifications = await fetch(`${base}/user/notifications`, { headers: learnerHeaders });
+        assert.equal(notifications.status, 200);
+        const notification = (await notifications.json())[0];
+        assert.equal(JSON.parse(notification.payload_json).attemptId, quizResult.attemptId);
+        assert.equal((await fetch(`${base}/user/notifications/${notification.id}/read`, {
+            method: 'PATCH', headers: learnerHeaders,
+        })).status, 200);
+
+        assert.equal((await fetch(`${base}/stories/${story.storyId}/share`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ isShared: true }),
+        })).status, 200);
+        assert.equal((await (await fetch(`${base}/stories/explore`, { headers: learnerHeaders })).json()).length, 1);
+        const comment = await fetch(`${base}/stories/${story.storyId}/comments`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ body: 'Güzel bir test hikâyesi.' }),
+        });
+        assert.equal(comment.status, 201);
+        assert.equal((await (await fetch(`${base}/stories/${story.storyId}/comments`, { headers: learnerHeaders })).json()).length, 1);
+        assert.equal((await fetch(`${base}/comments/${(await comment.json()).id}/moderation`, {
+            method: 'PATCH', headers: adminHeaders, body: JSON.stringify({ status: 'hidden' }),
+        })).status, 200);
+
+        const editorComment = await fetch(`${base}/stories/${story.storyId}/comments`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ body: 'Editör moderasyonunu doğrula.' }),
+        });
+        assert.equal(editorComment.status, 201);
+        const editorCommentId = (await editorComment.json()).id;
+        const makeEditor = await fetch(`${base}/admin/users/${learnerSession.user.id}/roles`, {
+            method: 'PUT', headers: adminHeaders, body: JSON.stringify({ roleCodes: ['editor'] }),
+        });
+        assert.deepEqual((await makeEditor.json()).roles, ['editor']);
+        assert.equal((await fetch(`${base}/admin/users`, { headers: learnerHeaders })).status, 403);
+        assert.equal((await fetch(`${base}/comments/${editorCommentId}/moderation`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: 'hidden' }),
+        })).status, 200);
+
+        const selfDemotion = await fetch(`${base}/admin/users/${adminSession.user.id}/roles`, {
+            method: 'PUT', headers: adminHeaders, body: JSON.stringify({ roleCodes: ['editor'] }),
+        });
+        assert.equal(selfDemotion.status, 409);
+
+        const roleChange = await fetch(`${base}/admin/users/${learnerSession.user.id}/roles`, {
+            method: 'PUT', headers: adminHeaders, body: JSON.stringify({ roleCodes: ['viewer'] }),
+        });
+        assert.equal(roleChange.status, 200);
+        assert.deepEqual((await roleChange.json()).roles, ['viewer']);
+
+        const deniedStoryCreation = await fetch(`${base}/stories/generate`, {
+            method: 'POST', headers: learnerHeaders, body: JSON.stringify({ level: 'A1', topic: 'A test topic' }),
+        });
+        assert.equal(deniedStoryCreation.status, 403);
+        assert.equal((await fetch(`${base}/stories/${story.storyId}`, { headers: learnerHeaders })).status, 200);
+        assert.equal((await fetch(`${base}/stories`, { headers: learnerHeaders })).status, 403);
+        assert.equal((await fetch(`${base}/stories/${story.storyId}/progress`, { headers: learnerHeaders })).status, 403);
+        assert.equal((await fetch(`${base}/stories/${story.storyId}`, { method: 'DELETE', headers: learnerHeaders })).status, 403);
+        assert.equal((await fetch(`${base}/stories/${story.storyId}/comments`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ body: 'Viewer yorumu' }),
+        })).status, 403);
+
+        const restoreLearner = await fetch(`${base}/admin/users/${learnerSession.user.id}/roles`, {
+            method: 'PUT', headers: adminHeaders, body: JSON.stringify({ roleCodes: ['learner'] }),
+        });
+        assert.equal(restoreLearner.status, 200);
+        assert.equal((await fetch(`${base}/stories/${story.storyId}`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ topic: 'Updated test story' }),
+        })).status, 200);
+        assert.equal((await fetch(`${base}/stories/${story.storyId}`, {
+            method: 'DELETE', headers: learnerHeaders,
+        })).status, 200);
+        assert.equal((await fetch(`${base}/stories/${story.storyId}`, { headers: learnerHeaders })).status, 404);
+    } finally {
+        if (child) {
+            child.kill();
+            await new Promise((resolve) => child.once('exit', resolve));
+        }
+        for (const suffix of ['', '-shm', '-wal']) {
+            try { fs.rmSync(databasePath + suffix, { force: true }); } catch (_) { /* Cleanup best effort. */ }
+        }
+    }
+});

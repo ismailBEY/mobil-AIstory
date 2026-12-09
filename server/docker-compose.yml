@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the deployment environment}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY in the deployment environment}
+      DB_PATH: /data/stories.sqlite
+    ports:
+      - "5000:5000"
+    volumes:
+      - stories-data:/data
+
+volumes:
+  stories-data:

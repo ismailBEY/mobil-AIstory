@@ -1,0 +1,32 @@
+# Fonksiyonel Gereksinimler
+
+## Kapsam ve aktörler
+
+Öğrenci kendi hikâyelerini üretir, okur, test çözer ve ilerlemesini takip eder. İzleyici herkese açık içerikleri görüntüler. Editör topluluk yorumlarını yönetir. Yönetici kullanıcı ve rol atamalarını yapar. Kelime kartı ve cümle yapısı/gramer kategori modülleri ürün akışında yer almaz.
+
+## İş akışları
+
+1. Hesap oluşturma: kullanıcı adı, e-posta ve parola doğrulanır; parola hash'lenir; yeni hesaba `learner` rolü verilir.
+2. Oturum: giriş JWT alır; mobil istemci güvenli depoya yazar; açılışta `/api/auth/me` ile doğrular; çıkışta siler.
+3. Hikâye: öğrenci CEFR seviyesi, konu ve dil çiftini seçer; sunucu AI sağlayıcısından içerik ve anlama testi üretir; hikâyeyi ve çevirileri saklar.
+4. Okuma: kullanıcı sahip olduğu veya paylaşılan hikâyeyi açar; okuma imlecini kaydeder ve daha sonra devam eder.
+5. Test: uygulama soru ve seçenekleri alır; cevap anahtarını almaz; cevapları gönderir; sunucu puan, deneme geçmişi ve XP'yi hesaplar.
+6. Topluluk: sahip kullanıcı paylaşımı açıp kapatır; diğer kullanıcılar paylaşılan hikâyeyi okuyup yorum yazar; editör/admin görünür yorumları gizleyebilir.
+7. Hesap: kullanıcı profilini ve tercihlerini günceller; rapor, bildirim, lider tablosu ve kendi hikâye kitaplığını görür.
+8. Yönetim: admin kullanıcıları arar ve dört tanımlı rolden birini atar; rol/izin denetimi her API çağrısında sunucuda yapılır.
+
+## İş kuralları ve hata davranışları
+
+- Kullanıcı adı 3–32, parola 6–128 karakter; e-posta biçimi geçerli olmalıdır.
+- Hikâye konusu en çok 160 karakter; yorum 1–2000 karakterdir.
+- Gizli hikâyeye sahip olmayan kullanıcı 404 alır; izni olmayan işlemler 403, oturumsuz istekler 401 alır.
+- Ağ beklerken yükleniyor, hata olduğunda yeniden dene, içerik yoksa boş durum ve işlem tamamlanınca başarı bildirimi gösterilir.
+- AI anahtarı ve JWT gizlisi mobil uygulamaya konmaz; yalnızca backend ortamında tutulur.
+
+## CRUD ve veri sahibi
+
+Hikâye oluşturma AI üretim endpoint'iyle, okuma/listeleme sahiplik filtresiyle, konu güncelleme PATCH ile ve silme DELETE ile yapılır. Yorum oluşturma/listeleme/gizleme, yer imi ekleme/listeleme/silme, okuma ilerlemesi ekleme/güncelleme, kullanıcı profil/ayar güncelleme ve rol atama ayrı online API işlemleridir. Merkezi SQLite veritabanı backend diskinde kalıcı volume ile saklanır.
+
+## Tamamlanma durumu
+
+Mobil akışların 21 rotası ve backend iş akışlarının kodu vardır. Android debug APK, kayıt ekranı widget testi, backend auth/RBAC/ayar/rapor testi geçmiştir. Gerçek bulut HTTPS adresi ve mağaza yayını bu yerel geliştirme ortamından henüz yapılmamıştır.
