@@ -1,52 +1,73 @@
-# Bildirim modülü
+# Bildirimler modülü
 
 ## Amaç ve kapsam
 
-Hikâye üretimi ve test tamamlanması gibi öğrenme olaylarını kullanıcının takip etmesini sağlar. Uygulama içi bildirimler listelenir ve okundu olarak işaretlenir.
+Uygulama içi öğrenme bildirimlerini listele ve okundu işaretle. Cihaz push bildirimi veya Firebase kurulumu bu göreve dahil değildir.
+
+## Referanslar ve bağlam
+
+docs/modules/notification.md, lib/src/screens/account_screens.dart, docs/06-api-contracts.md, server/server.js. Görev promptu ilgili numaralı dosyadadır.
 
 ## Veri modelleri ve ilişkiler
 
-`notifications` tablosunda `id`, `user_id`, `type`, `payload_json`, `read_at`, `created_at` bulunur. `user_id`, `users.id` ile ilişkilidir. `read_at` boşsa bildirim okunmamıştır.
-
-Alanların tam tanımları [veri modeli belgesinde](../03-database-design.md) bulunur.
+notifications id,user_id,type,payload_json,read_at,created_at alanlarını taşır. read_at null ise okunmamış kabul edilir. payload_json metnindeki message varsa onu göster; type story_generated veya quiz_completed olabilir.
 
 ## Ekranlar ve kullanıcı akışları
 
-1. Profil üzerinden `/notifications` açılır.
-2. Liste yüklenir ve okunmamış kayıtlar farklı simgeyle gösterilir.
-3. Kullanıcı Okundu düğmesine dokunur. Başarılı yanıtta satır güncellenir.
-4. Liste aşağı çekilerek yenilenir.
+Profil > Bildirimler ile /notifications açılır. Satırda okunmamış için aktif zil, okunmuş için boş zil, mesaj ve tarih yer alır. Yalnızca okunmamış satırda Okundu düğmesi göster. Liste aşağı çekilerek yenilenir. Boş durumda Yeni bildirimin yok ve Öğrenme etkinliklerinle ilgili bildirimler burada görünür. metinlerini kullan.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Bildirim satırı ayrıntıları
+- Okunmamış kayıtta notifications_active_outlined, okunmuşta notifications_none kullan. Başlıkta mesaj, alt satırda created_at göster.
+- payload_json örneği {"message":"Hikâyen hazır","storyId":12} metin olarak gelebilir. JSON ayrıştırılamıyorsa type üzerinden varsayılan mesaj seç.
+- Okundu düğmesine basınca PATCH gönder. Başarıda read_at doldur, düğmeyi kaldır. Hata halinde satır değişmesin.
+
+### Ekran sözleşmesi
+- Bildirimler başlığının altında her satırda zil simgesi, mesaj ve oluşturulma zamanı görünür. Okunmamış satırda Okundu düğmesi vardır.
+- payload_json içindeki message metin ise onu göster. Ayrıştırma başarısızsa type değerinden varsayılan mesaj seç.
+- Örnek story_generated ve boş payload için Yeni hikâyen hazır. göster. Başarılı işaretlemede read_at doldurulur ve düğme kaldırılır.
+
+## İş kuralları
+
+Sadece oturum sahibinin kayıtlarını göster. Başarılı okundu işleminden sonra read_at güncellenir ve düğme kaldırılır. payload mesajı yoksa story_generated için Yeni hikâyen hazır., quiz_completed için Anlama testi tamamlandı., diğerleri için genel öğrenme mesajı kullan.
 
 ## API ve veri iletişimi
 
-`GET /api/user/notifications` kullanıcının bildirim dizisini döndürür. `PATCH /api/user/notifications/:id/read` sonucu `id` ve `read` alanlarını içerir.
+GET /api/user/notifications bildirim dizisini döndürür. PATCH /api/user/notifications/12/read ilgili kaydı okundu olarak işaretler. İstek gövdesi gerekmez.
 
-## İş kuralları ve erişim
+### undefined
 
-Kayıtlar oturum kullanıcısına göre filtrelenir. Bilinmeyen türde veya geçersiz JSON içeriğinde anlaşılır varsayılan metin gösterilir. Anlık cihaz bildirimi bu modülün kapsamına girmez.
+## Roller ve erişim
 
-## Doğrulama ve ekran durumları
+learner/admin kişisel bildirim ekranını açar. Kayıtlar oturum sahibine aittir.
 
-Yüklemede bekleme, boş listede açıklama, bağlantı hatasında yeniden deneme gösterilir. Okundu isteği başarısızsa hata mesajı gösterilir ve satır okunmuş gibi değiştirilmez.
+## Doğrulama ve hata davranışı
+
+Yüklemede LoadingPanel, başarısız listede ErrorPanel ve Tekrar dene göster. Geçersiz JSON için genel tür mesajına dön. Okundu isteği başarısızsa satırı değiştirme ve SnackBar göster.
 
 ## Modüller arası ilişkiler
 
-Hikâye üretimi ve test tamamlama bildirim oluşturur. Profil ekranı bildirimlere bağlantı verir.
+Hikâye üretimi ve test tamamlama olayları bildirim üretir. Kullanıcı ayarları bildirim tercihini taşır.
 
 ## Mimari ve kodlama kuralları
 
-`NotificationsScreen` Dio üzerinden veri alır. JSON ayrıştırması hata durumunu ele alır. `ScreenFrame`, `LoadingPanel`, `ErrorPanel` ve `EmptyPanel` kullanılır.
+NotificationsScreen account_screens.dart içinde Dio, RefreshIndicator ve ortak durum bileşenlerini kullanır. JSON ayrıştırmasını başarısız içerikte listeyi bozmayacak biçimde yap.
 
-## Test senaryoları ve kabul ölçütleri
+## Test senaryoları
 
-1. Yeni hesapta boş durum görünür.
-2. Hikâye üretildikten sonra bildirim listelenir.
-3. Okundu işlemi sonrası satır ve yeniden yüklenen kayıt güncellenir.
-4. Başka kullanıcıya ait kayıt değişmez.
-5. Bozuk JSON varsayılan metinle gösterilir.
+Boş liste → boş panel. story_generated ve boş payload → hazır mesajı. Okundu → zil değişir ve tekrar yüklemede okunmuş kalır. İstek hatası → düğme ve okunmamış durum korunur.
 
-Bu senaryolar beklenen davranışı tanımlar. Çalıştırılmış doğrulamalar için [test planına](../08-test-plan.md) ve [PDD geliştirme kaydına](../11-pdd-execution-log.md) bakın.
+## Kabul ölçütleri
 
-## İlgili görev promptu
+Mesaj seçimi ve simgeler doğru; okundu durumu başarılı yanıttan sonra değişir; yenileme ve hata durumları çalışır.
 
-[Bildirim görev promptu](../prompts/08-notification.md) bu gereksinimleri geliştirme adımlarına bağlar. [API sözleşmesi](../06-api-contracts.md) ve [ekran envanteri](../04-screen-inventory.md) ortak ayrıntıları içerir.
+## Uygulama talimatı
+
+Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya veri modeli ekleme. Önce mevcut davranışı tanımla, ardından uygulanacak değişiklikleri ve doğrulamayı sırala.
+
+## İzlenebilirlik kaydı
+
+Görev 08 / Bildirimler. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
+
+[Görev promptu](../prompts/08-notification.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)

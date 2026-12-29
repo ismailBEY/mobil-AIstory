@@ -1,57 +1,85 @@
 # Hikâye öğrenme görev promptu
 
+Yeni üretimlerde 12–15 tam cümle iste. Beş soruyu ayrıntı, olay sırası, karakter motivasyonu, çıkarım ve ana fikir üzerine kur. Her soruda dört farklı seçenek ve tek doğru yanıt olsun.
+
 ## Amaç ve kapsam
 
-Hikâye üretimi, çift dilli okuma, anlama testi ve kitaplık akışlarını geliştir.
+Seviye ve dil seçimiyle hikâye üret, çift dilli okuyucuyu, okuma konumu kaydını, yer imi eklemeyi ve anlama testini oluştur. Kitaplık ve topluluk ekranlarını kendi modüllerinde tut.
 
 ## Referanslar ve bağlam
 
-docs/modules/story-learning.md, docs/modules/library.md, docs/modules/community-discovery.md, docs/03-database-design.md, docs/04-screen-inventory.md, docs/06-api-contracts.md, server/storyService.js
+docs/modules/story-learning.md, docs/03-database-design.md, docs/06-api-contracts.md, lib/src/screens/learning_screens.dart, server/storyService.js, server/server.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
-stories kullanıcıya bağlıdır. story_translations, comprehension_questions ve question_options hikâyeyi temsil eder. quiz_attempts, quiz_answers, reading_progress, bookmarks ve xp_transactions kullanıcı etkinliklerini tutar.
+stories kaydı id,user_id,level,topic,source_language,target_language,source_text,translated_text,structured_content,is_shared,created_at taşır. structured_content title ve sentences kaynak/hedef çiftlerini içerir. comprehension_questions id,story_id,prompt; seçenekler id,question_id,label taşır. reading_progress last_position,completed_at; quiz_attempts score,total_questions,completed_at; quiz_answers question_id,option_id; xp_transactions amount alanını tutar.
 
 ## Ekranlar ve kullanıcı akışları
 
-/stories/generate formu seviyeyi, konuyu ve dilleri alır. Üretim sonucu okuyucuya açılır. /stories/:id/quiz ve /stories/:id/result test akışını, /library kayıtları sunar.
+/stories/generate başlığı Hikâye üret. 20 padding ile açıklama, İngilizce seviyesi A1/A2/B1/B2/C1, Hikâye konusu (160 sınırı, Örn. İstanbul’da kaybolan bir kedi), Hikâye dili ve Çeviri dili seçimleri yer alır. Varsayılanlar A1, English, Turkish. Kaynak seçenekleri English,Spanish,French,German,Italian; hedef Turkish,English,Spanish,French,German. Hikâye oluştur düğmesi /stories/generating ekranını açar. Bekleme metni Yapay zekâ hikâyeni hazırlıyor… olsun. Başarıda /stories/:id/read açılır.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Okuma ve test ekranlarının ayrıntıları
+- Okuyucuda üstte hikâye başlığı, altında seviye ve English → Turkish benzeri çipler bulunur. Kaynak metin 18 dp ve 1.65 satır yüksekliği, çeviri 17 dp ve #526159 renktir. Araya ayırıcı koy.
+- Sağ üstte Kitaplığa ekle simgesi bulunur. Altta Anlama testine geç ve Okuma konumunu kaydet yer alır. Konum kaydı scroll offset değerini tam sayıya yuvarlar.
+- Quiz her soruyu ayrı kartta ve seçenekleri tek seçimli radyo satırlarında gösterir. Testi tamamla tüm sorular yanıtlanınca gönderir. Sonuç ekranında 72 dp yeşil kupa, score / total, %percent doğru ve +xpEarned XP göster; Tekrar dene ve Ana sayfaya dön düğmeleri ekle.
+
+### Ekran sözleşmesi
+- Üretim formunda açıklama, seviye, konu, kaynak dil, çeviri dili ve Hikâye oluştur düğmesi sıralanır. Konu alanı 160 karakterle sınırlıdır.
+- Üretim ekranı ortada ilerleme göstergesi ve Yapay zekâ hikâyeni hazırlıyor… metni sunar. Hata durumunda bulut simgesi ve Tekrar dene düğmesi göster.
+- Okuyucu başlığı structured_content.title veya topic değeridir. Seviye ve dil çiplerinden sonra kaynak metin, ayırıcı, çeviri ve öğrenme eylemleri gelir. Yer imi ikonu üst çubuktadır.
+- Testte her soru ayrı kartta, seçenekler tek seçimli radyo satırlarında yer alır. Testi tamamla düğmesi gönderim sırasında bekler.
+- Sonuçta 72 boyutlu yeşil kupa, score / total, %percent doğru · +xpEarned XP, Tekrar dene ve Ana sayfaya dön göster.
+### Örnek veri
+Soru: [{"id":31,"question":"Kedi neredeydi?","language":"Turkish","options":[{"id":41,"label":"Parkta"},{"id":42,"label":"Evde"}]}]. Bu örnek iki seçenekle kısaltılmıştır. Seçim {"answers":[{"questionId":31,"optionId":41}]} biçiminde gider. Sonuç {"attemptId":9,"score":1,"total":1,"percent":100,"xpEarned":20} biçiminde gösterilir.
+### Geçiş ve kayıt
+Okuma konumu kaydı lastPosition tam sayı ve completed boolean içerir. Geri yüklenen konumu mevcut kaydırma sınırına kırp. Üretim yanıtındaki hikâyeyi sonraki ekrana aktar, kimlikle doğrudan açılışta yeniden yükle.
 
 ## İş kuralları
 
-Seviye A1–C1, konu 1–160 karakter olmalıdır. Kaynak ve hedef dil farklı seçilir. Puan ve XP sunucuda hesaplanır. Kelime kartı ve cümle yapısı kategorileri eklenmez.
+Konu trim sonrası 1–160 karakter, seviye A1–C1 listesinden ve diller farklı olmalı. Ollama çıktısı yaklaşık 100–150 kelimelik metin, hedef dil çevirisi ve hedef dilde 5 soru, soru başına 4 seçenek ve tek doğru cevap içersin. `info.summary` kısa özet, `info.keyPoints` üç öğrenme maddesi içerir. Okuyucuda çevirinin altında Hikâye hakkında kartını göster. Eski kayıtlarda bilgi yoksa kartı gizle. Okuyucu başlık için structured_content.title, yoksa topic kullanır. Okuma konumunu kaydet kaydırma offset değerini yuvarlar; Anlama testine geç önce completed=true kaydeder.
 
 ## API ve veri iletişimi
 
-POST /api/stories/generate level, topic, sourceLanguage, targetLanguage alır. GET /api/stories ve GET /api/stories/:id içerik sağlar. Sorular, test denemeleri, ilerleme ve yer imleri için docs/06-api-contracts.md uçlarını kullan.
+POST /api/stories/generate {level:"A2",topic:"A lost cat",sourceLanguage:"English",targetLanguage:"Turkish"} hikâye kaydı döndürür. GET /api/stories/:id ayrıntı, GET /api/stories/:id/questions id,question,options:[{id,label}] döndürür. PUT /api/stories/:id/progress {lastPosition:120,completed:false}; GET aynı yol last_position döndürür. POST /api/stories/:id/quiz-attempts {answers:[{questionId:1,optionId:4}]}; POST /api/user/bookmarks {storyId:12}.
+
+### Örnek sözleşme ve geçiş
+- Soru yanıtı [{"id":31,"question":"Kedi neredeydi?","language":"Turkish","options":[{"id":41,"label":"Parkta"}]}] biçimindedir. Örnek kısaltılmıştır, üretilen soruda dört seçenek istenir.
+- Gönderim {"answers":[{"questionId":31,"optionId":41}]} biçimindedir. Sonuç örneği {"attemptId":9,"score":2,"total":3,"percent":67,"xpEarned":13}.
+- Üretim başarı yanıtında id ve source_text, translated_text, structured_content bulunur. GET ilerleme last_position verir, PUT lastPosition ve completed gönderir. Kaynak ve hedef aynıysa sunucu 400 döndürür. Üretim hatasında aynı form isteğiyle yeniden deneme sun.
 
 ## Roller ve erişim
 
-Üretim story:create, test quiz:submit, ilerleme progress:manage:own ister. Özel hikâyeler sahibine, açık hikâyeler izinli okuyuculara sunulur.
+learner/admin üretim, test ve kişisel ilerleme kontrollerini görür. Özel hikâyeyi sahibi okur, paylaşılan hikâyeyi izinli kullanıcılar okur. viewer/editor okuyucuda test ve konum kontrollerini görmez. Soru yanıtında doğru seçenek bilgisi yer almaz.
 
 ## Doğrulama ve hata davranışı
 
-Geçersiz konu ve dil çiftini formda göster. Üretim beklemesinde yükleniyor ve zaman aşımında yeniden deneme sun. Cevap anahtarını soru yanıtında gösterme.
+Boş konuda Bir konu gir. mesajı göster. Üretim hatasında ErrorPanel ve aynı istekle Tekrar dene sun. Okuyucu yükleme hatasını yeniden dene ile göster. Konum kaydı başarısızsa mesaj ver. Testte tüm sorular yanıtlanmadan Devam etmeden önce her soruyu yanıtla. mesajı göster. Gönderim sırasında butonu kilitle.
 
 ## Modüller arası ilişkiler
 
-Bildirim, raporlama ve ana sayfa üretim ve test sonuçlarını kullanır. Keşif paylaşılan hikâyeleri gösterir.
+Başarılı üretim kitaplıkta görünür ve bildirim oluşturabilir. Test sonucu XP ve raporu etkiler. Paylaşılmış hikâye okuyucu verisini keşif kullanır.
 
 ## Mimari ve kodlama kuralları
 
-Flutter ekranlarını mevcut Dio ve Riverpod düzenine bağla. Üretim verisini sunucuda doğrula. Veritabanı işlemlerinde tutarlılığı koru.
+StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen learning_screens.dart içinde yer alır. Üretimi ekran başına bir kez başlat. Dio istekleri ve GoRouter extra haritasını kullan; doğrudan id ile açılışta ayrıntıyı yükle. ScrollController ve metin controller nesnelerini dispose et. AI üretimini server/storyService.js üzerinden sunucuda yürüt.
 
 ## Test senaryoları
 
-Geçerli konu → hikâye ve çeviri. Geçersiz seviye → 400. Test gönderimi → sunucuda puan. İlerleme kaydı → yeniden açılışta konum.
+A2 ve farklı dillerle üret → okuyucu. Boş konu veya aynı diller → doğrulama hatası. Üretim hatası → tekrar dene. Konumu kaydet ve yeniden aç → konum geri gelir. Eksik cevap → gönderim yok. Tam cevap → /stories/:id/result ve sunucu puanı. Yer imi → başarı mesajı.
 
 ## Kabul ölçütleri
 
-Okuyucu ve test sonuçları kayıtlarla eşleşir. Özel içerik erişimi sahiplik koşuluna uyar.
+Form seçenekleri ve varsayılanlar eşleşir; üretim tek istekle başlar; okuyucu, ilerleme ve test akışı çalışır; puan sunucu sonucundan gösterilir.
 
 ## Uygulama talimatı
 
-İlgili kaynakları incele, görevi mevcut yapı içinde uygula, değişiklikleri gözden geçir ve ilgili doğrulamaları çalıştır. Sonuçları belgelere yansıt.
+1. Bu dosyayı ve belirtilen kaynakları oku. Mevcut uygulama ile tanımı karşılaştır, belirsizliği kaydet.
+2. Yalnızca bu görevin kapsamını uygula. Ekran metinlerini, alan adlarını, rota ve yanıt biçimlerini koru.
+3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
+4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
 ## İzlenebilirlik kaydı
 
-Gereksinim, görev dosyası, değişen kod ve gerçekleşen doğrulamaları docs/07-pdd-traceability.md ve docs/11-pdd-execution-log.md ile ilişkilendir. Bekleyen işleri belirt.
+Görev 07 / Hikâye öğrenme. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

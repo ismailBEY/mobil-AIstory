@@ -1,5 +1,19 @@
 # Test Planı
 
+## Flutter otomatik kapsamı — 2026-12-29
+
+`test/auth_screen_test.dart` ve `test/learning_views_test.dart` toplam 11 widget testi içerir. Bu oturumda `flutter test --no-pub --reporter expanded` ve `flutter analyze --no-pub` başarılı oldu. Windows üzerinde proje geçici ASCII sürücü yolundan çalıştırıldı.
+
+- Kayıt formunda zorunlu alan uyarıları.
+- Hikâye formunda boş konu uyarısı.
+- Kitaplık boş durumu, konu/seviye filtresi, paylaşım yanıtı ve silme iptali.
+- Keşif boş durumu ve bağlantı hatası.
+- Quiz eksik cevapta gönderimin engellenmesi.
+- Rapor etiketi, XP ve son test gösterimi.
+- Bildirim boş durumu, geçersiz JSON için varsayılan mesaj ve okundu işlemi.
+
+Yeni testler kontrollü Dio yanıtları kullanır. Gerçek Gemini çağrısı, canlı cihazda gezinme, tüm rotaların uçtan uca testi ve mağaza derlemesi bu çalışmanın kapsamına girmedi.
+
 ## Backend unit/integration
 
 - Register valid/invalid; username ve e-posta benzersizliği; password hash doğrulaması
@@ -44,5 +58,12 @@
 - `flutter test`: 1 kayıt ekranı widget testi geçti.
 - `node --check` ve `npm test`: geçici SQLite üzerinde legacy parola migration'ı, auth, dört rol, rol izinleri, hesap ayarları, rapor, quiz cevabı/puanı/XP, ilerleme, yer imi, paylaşım, yorum moderasyonu ve sahiplik denetimleri geçti.
 - `flutter build apk --debug`: APK oluşturuldu.
-- `adb devices`: şu anda bağlı emulator/cihaz yok; son APK için canlı cihaz kabul testi bu oturumda çalıştırılmadı.
+- `adb devices`: 2026-12-09 oturumunda bağlı emülatör/cihaz yoktu; son APK için canlı cihaz kabul testi o oturumda çalıştırılmadı.
 - Staging API smoke, bulut HTTPS deploy, GitHub Actions run ve iOS build: henüz çalıştırılmadı; bunlar host/cihaz/GitHub hesabı veya secrets gerektirir.
+
+## Gemini ve Android doğrulama kaydı — 2026-12-29
+
+- Önceki çalışma bağlamında Gemini ile hikâye üretimi ve Android emülatöründe girişin başarılı olduğu bildirilmişti. Bu bildirim için bağımsız, zaman damgalı başarı çıktısı mevcut belgelerde bulunamadı.
+- Bu oturumda yerel `/api/health` yanıtı `{"status":"ok"}` oldu. Docker servisinin sağlıklı olduğu ve `emulator-5554` cihazının bağlı olduğu gözlendi. English Stories uygulaması emülatörde kurulu göründü.
+- Konteyner kayıtlarında iki üretim isteği başlangıcı ve eşleşen üretim hata kaydı olmaması görüldü. Yerel veritabanında iki hikâye kaydı bulundu. Bu gözlemler tek başına Gemini yanıtının başarıyla döndüğünü kanıtlamaz.
+- Bu oturumda yeni Gemini isteği gönderilmedi ve emülatörde giriş akışı yeniden yürütülmedi. Güncel APK ile uçtan uca başarıyı doğrulamak için kayıtlı bir test hesabıyla giriş, hikâye üretimi ve okuyucuya geçiş gözlenmelidir.

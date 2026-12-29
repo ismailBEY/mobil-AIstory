@@ -15,6 +15,32 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 
 ## Henüz dış ortama bağlı adımlar
 
+## PDD belgelerinin yeniden üretim için ayrıntılandırılması
+
+- 13 görev promptu ve 9 modül belgesi ortak 14 başlık altında yeniden düzenlendi. Ekran sırası, varsayılan değerler, rota geçişleri, veri alanları, örnek istekler ve kabul senaryoları eklendi.
+- Kitaplık ve topluluk görevleri hikâye üretiminden ayrı tanımlandı. Raporlama belgesinde son yedi gündeki oluşturulan hikâye sayımı ile mevcut ekran etiketi arasındaki fark kaydedildi. Etiketin kodda düzeltilmesi ayrı iş olarak bekliyor.
+- Bu çalışma belge düzenlemesidir. Uygulama kodu değiştirilmedi ve sıfırdan yeniden üretim denemesi yapılmadı. Görsel benzerlik ve işlev eşdeğerliği için bağımsız bir üretim ve karşılaştırma gerekir.
+
+## Rapor etiketi düzeltmesi
+
+- `/activity` ekranındaki etiket “Bu hafta oluşturulan hikâye” olarak değiştirildi. Sunucunun rapor önerisi de oluşturma hedefini ifade ediyor.
+- `storiesThisWeek` hesabı değişmedi. Son yedi gündeki kişisel hikâye oluşturma kayıtlarını saymaya devam ediyor.
+- `node --check server/server.js` ve ASCII sürücü yolu üzerinden `flutter analyze --no-pub` başarılı. İlk analiz Unicode yolunda analiz sunucusu hatası verdi, ASCII yoldaki tekrar başarılı oldu. Canlı ekran doğrulaması yapılmadı.
+
+## Gemini ve Android doğrulama kayıtlarının güncellenmesi
+
+- Önceki Gemini üretimi ve emülatör giriş başarısı bildirimi ile bu oturumun gözlemleri `08-test-plan.md` içinde ayrı kaydedildi.
+- Yerel API sağlık yanıtı başarılıydı. Android emülatörü bağlı, uygulama kurulu ve konteynerde iki üretim isteği başlangıç kaydı vardı. Yeni üretim veya giriş işlemi yapılmadı.
+- Güncel uçtan uca başarı için ekran ve sonuç kanıtı bekleniyor. Bu kayıt tam cihaz kabul testi anlamına gelmez.
+
+## Flutter otomatik test kapsamının genişletilmesi
+
+- `test/learning_views_test.dart` eklendi. On yeni widget testi kontrollü API yanıtlarıyla çalışır.
+- Toplam 11 test `flutter test --no-pub --reporter expanded` ile geçti. `flutter analyze --no-pub` sorun bildirmedi.
+- Kapsam, test planında belirtilen ekran durumlarıyla sınırlıdır. Canlı cihaz ve gerçek AI üretimi bu testlerde çalıştırılmadı.
+
+## Yayın için dış ortama bağlı adımlar
+
 - Bulut ortamı, kalıcı disk, gerçek `JWT_SECRET`, Gemini anahtarı ve HTTPS domain'i kullanıcı/hosting hesabında yapılandırılmalıdır.
 - Android release imzalama anahtarı ve mağaza yayın bilgileri dış platforma bağlıdır.
 - GitHub Actions workflow'u hazırdır; workflow'un çalışması için proje bir GitHub deposuna gönderilmelidir.

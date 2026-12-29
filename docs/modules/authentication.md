@@ -2,51 +2,81 @@
 
 ## Amaç ve kapsam
 
-Kullanıcının hesap oluşturmasını, giriş yapmasını, oturumunu geri yüklemesini ve çıkış yapmasını sağlar. Profil düzenleme kullanıcı yönetimi modülündedir.
+Kayıt, giriş, oturumu geri yükleme ve çıkış akışlarını oluştur. Başarılı kayıt kullanıcıyı giriş ekranına götürür. Profil düzenleme ve rol ataması ayrı görevlerdir.
+
+## Referanslar ve bağlam
+
+docs/05-authentication-authorization.md, docs/modules/authentication.md, lib/src/auth/, lib/src/core/api_client.dart, lib/src/app_router.dart, server/server.js. Görev promptu ilgili numaralı dosyadadır.
 
 ## Veri modelleri ve ilişkiler
 
-`users` hesabı, `user_roles` rol ilişkisini, `user_settings` başlangıç tercihlerini tutar. Oturum yanıtında kullanıcı kimliği, adı ve rolleri bulunur. Parola ve oturum değeri ekran metinlerine veya kayıtlara yazılmaz.
-
-Alanların tam tanımları [veri modeli belgesindedir](../03-database-design.md).
+AuthState status loading/signedOut/signedIn, nullable user ve error taşır. Kullanıcı haritasında id, username, email, roles, xp ve streak bulunur. Oturum değeri mobil depoda auth_token anahtarıyla tutulur. Kayıt isteği username,email,password,nativeLanguage; giriş username,password alanlarını kullanır.
 
 ## Ekranlar ve kullanıcı akışları
 
-1. `/register` kullanıcı adı, e-posta ve parola alanlarını gösterir.
-2. Başarılı kayıttan sonra `/login` açılır.
-3. Kullanıcı adı veya e-posta ile giriş başarılıysa `/dashboard` açılır.
-4. Açılışta kayıtlı oturum doğrulanır. Çıkışta oturum temizlenir ve giriş ekranı açılır.
+LoginScreen initiallyRegistering ile iki görünümü paylaşır. SafeArea içinde kaydırılabilir, en çok 440 genişlikli form oluştur. Açık yeşil kitap ikonu, 34 punto kalın başlık, açıklama, 14 aralıklı alanlar, 54 yüksekliğinde ana buton ve alt geçiş bağlantısı kullan. Kayıtta Yeni bir sayfa aç. ve Hesap oluştur; girişte İngilizceyi\nhikâyelerle keşfet. ve Giriş yap metinlerini kullan. Kayıtta kullanıcı adı, e-posta, şifre; girişte kullanıcı adı veya e-posta ve şifre göster. Göz düğmesi şifre görünürlüğünü değiştirir.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Form ve geçiş ayrıntıları
+- Kayıt başlığı Yeni bir sayfa aç., alt metni Hesabını oluştur, öğrenme yolculuğuna başla. olsun. Alanlarda sırasıyla kişi, zarf ve kilit ikonları göster.
+- Girişte e-posta alanını kaldır, ilk alanın etiketini Kullanıcı adı veya e-posta yap. Şifre alanının sağındaki göz ikonuna dokununca metni görünür yap.
+- Formun altında Yeni misin? Ücretsiz hesap oluştur veya Zaten hesabın var mı? Giriş yap bağlantısını göster. Gönderim sürerken hem ana butonu hem geçiş bağlantısını devre dışı bırak.
+
+### Ekran sözleşmesi
+- /register ve /login aynı LoginScreen bileşenini kullanır. SafeArea → Center → SingleChildScrollView → ConstrainedBox (440) → Form → Column sırasını izle.
+- Üstte 68×68 açık yeşil, 22 köşe yarıçaplı kitap alanı ve 34 boyutunda kitap simgesi bulunur. Başlıktan önce 28, açıklamadan sonra 30 boşluk bırak.
+- Başlık 34 boyut, 800 ağırlık, 1.08 satır yüksekliği; açıklama 15 boyut ve 1.45 satır yüksekliğindedir. Alanlar arasında 14 boşluk bulunur.
+- Kayıtta sırasıyla Kullanıcı adı, E-posta, Şifre; girişte Kullanıcı adı veya e-posta, Şifre alanlarını göster. Şifre ilk açılışta gizlidir.
+- Ana düğmeden önce 22 boşluk, altında 12 boşluk ve diğer forma geçiş bağlantısı bulunur. Form doğrulanmadan istek gönderme.
+### Durum örneği
+Kayıt başarılı → giriş ekranı → kullanıcı giriş yapar → ana sayfa. Kayıtta hata → aynı alanlar ve hata metni görünür. Giriş beklemesi sırasında oturum durumu loading olur.
+
+## İş kuralları
+
+Alanları trim et; boş kullanıcı adını, biçimsiz e-postayı ve 6 karakterden kısa şifreyi formda belirt. Sunucu kullanıcı adını 3–32, parolayı 6–128 sınırında doğrular. Kayıtta nativeLanguage Türkçe gönderilir, varsayılan rol learner olur. Başarıda /login ve Hesap oluşturuldu. Şimdi giriş yapın. bildirimi göster. Girişte /dashboard yönlendirmesi oturum durumuyla gerçekleşir.
 
 ## API ve veri iletişimi
 
-`POST /api/auth/register` kullanıcı adı, e-posta ve parola alır, 201 döndürür. `POST /api/auth/login` kullanıcı adı ve parola alır, token ve kullanıcı döndürür. `GET /api/auth/me` geçerli oturum bilgisini döndürür.
+POST /api/auth/register örnek {username:"deniz",email:"deniz@example.com",password:"example123",nativeLanguage:"Türkçe"}. POST /api/auth/login aynı username alanında kullanıcı adı veya e-posta ve password alır, {token,user} döndürür. GET /api/auth/me kullanıcı ve roles döndürür. Kayıt otomatik giriş yapmaz.
 
-## İş kuralları ve erişim
+### Yanıt örnekleri
+- Giriş başarı biçimi {"token":"<oturum>","user":{"id":7,"username":"deniz","roles":["learner"]} şeklindedir. Gerçek oturum değerini belgeye yazma.
+- Kayıt başarıyla tamamlanınca girişe geç ve hesap oluşturma bildirimini göster. Yinelenen e-posta yanıtındaki Email already exists mesajını Bu e-posta adresi zaten kayıtlı. olarak göster.
+- Uygulama açılışında kayıtlı oturum yoksa giriş, varsa /auth/me sonucu gelene kadar splash göster.
 
-Kullanıcı adı 3–32, parola 6–128 karakter olmalıdır. E-posta geçerli ve benzersiz olmalıdır. Yeni hesap `learner` rolünü alır.
+## Roller ve erişim
 
-## Doğrulama ve ekran durumları
+Kayıt ve giriş oturumsuz açılır. Başarılı girişte roller kullanıcı yanıtından okunur; yeni kullanıcı learner olur. Çıkışta yerel oturum kaldırılıp girişe dönülür.
 
-Form alanlarında doğrulama mesajları gösterilir. Geçersiz girişte kullanıcıya anlaşılır hata sunulur. İstek sürerken gönderim düğmesi bekleme durumuna geçer. Oturum doğrulanamazsa giriş ekranı açılır.
+## Doğrulama ve hata davranışı
+
+Gönderimde butonu devre dışı bırak ve beyaz ilerleme simgesi göster. Yinelenen kullanıcı adı/e-posta ve geçersiz giriş için Türkçe mesaj göster. Bağlantı yoksa sunucu adresini kontrol etmeyi belirt. Başarısız kayıtta formu koru. Açılışta oturum geri yüklenemezse girişe dön.
 
 ## Modüller arası ilişkiler
 
-Ana sayfa oturum kullanıcısını, kullanıcı yönetimi profil bilgilerini, rol yönetimi rol listesini kullanır.
+HomeShell ve router AuthController durumunu izler. Dio istemcisi oturumlu isteklerde saklanan oturum bilgisini kullanır. Kullanıcı yönetimi profil verisini /auth/me üzerinden alır.
 
 ## Mimari ve kodlama kuralları
 
-`AuthRepository` istekleri, `AuthController` oturum durumunu yönetir. `LoginScreen`, GoRouter ve `flutter_secure_storage` mevcut düzen içinde kullanılır.
+AuthRepository ağ ve yerel depolama işlemlerini, AuthController Riverpod durumunu yönetir. LoginScreen ConsumerStatefulWidget içinde controller kaynaklarını dispose et. Router loading sırasında /splash, signedOut sırasında /login kullanır.
 
-## Test senaryoları ve kabul ölçütleri
+## Test senaryoları
 
-1. Geçerli kayıt 201 döndürür ve giriş ekranı açılır.
-2. Geçersiz e-posta veya kısa parola reddedilir.
-3. Doğru giriş ana sayfayı açar, yanlış giriş hata gösterir.
-4. Uygulama yeniden açıldığında geçerli oturum geri yüklenir.
-5. Çıkış sonrası özel ekran girişe yönlendirir.
+Boş kayıt gönder → zorunlu alan mesajları. Geçerli kayıt → giriş ekranı ve SnackBar. Yinelenen e-posta → hata, form korunur. Geçerli giriş → dashboard. Uygulamayı yeniden aç → oturum geri yüklenir. Çıkış → login.
 
-Senaryolar beklenen davranışı tanımlar. Gerçekleşen kontroller için [test planına](../08-test-plan.md) ve [PDD geliştirme kaydına](../11-pdd-execution-log.md) bakın.
+## Kabul ölçütleri
 
-## İlgili görev promptu
+Kayıt ve giriş metinleri, alan sırası ve görünürlük düğmesi eşleşir; çift gönderim engellenir; oturum geri yükleme ve çıkış doğru yönlendirir.
 
-[Kimlik doğrulama görev promptu](../prompts/03-authentication.md) [API sözleşmesi](../06-api-contracts.md) ve [ekran envanteri](../04-screen-inventory.md) ortak ayrıntıları içerir.
+## Uygulama talimatı
+
+Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya veri modeli ekleme. Önce mevcut davranışı tanımla, ardından uygulanacak değişiklikleri ve doğrulamayı sırala.
+
+## İzlenebilirlik kaydı
+
+Görev 03 / Kimlik doğrulama. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
+
+[Görev promptu](../prompts/03-authentication.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)
+
+Android girişine ilişkin önceki başarı bildirimi ve güncel cihaz gözlemleri [doğrulama kaydında](../08-test-plan.md#gemini-ve-android-doğrulama-kaydı--2026-12-29) ayrılmıştır. Güncel giriş akışı bu oturumda yeniden yürütülmedi.

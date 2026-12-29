@@ -1,57 +1,73 @@
-# Test ve dağıtım görev promptu
+# Derleme ve dağıtım görev promptu
 
 ## Amaç ve kapsam
 
-Android ve backend dağıtım hazırlığını değerlendir. Dış ortam adımlarını gerçekleşme durumuna göre kaydet.
+Yerel Android çalıştırma, Docker backend ve yayın hazırlığını belgele. Yerel doğrulamayı gerçek mağaza yayını ile karıştırma. GitHub gönderimi veya mağaza yayını başlatma.
 
 ## Referanslar ve bağlam
 
-docs/02-technical-architecture.md, docs/08-test-plan.md, server/Dockerfile, server/docker-compose.yml, .github/workflows/
+docs/02-technical-architecture.md, docs/08-test-plan.md, README.md, server/Dockerfile, server/docker-compose.yml, android/, .github/workflows/. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
-SQLite kalıcı volume üzerinde tutulur. Ortam yapılandırması JWT_SECRET, GEMINI_API_KEY ve DB_PATH değerlerini kullanır. Gizli değerler belgeye yazılmaz.
+Backend SQLite dosyası kalıcı volume üzerinde tutulur. Ortam yapılandırmasında API_BASE_URL, backend çalışma ayarları ve sağlayıcı değişkenleri bulunur. Gerçek anahtar değerlerini örnek dosyalara yazma.
 
 ## Ekranlar ve kullanıcı akışları
 
-Android uygulamasında giriş ve temel öğrenme akışları hedef ortamda açılabilmelidir. Mağaza yayın bilgileri ayrı hazırlık gerektirir.
+Android emülatöründe giriş, kayıt, dashboard, hikâye üretim ve okuyucu akışını aç. Küçük ekranda alt menü ve klavye davranışını gözle. Uzak servis hazır değilse dağıtımı tamamlandı olarak işaretleme.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Yerel çalıştırma sırası
+1. server/ içinde bağımlılıkları npm ci ile kur. Ortam değişkenlerini .env.example üzerinden yerel olarak yapılandır. Gerçek değerleri belgeye yazma.
+2. Docker Compose veya npm start ile backend'i başlat. GET /api/health yanıtının status=ok olduğunu kontrol et.
+3. Proje kökünde flutter pub get çalıştır. Android emülatörünü aç ve flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5000/api kullan.
+4. Kayıt, giriş ve hikâye üretimini gözlemle. Başarısız adımı ve ortamı kaydet.
 
 ## İş kuralları
 
-Yerel ve uzak API adreslerini ortamla yapılandır. Android release imzasını ve kalıcı veri yedeğini yayın öncesi değerlendir.
+Windows Android derlemesinde ASCII yol kullan. Emülatörde backend adresi 10.0.2.2:5000, fiziksel cihazda erişilebilir LAN adresidir. Yerel backend ve uygulama aynı ortamda çalıştırılır. Release için Android imzalama, iOS için macOS/Xcode ve platform hesapları gerekir.
 
 ## API ve veri iletişimi
 
-GET /api/health servis durumunu gösterir. Uzak ortamda API_BASE_URL HTTPS adresine yönelir. Staging erişimi yapılandırılmadan doğrulandı sayılmaz.
+GET /api/health {status:"ok"} yanıtını yerelde doğrula. flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5000/api ile emülatör adresini ver. Uzak ortamda HTTPS adresini aynı parametreyle kullan. Docker volume yeniden başlatmada veriyi korur.
+
+### Yayın kabulü
+- Debug APK için flutter build apk --debug çalıştır. AAB için flutter build appbundle, iOS için macOS üzerinde flutter build ipa gerekir.
+- Windows yolunda ASCII dışı karakter nedeniyle Gradle durursa projeyi ASCII karakterli bir dizinde aç. Mevcut veriyi ve değişiklikleri koru.
+- Uzak HTTPS adresi, kalıcı veri alanı ve platform yayın ayarları sağlanmadan mağaza yayını tamamlandı yazma. CI çalıştırılmadıysa sonucu bekliyor olarak kaydet.
 
 ## Roller ve erişim
 
-Dağıtım ortamı mevcut rol ve oturum kurallarını korur. Ortam değişkenlerine erişim yetkili işletim süreciyle yönetilir.
+Dağıtım ortamı ürün rollerini değiştirmez. Yayın hesabı ve imzalama bilgileri yalnızca yetkili sahip tarafından sağlanır.
 
 ## Doğrulama ve hata davranışı
 
-Eksik yapılandırma, erişilemeyen servis ve başarısız derleme durumlarını kaydet. Gizli değerleri hata çıktısına ekleme.
+Gradle ASCII yol uyarısında projeyi ASCII dizinde çalıştır. API erişilemiyorsa servis adresi ve çalışma durumunu kontrol et. Derleme başarısızsa hata çıktısını ve eksik bağımlılığı kaydet. Yayın yapılmadıysa tamamlandı yazma.
 
 ## Modüller arası ilişkiler
 
-Test görevi doğrulama sonuçlarını sağlar. Mobil istemci ortam API adresini kullanır.
+Test görevi sonuçları yayın kararına girer. Backend kurulum ve mobil API yapılandırması birlikte çalışır.
 
 ## Mimari ve kodlama kuralları
 
-Mevcut Docker Compose ve GitHub Actions dosyalarını esas al. Yayın ve imzalama ayarlarını ortamdan sağla.
+Proje kökünde flutter analyze, flutter test, flutter build apk --debug; server içinde npm ci ve npm test çalıştır. Docker Compose yapılandırmasını ve kalıcı volume adını kontrol et. CI dosyalarını yerel derleme ile ilişkilendir; uzakta çalıştırılmayan adımları bekliyor yaz.
 
 ## Test senaryoları
 
-Android debug derlemesi → APK. API sağlık isteği → ok. Uzak HTTPS ve release imzası → yapılandırılmış ortamda ayrıca doğrulanır.
+Yerel health → ok. Docker yeniden başlat → test verisi korunur. Emülatörde login → dashboard. Debug APK üret → çıktı dosyası oluşur. Uzak HTTPS yok → yayın bekliyor olarak kaydedilir.
 
 ## Kabul ölçütleri
 
-Yerel ve uzak doğrulama sonuçları ayrılır. Yayın için bekleyen adımlar açıkça listelenir.
+Yerel çalıştırma adımları tekrar uygulanabilir; derleme sonucu ve platform kısıtları kaydedilir; yayın onaysız başlatılmaz.
 
 ## Uygulama talimatı
 
-İlgili kaynakları incele, görevi mevcut yapı içinde uygula, değişiklikleri gözden geçir ve ilgili doğrulamaları çalıştır. Sonuçları belgelere yansıt.
+1. Bu dosyayı ve belirtilen kaynakları oku. Mevcut uygulama ile tanımı karşılaştır, belirsizliği kaydet.
+2. Yalnızca bu görevin kapsamını uygula. Ekran metinlerini, alan adlarını, rota ve yanıt biçimlerini koru.
+3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
+4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
 ## İzlenebilirlik kaydı
 
-Gereksinim, görev dosyası, değişen kod ve gerçekleşen doğrulamaları docs/07-pdd-traceability.md ve docs/11-pdd-execution-log.md ile ilişkilendir. Bekleyen işleri belirt.
+Görev 11 / Derleme ve dağıtım. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

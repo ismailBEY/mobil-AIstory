@@ -1,57 +1,74 @@
-# Veritabanı ve yetkilendirme görev promptu
+# Veritabanı ve rol temeli görev promptu
 
 ## Amaç ve kapsam
 
-Mevcut SQLite şemasını, ilişkileri ve rol kayıtlarını koruyarak geliştir. Veri kaybı yaratacak değişiklikleri geçiş planı olmadan uygulama.
+SQLite üzerinde hikâye öğrenme ürününün kalıcı veri yapısını kur. Kullanıcı, hikâye, soru, ilerleme, topluluk ve rapor kayıtlarını ilişkilendir. Mevcut veriyi koruyan tekrar çalıştırılabilir başlangıç geçişi oluştur.
 
 ## Referanslar ve bağlam
 
-docs/03-database-design.md, docs/05-authentication-authorization.md, docs/06-api-contracts.md, server/db.js, server/authMiddleware.js
+docs/03-database-design.md, docs/05-authentication-authorization.md, docs/06-api-contracts.md, server/db.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
-users, roles ve permissions kayıtları user_roles ve role_permissions ile ilişkilidir. stories kullanıcıya, sorular hikâyeye, seçenekler sorulara bağlıdır. schema_migrations sürümleri izler. Diğer alanlar ve ilişkiler veri tasarımı belgesindedir.
+users(id,username,email,password,avatar,xp,level,streak); roles(id,code,name,description), permissions(id,code,description); user_roles(user_id,role_id,assigned_by,assigned_at), role_permissions(role_id,permission_id); user_settings(user_id,preferred_level,native_language,notifications_enabled,theme) bire bir. stories(id,user_id,level,topic,source_language,target_language,source_text,translated_text,structured_content,is_shared,cover_image,created_at) kullanıcıya bağlıdır.
 
 ## Ekranlar ve kullanıcı akışları
 
-Veritabanı kurulumu sunucuda çalışır. Yönetim ekranları /admin/users ve /admin/users/:id/roles üzerinden katalog ve atamaları kullanır.
+Bu görev veri temelidir. /profile, /library ve /admin/users ekranlarının kullandığı kayıtları hazırla. Mevcut ekranlarda eksik veri boş durum olarak gösterilsin; yeni bağımsız ekran ekleme.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### İlişki ve kayıt sırası
+1. users, roles, permissions ve ilişki tablolarını oluştur. Rol kodlarını tekil tut.
+2. Kullanıcı ayarı ile kullanıcıyı user_id üzerinden bağla. Hikâyeyi user_id ile, çeviri ve soruları story_id ile bağla. Seçenekleri question_id ile bağla.
+3. Denemeyi kullanıcı ve hikâyeye, cevapları deneme ve soruya bağla. İlerleme ile yer iminde kullanıcı/hikâye çiftini tekil tut.
+4. Paylaşım, yorum, bildirim ve XP kayıtlarını ilgili kullanıcı veya hikâyeyle ilişkilendir. Alanların tam tip ve varsayılanlarını şema belgesinden uygula.
 
 ## İş kuralları
 
-Başlangıç işlemleri tekrar çalıştırılabilir olmalı. Mevcut kayıtlar korunmalı. Yeni hesap learner rolünü alır.
+story_translations story_id ile, comprehension_questions story_id ile, question_options question_id ile bağlanır. quiz_attempts kullanıcı ve hikâyeye, quiz_answers deneme ve soru/seçeneğe bağlanır. reading_progress ve bookmarks kullanıcı-hikâye çifti başına tek kayıt tutar. story_shares, story_comments, notifications ve xp_transactions olay kayıtlarını taşır. Rol kodları admin, editor, learner, viewer olsun. Eski vocabulary/messages tablolarını veri kaybetmeden koru.
 
 ## API ve veri iletişimi
 
-Veritabanı doğrudan mobile açılmaz. Rol işlemleri GET /api/admin/roles ve PUT /api/admin/users/:id/roles üzerinden yürür.
+Sunucu veri biçimleri docs/06-api-contracts.md ile uyumlu olsun. GET /api/health {status:"ok"}; GET /api/admin/roles rol ve izin kataloğunu, GET /api/admin/users kullanıcıları döndürür. Bu görev yeni mobil endpoint eklemez.
+
+### Örnek veri ilişkileri
+- users.id=7, stories.id=12, stories.user_id=7: hikâye öğrenciye aittir.
+- comprehension_questions.story_id=12, question_options.question_id=31: seçenek bir soruya aittir.
+- reading_progress (user_id=7,story_id=12) yeniden kaydedildiğinde yeni satır oluşmaz.
+- Migration sürümünü kaydet ve rol başlangıç verilerini yeniden çalıştırılabilir oluştur. Eski veriyi içeren ayrı geçici veritabanıyla satır sayılarını karşılaştır.
 
 ## Roller ve erişim
 
-Rol okuma role:read, atama role:assign izni ister. Kullanıcının kendi admin rolünü kaldırması engellenir.
+Rol atamaları user_roles, işlem izinleri role_permissions üzerinden okunur. Yeni hesap learner olur. Admin rol yönetimini kullanır, editor yorum moderasyonu yapar, viewer açık içerikleri görür.
 
 ## Doğrulama ve hata davranışı
 
-Geçiş başarısızsa başlangıç hatasını kaydet. Geçersiz rol isteği 400, kendi admin rolünü kaldırma 409 döndürür.
+Geçiş başarısızlığını başarılı başlangıç gibi gösterme. Geçersiz ilişki veya yinelenen kayıt için açıklayıcı sunucu hatası üret. Var olan kullanıcı ve hikâyeleri silen otomatik sıfırlama yapma.
 
 ## Modüller arası ilişkiler
 
-Kimlik doğrulama, kullanıcı ve rol yönetimi ile hikâye kayıtları ortak şemayı kullanır.
+Kimlik doğrulama kullanıcı ve rol kayıtlarını, öğrenme hikâye ve soru tablolarını, raporlama test ve XP kayıtlarını kullanır.
 
 ## Mimari ve kodlama kuralları
 
-SQL parametrelerini bağla. İlişki ve benzersizlik kısıtlarını server/db.js içinde koru. Geçiş öncesi yedek ve geri alma planını belirt.
+server/db.js içinde schema_migrations ve idempotent tablo/indeks/seed oluşturma düzenini kullan. İlişki tablolarında bileşik benzersizlik, foreign key ve tarih alanlarını şemada açıkla. Geçişten önce mevcut verinin korunmasını gözet.
 
 ## Test senaryoları
 
-Boş DB → şema kurulur. Mevcut DB → kayıtlar korunur. Bilinmeyen rol → 400. Yetkisiz atama → 403.
+Boş geçici DB → 18 uygulama tablosu ve migration kaydı. Aynı açılışı tekrarla → rol seed kayıtları çoğalmaz. Eski örnek veriyle aç → kullanıcı ve hikâye sayısı korunur. Aynı kullanıcı-hikâye ilerlemesini güncelle → tek satır kalır.
 
 ## Kabul ölçütleri
 
-Şema ilişkileri belgelerle eşleşir. Geçiş mevcut veriyi korur ve rol kayıtları tekrarlanmaz.
+Şema ve ilişkiler belgede tanımlıdır; dört rol vardır; tekrar açılış veri çoğaltmaz; geçiş öncesi kayıtlar korunur.
 
 ## Uygulama talimatı
 
-İlgili kaynakları incele, görevi mevcut yapı içinde uygula, değişiklikleri gözden geçir ve ilgili doğrulamaları çalıştır. Sonuçları belgelere yansıt.
+1. Bu dosyayı ve belirtilen kaynakları oku. Mevcut uygulama ile tanımı karşılaştır, belirsizliği kaydet.
+2. Yalnızca bu görevin kapsamını uygula. Ekran metinlerini, alan adlarını, rota ve yanıt biçimlerini koru.
+3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
+4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
 ## İzlenebilirlik kaydı
 
-Gereksinim, görev dosyası, değişen kod ve gerçekleşen doğrulamaları docs/07-pdd-traceability.md ve docs/11-pdd-execution-log.md ile ilişkilendir. Bekleyen işleri belirt.
+Görev 02 / Veritabanı ve rol temeli. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

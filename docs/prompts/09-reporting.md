@@ -2,56 +2,80 @@
 
 ## Amaç ve kapsam
 
-Haftalık öğrenme raporunu ve test geçmişini gerçek sunucu verisine bağla.
+Öğrencinin haftalık öğrenme özetini ve son testlerini göster. Mevcut API alanlarının anlamını koru. Kelime veya cümle yapısı ölçümleri ekleme.
 
 ## Referanslar ve bağlam
 
-docs/modules/reporting.md, docs/06-api-contracts.md, docs/08-test-plan.md, lib/src/screens/account_screens.dart
+docs/modules/reporting.md, lib/src/screens/account_screens.dart, docs/06-api-contracts.md, server/server.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
-stories, quiz_attempts ve users kayıtları haftalık sayıları, XP ve seriyi sağlar. Test geçmişi kullanıcıya bağlıdır.
+Rapor storiesThisWeek,quizzesThisWeek,xp,streak,level ve tips alanlarını döndürür. storiesThisWeek son yedi günde oluşturulan kişisel hikâyeleri sayar. Deneme kaydı topic,score,total_questions,completed_at alanlarını taşır. created_at ile completed_at farklı olayları ifade eder.
 
 ## Ekranlar ve kullanıcı akışları
 
-/activity haftalık özet ve test geçmişini gösterir. Yenileme işlemi güncel veriyi getirir.
+/activity başlığı Öğrenme raporu. 18 padding içinde kartta sırasıyla Bu hafta oluşturulan hikâye, Tamamlanan test, Toplam XP, Günlük seri göster. Kart altında Son testler başlığı ve en çok 10 satır yer alır. Satırda quiz ikonu, konu, dd.MM.yyyy tarih ve doğru/toplam puanı göster. Ana sayfa ve profilden açılır.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Ölçüm tanımı
+- storiesThisWeek, stories.created_at son yedi gün içinde olan ve user_id oturum sahibine eşit kayıtların sayısıdır. reading_progress tamamlanması bu sayıya dahil değildir.
+- quizzesThisWeek, completed_at son yedi gün içinde olan kişisel denemelerin sayısıdır. Son testlerde topic, completed_at, score ve total_questions kullan.
+- Ekran etiketi Bu hafta oluşturulan hikâye olarak gösterilir. Sunucunun öneri metni de oluşturma hedefini belirtir.
+
+### Ölçüm ve ekran sözleşmesi
+- /activity ekranında özet kartı sırasıyla Bu hafta oluşturulan hikâye, Tamamlanan test, Toplam XP, Günlük seri satırlarını içerir.
+- storiesThisWeek, son yedi günde oluşturulan kişisel hikâyeleri sayar. Okuyucu konumu değişince sayı artmaz. Bu tanım gelecekteki uygulamalarda da korunur.
+- quizzesThisWeek tamamlanma tarihine göre hesaplanır. Son testlerde en fazla 10 satır, konu, dd.MM.yyyy tarih ve score/total_questions gösterilir.
+- İlk satır Bu hafta oluşturulan hikâye yazar. Sunucunun öneri metni de oluşturma hedefini belirtir.
+### Örnek yanıt
+{"storiesThisWeek":2,"quizzesThisWeek":1,"xp":120,"streak":2,"level":1,"tips":[]}
+### Beklenen görünüm
+Özet 2, 1, 120 XP ve 2 gün gösterir. Geçmiş boşsa özet görünmeye devam eder. İki isteğin biri başarısızsa yeniden deneme göster.
 
 ## İş kuralları
 
-Tamamlanmış testler sayılır. Tarihler kullanıcıya anlaşılır biçimde sunulur. Kelime kartı ve cümle yapısı metrikleri eklenmez.
+Haftalık pencere son 7 gündür. Hikâye sayısı okuma tamamlanmasını değil oluşturulmayı ölçer. Test sayısı completed_at üzerinden hesaplanır. Eksik sayısal alanlarda 0, konu yoksa Hikâye göster. XP ve seri sunucu değerleridir.
 
 ## API ve veri iletişimi
 
-GET /api/user/report haftalık özet, GET /api/user/quiz-attempts test geçmişi döndürür.
+GET /api/user/report örnek {storiesThisWeek:2,quizzesThisWeek:1,xp:120,streak:2,level:1,tips:[]}. GET /api/user/quiz-attempts deneme dizisini döndürür. İki isteği birlikte yükle; istemcide puan hesaplama.
+
+### Örnek kabul
+- Son yedi günde iki üretim ve bir test varsa kart 2 ve 1 gösterir. Yalnızca okuyucu konumu kaydetmek üretim sayısını değiştirmez.
+- Son test listesi en çok 10 kayıt gösterir. Tarihi dd.MM.yyyy biçimlendir, puanı 2/3 gibi yaz. İki yanıtın biri başarısızsa tüm ekran için yeniden deneme sun.
 
 ## Roller ve erişim
 
-report:read:own izni gerekir. Kullanıcı kimliği oturumdan alınır.
+learner/admin kendi rapor ve test geçmişini görür. viewer/editor kişisel rapor rotasını görmez.
 
 ## Doğrulama ve hata davranışı
 
-Boş geçmiş ve ağ hatası ayrı gösterilir. Yeniden denemede veriler tekrar alınır.
+İki istek sürerken LoadingPanel göster. İsteklerden biri başarısızsa ErrorPanel ile yeniden dene sun. Boş geçmişte özet değerlerini koru ve Son testler altında boş listeyi işle.
 
 ## Modüller arası ilişkiler
 
-Hikâye öğrenme test sonucunu ve XP kaydını oluşturur. Ana sayfa ilerleme özetini gösterir.
+Hikâye üretimi stories kayıtlarını, quiz tamamlanması quiz_attempts ve XP verisini oluşturur. Dashboard ve profil rapora bağlantı sağlar.
 
 ## Mimari ve kodlama kuralları
 
-Raporu mevcut API istemcisi ve ekran düzeniyle bağla. İstemcide örnek istatistik üretme.
+ActivityReportScreen account_screens.dart içinde Future.wait ile iki yanıtı alır. Tarihte shared.dart prettyDate kullan. Başlık ve API sayım anlamını birlikte güncelle.
 
 ## Test senaryoları
 
-Yeni hesap → boş rapor. Tamamlanan test → toplam artar. Başka kullanıcı kaydı → rapora dahil olmaz.
+Yeni hesap → sıfır sayılar. Bir hikâye üret → oluşturulan hikâye sayısı artar. Yalnızca okuma konumu kaydet → oluşturulan sayısı değişmez. Test bitir → test sayısı ve geçmiş güncellenir. İstek hatası → tekrar dene.
 
 ## Kabul ölçütleri
 
-Haftalık sayılar sunucu kayıtlarıyla eşleşir. Geçmiş ve boş durum anlaşılır görünür.
+Etiket sayımın gerçek anlamını açıklar; haftalık değerler ve son 10 test sunucu yanıtıyla eşleşir; başka kullanıcı verisi görünmez.
 
 ## Uygulama talimatı
 
-İlgili kaynakları incele, görevi mevcut yapı içinde uygula, değişiklikleri gözden geçir ve ilgili doğrulamaları çalıştır. Sonuçları belgelere yansıt.
+1. Bu dosyayı ve belirtilen kaynakları oku. Mevcut uygulama ile tanımı karşılaştır, belirsizliği kaydet.
+2. Yalnızca bu görevin kapsamını uygula. Ekran metinlerini, alan adlarını, rota ve yanıt biçimlerini koru.
+3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
+4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
 ## İzlenebilirlik kaydı
 
-Gereksinim, görev dosyası, değişen kod ve gerçekleşen doğrulamaları docs/07-pdd-traceability.md ve docs/11-pdd-execution-log.md ile ilişkilendir. Bekleyen işleri belirt.
+Görev 09 / Raporlama. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

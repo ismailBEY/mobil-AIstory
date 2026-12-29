@@ -1,5 +1,9 @@
 # Fonksiyonel Gereksinimler
 
+## Rapor ölçüm tanımı
+
+`storiesThisWeek`, oturum sahibinin son yedi günde oluşturduğu hikâyeleri sayar. Okuma ilerlemesi bu sayıya dahil değildir. `/activity` ekranında “Bu hafta oluşturulan hikâye” etiketi gösterilir. `quizzesThisWeek` aynı zaman aralığında tamamlanan testleri sayar.
+
 ## Kapsam ve aktörler
 
 Öğrenci kendi hikâyelerini üretir, okur, test çözer ve ilerlemesini takip eder. İzleyici herkese açık içerikleri görüntüler. Editör topluluk yorumlarını yönetir. Yönetici kullanıcı ve rol atamalarını yapar. Kelime kartı ve cümle yapısı/gramer kategori modülleri ürün akışında yer almaz.

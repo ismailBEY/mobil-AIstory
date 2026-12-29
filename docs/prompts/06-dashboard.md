@@ -2,56 +2,78 @@
 
 ## Amaç ve kapsam
 
-Ana sayfayı oturum kullanıcısının gerçek verileriyle ve role uygun kısayollarla geliştir.
+Oturum sahibine kişiselleştirilmiş başlangıç ekranı ve ana özelliklere kısa yollar sun. Burada yeni rapor hesaplama veya hikâye üretme işlemi başlatma.
 
 ## Referanslar ve bağlam
 
-docs/modules/dashboard.md, docs/04-screen-inventory.md, docs/10-ui-ux-guidelines.md, lib/src/screens/learning_screens.dart
+docs/modules/dashboard.md, lib/src/screens/learning_screens.dart, lib/src/home/home_shell.dart, lib/src/app_router.dart. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
-Kullanıcı adı, xp, streak ve preferred_level oturum kullanıcı verisinden alınır. Yeni tablo gerekmez.
+Oturum kullanıcı haritasından username, xp, streak, preferred_level, roles oku. Eksik ad için Öğrenci, XP ve seri için 0, seviye için A1 göster.
 
 ## Ekranlar ve kullanıcı akışları
 
-/dashboard karşılama ve ilerleme kartını gösterir. Kısayollar /stories/generate, /library, /explore, /activity ve /leaderboard hedeflerine gider.
+/dashboard başlığı English Stories olsun. 20 padding ile Merhaba, {username} 👋 başlığı ve Bugün kısa bir hikâyeyle İngilizce pratiği yap. açıklaması göster. Açık yeşil kartta solda 34 boyutlu ateş ikonu, Öğrenme ilerlemen, XP · günlük seri ve sağda seviye yer alır. Altında ikonlu, sağ ok işaretli kartlar bulunur.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Görsel sıra
+1. Başlık English Stories, altında kalın Merhaba, deniz 👋 örneği ve kısa açıklama.
+2. Açık yeşil kartta ateş ikonu, Öğrenme ilerlemen, 100 XP · 1 günlük seri ve sağda A1 örneği.
+3. Kartlarda solda yeşil ikon, ortada kalın başlık ve açıklama, sağda chevron_right kullan. Kartlar arasında 6 dp dikey kenar boşluğu bırak.
+
+### Ekran sözleşmesi
+- Başlık English Stories; gövde 20 kenar boşluklu ListView. Merhaba, deniz 👋 örneğinde ad oturum verisinden gelir.
+- İlerleme kartında ateş ikonu, Öğrenme ilerlemen metni, 100 XP · 1 günlük seri ve sağda A1 yer alır.
+- Kısa yol kartı solda yeşil ikon, ortada kalın başlık ve açıklama, sağda ok içerir. Kart kenarları arasında 6 dikey boşluk kullan.
+### Gezinme örneği
+Yeni hikâye üret ve Kitaplığım ana sekmeye geçer. Etkinlik raporu ve Lider tablosu ek sayfa olarak açılır. Geri dönünce ana sayfa görünür.
 
 ## İş kuralları
 
-Öğrenci ve yönetici kişisel öğrenme kısayollarını görür. İzleyici yalnızca izinli hedefleri görür. Başlangıç değerleri veri yoksa uygun biçimde gösterilir.
+learner/admin için sırasıyla Yeni hikâye üret, Kitaplığım, Topluluğu keşfet, Etkinlik raporu, Lider tablosu göster. Alt açıklamalar Seviyeni ve konunu seç., Kaydettiğin hikâyelere dön., Paylaşılan hikâyeleri oku., Okuma ve test geçmişini gör., Diğer öğrenenlerle ilerlemeni karşılaştır. Diğer rollerde yalnızca keşif ve lider tablosu kartları yer alır.
 
 ## API ve veri iletişimi
 
-GET /api/auth/me oturum kullanıcısını, GET /api/user/stats istatistikleri sağlar. Mevcut oturum verisini kullanırken gereksiz istek yapma.
+Ana sayfa doğrudan ayrı istek yapmaz. AuthController oturum kullanıcısını GET /api/auth/me veya giriş yanıtından alır. Kartlar /stories/generate, /library, /explore, /activity ve /leaderboard rotalarına gider.
+
+### Gezinme örneği
+- Yeni hikâye üret → /stories/generate, Kitaplığım → /library, Topluluğu keşfet → /explore.
+- Etkinlik raporu → /activity ve Lider tablosu → /leaderboard ek sayfa olarak açılır.
+- viewer rolünde üretim, kitaplık ve etkinlik raporu kartları görünmez. XP verisi eksikse 0, seviye eksikse A1 kullan.
 
 ## Roller ve erişim
 
-Menü görünürlüğü role bağlıdır. Kısayol hedefinin izin koşulları yönlendirme ve sunucuda da uygulanır.
+learner/admin tüm kartları görür. viewer/editor üretim, kitaplık ve kişisel rapor kartlarını görmez. Alt menü de aynı rol ayrımını izler.
 
 ## Doğrulama ve hata davranışı
 
-Oturum yüklenirken bekleme göster. Veri alınamazsa anlaşılır hata ve yeniden deneme sun.
+Eksik profil alanları için varsayılan değerleri kullan. Oturum yüklenirken router splash gösterir. Hedef ekran kendi yükleme ve hata durumunu yönetir.
 
 ## Modüller arası ilişkiler
 
-Kimlik doğrulama oturumu, raporlama ilerlemeyi, hikâye modülü üretim hedefini sağlar.
+AuthController kullanıcı özetini, kitaplık ve hikâye modülleri kısa yol hedeflerini, topluluk ve raporlama ekranları bağlantıları sağlar.
 
 ## Mimari ve kodlama kuralları
 
-DashboardScreen ve ScreenFrame düzenini koru. Dar ekranlarda kaydırılabilir içerik ve erişilebilir etiketler kullan.
+DashboardScreen ConsumerWidget olarak authControllerProvider izler. ScreenFrame ve kaydırılabilir ListView kullan. Kısa yollar için ortak görünümlü kartlar oluştur; sekme geçişinde context.go, ek ayrıntıda context.push kullan.
 
 ## Test senaryoları
 
-Learner → üretim kısayolu görünür. Viewer → üretim görünmez. Kısayola dokunma → ilgili rota açılır.
+learner oturumu → beş kart ve XP özeti. viewer oturumu → keşif ve lider kartları. Üretime dokun → /stories/generate. Rapor kartına dokun → /activity. Eksik kullanıcı adı → Öğrenci.
 
 ## Kabul ölçütleri
 
-Kartlarda gerçek kullanıcı bilgileri görünür. Menü hedefleri rol kapsamına uyar.
+Kart sırası, metinler, varsayılanlar ve rol görünürlüğü eşleşir; tüm bağlantılar doğru rotayı açar.
 
 ## Uygulama talimatı
 
-İlgili kaynakları incele, görevi mevcut yapı içinde uygula, değişiklikleri gözden geçir ve ilgili doğrulamaları çalıştır. Sonuçları belgelere yansıt.
+1. Bu dosyayı ve belirtilen kaynakları oku. Mevcut uygulama ile tanımı karşılaştır, belirsizliği kaydet.
+2. Yalnızca bu görevin kapsamını uygula. Ekran metinlerini, alan adlarını, rota ve yanıt biçimlerini koru.
+3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
+4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
 ## İzlenebilirlik kaydı
 
-Gereksinim, görev dosyası, değişen kod ve gerçekleşen doğrulamaları docs/07-pdd-traceability.md ve docs/11-pdd-execution-log.md ile ilişkilendir. Bekleyen işleri belirt.
+Görev 06 / Ana sayfa. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

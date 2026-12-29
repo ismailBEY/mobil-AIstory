@@ -2,56 +2,72 @@
 
 ## Amaç ve kapsam
 
-Temel ürün akışını ve proje düzenini koru. Hikâye üretimi, okuma, test, kitaplık, topluluk ve profil kapsam içindedir. Kelime kartları ve cümle yapısı kategorileri kapsam dışıdır.
+English Stories adlı Flutter mobil istemcisini ve Node.js REST servisini kur. Öğrenci hikâye üretir, okur, test çözer; kitaplık, keşif ve profil arasında dolaşır. Kelime kartları, Word Mastery ve cümle yapısı kategorilerini ekleme.
 
 ## Referanslar ve bağlam
 
-docs/01-project-overview.md, docs/02-technical-architecture.md, docs/04-screen-inventory.md, docs/09-functional-requirements.md
+docs/01-project-overview.md, docs/02-technical-architecture.md, docs/04-screen-inventory.md, docs/10-ui-ux-guidelines.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
-Kullanıcı, hikâye, test ve ilerleme modelleri docs/03-database-design.md içinde tanımlıdır. Kullanıcı ile hikâye arasında bire çok ilişki vardır.
+Mobil oturum durumu loading/signedOut/signedIn, kullanıcı haritası id, username, roles, xp, streak ve preferred_level alanlarını taşır. Hikâye kimliği rotalarda metin, API kayıtlarında sayısaldır. API yanıtlarını ortak asMap/asMapList yardımcılarıyla dönüştür.
 
 ## Ekranlar ve kullanıcı akışları
 
-Girişten sonra /dashboard açılır. Alt menüden üretim, kitaplık, keşif ve profile gidilir. Liste ekranları yükleniyor, boş ve hata durumlarını gösterir.
+Material 3 açık tema kullan. Arka plan #F7F7F2, vurgu #236B4A, metin #16251F, giriş alanı #F6F7F4 olsun. Alan ve dolu buton köşesi 16, buton minimum yüksekliği 54. /splash oturum yükler, /login ve /register herkese açıktır. Shell altında Ana Sayfa, Hikâye Üret, Kitaplık, Keşfet, Profil sırasını kullan. ScreenFrame başlığı ve en çok 900 genişlikli gövdeyi sağlar.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Başlangıç sırası
+1. main.dart içinde runApp(ProviderScope(child: EnglishStoriesApp())) ile başlat.
+2. MaterialApp.router başlığını English Stories yap, debug şeridini kapat. Temayı ThemeData ve ColorScheme.fromSeed ile kur.
+3. ShellRoute altında SafeArea gövdesi ve NavigationBar kullan. Seçili sekmeyi yol eşitliği veya alt yol ön ekiyle belirle. Örneğin /library/12, Kitaplık sekmesini seçer.
 
 ## İş kuralları
 
-Öğrenci kişisel akışları kullanır. İzleyici açık içerikleri görür. Ekranlar oturumun rol bilgisine göre düzenlenir.
+learner ve admin beş menüyü görür. Diğer roller Ana Sayfa, Keşfet ve Profil görür. Oturum açılınca /dashboard, oturum yokken /login açılır. /forbidden erişim uyarısı ve ana sayfaya dönüş sunar. Mobilde tek sütun ve kaydırılabilir form kullan.
 
 ## API ve veri iletişimi
 
-API kökü API_BASE_URL ile belirlenir. /api/health servis durumunu döndürür. Diğer uçların sözleşmesi docs/06-api-contracts.md içindedir.
+API_BASE_URL derleme parametresini destekle. Web varsayılanı http://localhost:5000/api, Android emülatörü http://10.0.2.2:5000/api. Fiziksel cihaz için erişilebilir sunucu adresi verilir. GET /api/health servis durumunu {status:"ok"} ile bildirir. Dio bağlantı süresi 15 sn, yanıt süresi 120 sn olsun.
+
+### Ortam ve görünüm örneği
+- /dashboard → Ana Sayfa seçili. /explore/12 → Keşfet seçili.
+- ScreenFrame AppBar başlığını kalın gösterir, gövdeyi ortalar ve en çok 900 dp genişlik verir.
+- Giriş formu 440 dp ile sınırlıdır. Buton köşesi 16 dp, yüksekliği en az 54 dp olur.
+- README içinde yerel backend ve emülatör başlatma adımlarını ayrı göster. Android için 10.0.2.2, web için localhost kullan.
 
 ## Roller ve erişim
 
-admin, editor, learner ve viewer rolleri kullanılır. Her işlem ilgili sunucu iznine bağlıdır.
+viewer ve editor kişisel öğrenme menülerini görmez; editor topluluk moderasyonuna, admin yönetim ekranına erişir. Menü görünürlüğü sunucunun işlem izinlerini değiştirmez.
 
 ## Doğrulama ve hata davranışı
 
-Geçersiz oturum giriş ekranına döner. Bağlantı hatasında yeniden deneme sunulur.
+LoadingPanel bekleme simgesi ve metin, ErrorPanel bulut simgesi ve Tekrar dene, EmptyPanel başlık ve açıklama gösterir. İşlem geri bildirimi SnackBar ile verilir. Klavye açıldığında giriş formu kaydırılabilir kalır.
 
 ## Modüller arası ilişkiler
 
-Kimlik doğrulama, hikâye öğrenme, profil ve yönetim modülleri ortak yönlendirmeyi kullanır.
+AuthController oturum durumunu, appRouterProvider yönlendirmeyi, HomeShell menüyü belirler. Diğer modüller ortak ScreenFrame ve Dio istemcisini kullanır.
 
 ## Mimari ve kodlama kuralları
 
-Flutter kodunu lib/src altında, sunucu kodunu server altında tut. Riverpod durum yönetimi, Dio iletişim ve GoRouter gezinme için kullanılır.
+lib/main.dart girişini ProviderScope ile başlat. lib/src/app.dart tema, app_router.dart rotalar, core/api_client.dart Dio ve depolama, auth/ oturum, home/ shell, screens/ ekranlar içindir. server/server.js Express, db.js SQLite, storyService.js içerik üretimini yürütür. pubspec.yaml içinde riverpod, go_router, dio ve flutter_secure_storage kullan.
 
 ## Test senaryoları
 
-Oturumsuz açılış → giriş. Öğrenci oturumu → kişisel menü. İzleyici oturumu → yalnızca izinli hedefler.
+Oturum yokken aç → giriş. Geçerli learner ile aç → beş menü. viewer ile aç → üç menü. Dar ekranda kayıt formuna klavyeyle odaklan → alanlar erişilebilir. Sağlık yanıtı yok → anlaşılır bağlantı hatası.
 
 ## Kabul ölçütleri
 
-Kapsam dışı ekranlar bulunmaz. Mobil gezinme ve API yapılandırması mevcut sözleşmeyle eşleşir.
+Tema renkleri ve menü sırası tanıma uyar; giriş yönlendirmesi ve rol bazlı menüler çalışır; kapsam dışı ekran bulunmaz; API adresi ortamdan değiştirilebilir.
 
 ## Uygulama talimatı
 
-İlgili kaynakları incele, görevi mevcut yapı içinde uygula, değişiklikleri gözden geçir ve ilgili doğrulamaları çalıştır. Sonuçları belgelere yansıt.
+1. Bu dosyayı ve belirtilen kaynakları oku. Mevcut uygulama ile tanımı karşılaştır, belirsizliği kaydet.
+2. Yalnızca bu görevin kapsamını uygula. Ekran metinlerini, alan adlarını, rota ve yanıt biçimlerini koru.
+3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
+4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
 ## İzlenebilirlik kaydı
 
-Gereksinim, görev dosyası, değişen kod ve gerçekleşen doğrulamaları docs/07-pdd-traceability.md ve docs/11-pdd-execution-log.md ile ilişkilendir. Bekleyen işleri belirt.
+Görev 01 / Proje kurulumu. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

@@ -2,52 +2,77 @@
 
 ## Amaç ve kapsam
 
-Yöneticinin kullanıcıları bulmasını ve merkezi rol kataloğundan rol atamasını sağlar. Editör ve yönetici topluluk yorumlarında moderasyon işlemlerini görür.
+Yönetici için kullanıcı arama ve rol atama ekranlarını oluştur. Rol kataloğunda ad, açıklama ve izinleri göster. Topluluk yorum moderasyonu ayrı modülde kalır.
+
+## Referanslar ve bağlam
+
+docs/modules/role-management.md, docs/05-authentication-authorization.md, lib/src/screens/admin_screens.dart, server/server.js. Görev promptu ilgili numaralı dosyadadır.
 
 ## Veri modelleri ve ilişkiler
 
-`roles` ve `permissions` tablolarında `code` alanları bulunur. `role_permissions` rol ile izinleri, `user_roles` kullanıcı ile rolleri ilişkilendirir. `story_comments.status` görünürlük durumunu tutar.
-
-Alanların tam tanımları [veri modeli belgesinde](../03-database-design.md) bulunur.
+Kullanıcı id,username,email,roles; rol code,name,description,permissions alanlarını taşır. Rol kodları admin,editor,learner,viewer. user_roles çoktan çoğa ilişkiyi temsil eder. Seçim kümesi tekrar eden rol kodu içermez.
 
 ## Ekranlar ve kullanıcı akışları
 
-1. Profildeki Yönetim bağlantısı `/admin/users` ekranını açar.
-2. Kullanıcı adı veya e-posta ile arama yapılır.
-3. Kullanıcı seçilince `/admin/users/:id/roles` açılır.
-4. Roller seçilir, kaydedilir ve önceki ekrana dönülür.
-5. Editör veya yönetici topluluk yorumunu gizleyebilir.
+/admin/users üstte Kullanıcı ara alanı, arama simgesi ve ileri düğmesi gösterir. Enter veya ileri ile yükle. Satırda avatar, ad, e-posta, roller ve yönetim ikonu bulunur. Satıra dokununca /admin/users/:id/roles açılır. Kullanıcı adı üstte, her rol açıklama ve izin listesiyle CheckboxListTile kartında, altta Rolleri kaydet düğmesi yer alır.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Rol ekranı durumları
+- İlk açılışta rol kataloğunu ve hedef kullanıcıyı yükle. Kullanıcı adını üstte Kullanıcı: {ad} biçiminde göster.
+- Her kartta rol adı, açıklama ve virgülle ayrılmış izinler bulunur. Checkbox değişince yalnızca yerel seçim güncellenir.
+- Rolleri kaydet sırasında düğmeyi kilitle. Başarıda Roller güncellendi. bildirimiyle geri dön. Hata olursa seçimi koru.
+
+### Ekran sözleşmesi
+- Kullanıcı araması yazılırken otomatik istek zorunlu değildir. Enter veya sağ ok ile arama başlatılır.
+- Kullanıcı satırında üç satır bilgisi, kişi avatarı ve yönetim ikonu yer alır. Satıra dokununca hedef kimliği rota parametresine aktar.
+- Rol kartında ad, açıklama ve izinler birlikte görünür. Seçim değişikliği kaydet düğmesine kadar yalnızca ekranda tutulur.
+### Örnek durum
+Hedef 12 için learner ve editor seçiliyse PUT gövdesi {"roleCodes":["learner","editor"]} olur. Başarılı yanıt sonrası önceki ekrana dön. Kayıt hatasında seçimleri sıfırlama.
+
+## İş kuralları
+
+Aramada limit 50 kullan. Rol ekranında rol kataloğu ve kullanıcı bilgisi yüklenir; mevcut roller işaretlenir. En az bir rol seçilmelidir. Kaydetme tüm seçili rol setini gönderir. Yönetici kendi admin rolünü kaldıramaz. Başarıda Roller güncellendi. bildirimiyle listeye dön.
 
 ## API ve veri iletişimi
 
-`GET /api/admin/users` `page`, `limit`, `search` alır ve `users` dizisini döndürür. `GET /api/admin/roles` rol ve izinleri döndürür. `PUT /api/admin/users/:id/roles` `{roleCodes:[...]}` alır. `PATCH /api/comments/:id/moderation` `{status:"hidden"|"visible"}` alır.
+GET /api/admin/users?search=deniz&limit=50 yanıtında users dizisi bulunur. GET /api/admin/roles rol dizisini döndürür. PUT /api/admin/users/12/roles gövdesi {roleCodes:["learner","editor"]}. Geçersiz rol 400, bulunamayan kullanıcı 404, kendi admin rolünü kaldırma 409 döndürür.
 
-## İş kuralları ve erişim
+### Örnek seçim
+- Hedef kullanıcı 12 için learner seçili gelsin. editor seçilince gönderilen gövde {"roleCodes":["learner","editor"]} olsun.
+- Hiç rol seçilmezse En az bir rol seç. göster ve istek gönderme.
+- Arama metnini Enter veya ok düğmesiyle uygula. Boş sonuçta Kullanıcı bulunamadı ve Arama ölçütünü değiştir. göster.
 
-Kayıt sırasında `learner` atanır. `admin` rol atar, `editor` yorumları yönetir, `learner` kişisel öğrenme işlemlerini yapar, `viewer` açık içeriği okur. En az bir geçerli rol gerekir. Yönetici kendi admin rolünü kaldıramaz.
+## Roller ve erişim
 
-## Doğrulama ve ekran durumları
+Yalnızca admin mobil yönetim rotalarını görür. Sunucu kullanıcı okuma, rol okuma ve rol atama işlemlerini ayrı izinlerle değerlendirir. editor, learner, viewer rol atama arayüzünü görmez.
 
-Liste ve rol yüklemesinde bekleme, boş arama ve yeniden deneme gösterilir. Geçersiz rol 400, izin eksikliği 403, kendi admin rolünü kaldırma 409 döndürür. Kaydetme hatası ekranda gösterilir.
+## Doğrulama ve hata davranışı
+
+Aramada sonuç yoksa Kullanıcı bulunamadı ve ölçütü değiştirme açıklaması göster. Yükleme ve hata/tekrar dene durumlarını ayır. Boş seçimde En az bir rol seç. mesajı göster. Kayıt hatasında seçimleri koru.
 
 ## Modüller arası ilişkiler
 
-Kullanıcı yönetimi kullanıcı listesini sağlar. Kimlik doğrulama oturumu ve rol bilgisi, ana menü ile topluluk ekranlarının görünümünü etkiler.
+Rol değişikliği sonraki oturum ve menü görünürlüğünü, topluluk moderasyonunu ve kişisel öğrenme erişimini etkiler.
 
 ## Mimari ve kodlama kuralları
 
-`AdminUsersScreen` ve `AdminUserRolesScreen` mevcut Riverpod, Dio ve GoRouter düzenini kullanır. Rol kataloğu sunucudan alınır. Sunucuda izinler güncel rol kayıtlarıyla değerlendirilir.
+AdminUsersScreen ve AdminUserRolesScreen admin_screens.dart içinde Dio kullanır. Rol seçimlerini Set<String> ile tut. GoRouter yol parametresinden kullanıcı id al; extra verilmediğinde kullanıcı verisini API üzerinden yükle.
 
-## Test senaryoları ve kabul ölçütleri
+## Test senaryoları
 
-1. Admin arama yapıp geçerli rol atar.
-2. Öğrenci yönetim isteğinde 403 alır.
-3. Bilinmeyen rol 400 döndürür.
-4. Kendi admin rolünü kaldırma 409 döndürür.
-5. Editör yorumu gizler, izinsiz kullanıcı moderasyon yapamaz.
+Arama terimi gönder → eşleşen users listesi. İki rol seç → PUT iki kod içerir. Tümünü kaldır → uyarı. Kendi admin rolünü kaldırmayı dene → 409 ve seçim korunur. learner ile yönetim aç → forbidden.
 
-Bu senaryolar beklenen davranışı tanımlar. Çalıştırılmış doğrulamalar için [test planına](../08-test-plan.md) ve [PDD geliştirme kaydına](../11-pdd-execution-log.md) bakın.
+## Kabul ölçütleri
 
-## İlgili görev promptu
+Arama, seçim ve kayıt akışı çalışır; rol açıklamaları görünür; başarısız kayıtta liste başarılıymış gibi değişmez.
 
-[Rol yönetimi görev promptu](../prompts/05-role-management.md) bu gereksinimleri geliştirme adımlarına bağlar. [API sözleşmesi](../06-api-contracts.md) ve [ekran envanteri](../04-screen-inventory.md) ortak ayrıntıları içerir.
+## Uygulama talimatı
+
+Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya veri modeli ekleme. Önce mevcut davranışı tanımla, ardından uygulanacak değişiklikleri ve doğrulamayı sırala.
+
+## İzlenebilirlik kaydı
+
+Görev 05 / Rol yönetimi. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
+
+[Görev promptu](../prompts/05-role-management.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)

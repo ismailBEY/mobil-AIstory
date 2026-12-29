@@ -33,6 +33,14 @@ Tüm promptlar aşağıdaki başlıkları aynı sırada kullanır. Bir bölüm i
 
 ## Tutarlılık ve kayıt
 
+## Yeniden üretim için ayrıntı düzeyi
+
+- Her ekranı yukarıdan aşağıya tarif edin. Başlık, alan sırası, varsayılanlar, simgeler, boşluklar, düğme metinleri ve gezinme hedeflerini belirtin.
+- Her işlem için başlangıç durumunu, kullanıcı eylemini, istek ve yanıt alanlarını, başarı ve hata sonuçlarını yazın. Örnek kimlikler ve içerikler temsili olmalıdır.
+- Veri alanlarında tür, zorunluluk, varsayılan değer ve ilişkileri belirtin. Veritabanı alanları ile mobil istek alanlarının adlandırmasını ayırın.
+- Modül belgesi davranış sözleşmesini, görev promptu uygulama sırasını ve kabul ölçütlerini taşır. Bir prompt tek başına verildiğinde ilgili modül belgesi ve ortak sözleşmeler de sağlanmalıdır.
+- Mevcut davranış ile hedeflenen değişikliği ayrı yazın. Görsel benzerliği ekran görüntüleriyle doğrulama ve gerçek sıfırdan üretim denemesi henüz yapılmadıysa bunu açıkça belirtin.
+
 - İsimleri [API sözleşmesi](06-api-contracts.md), [veri modeli](03-database-design.md) ve [ekran envanteri](04-screen-inventory.md) ile karşılaştırın. Kodla uyuşmayan bilgileri açıkça belirtin.
 - Var olan davranışla hedeflenen davranışı ayırın. Tamamlanmamış işleri tamamlandı olarak yazmayın.
 - [İzlenebilirlik matrisi](07-pdd-traceability.md) prompt, kod ve doğrulama ilişkisini gösterir. Geliştirme kaydı, gerçekten verilen görevi ve sonucunu belirtir. Sonradan hazırlanan şablonları geçmişte verilmiş komutlar gibi sunmayın.

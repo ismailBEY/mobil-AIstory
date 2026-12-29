@@ -2,50 +2,77 @@
 
 ## Amaç ve kapsam
 
-Kullanıcının profilini ve tercihlerini yönetmesini sağlar. Kayıt, giriş ve oturum akışları [kimlik doğrulama modülündedir](authentication.md). Yönetici kullanıcı araması rol yönetimi modülündedir.
+Profil, profil düzenleme ve öğrenme tercihleri ekranlarını oluştur. Oturum açmış kullanıcı kendi kullanıcı adını ve tercihlerini yönetir. Yönetici rol ataması ayrı modüldedir.
+
+## Referanslar ve bağlam
+
+docs/modules/user-management.md, docs/04-screen-inventory.md, lib/src/screens/account_screens.dart, lib/src/auth/auth_controller.dart. Görev promptu ilgili numaralı dosyadadır.
 
 ## Veri modelleri ve ilişkiler
 
-`users` tablosunda `id`, `username`, `email`, `password`, `avatar`, `xp`, `level`, `streak` bulunur. `user_settings` kullanıcıya bire bir bağlıdır ve `preferred_level`, `native_language`, `notifications_enabled`, `theme` alanlarını tutar. `user_roles` kullanıcı ve rol ilişkisini saklar.
-
-Alanların tam tanımları [veri modeli belgesinde](../03-database-design.md) bulunur.
+Profil id, username, email, roles, xp, preferred_level, streak alanlarını okur. user_settings preferred_level, native_language, theme, notifications_enabled alanlarını taşır. İsteklerde camelCase preferredLevel, nativeLanguage, notificationsEnabled kullanılır; theme system/light/dark değeridir.
 
 ## Ekranlar ve kullanıcı akışları
 
-1. `/profile` kullanıcı bilgileri ve ilerleme özetini gösterir.
-2. `/profile/edit` kullanıcı adını, `/settings` seviye, dil, tema ve bildirim tercihini günceller.
-3. Başarılı değişiklik sonrası ilgili ekranda geri bildirim gösterilir. Çıkış için kimlik doğrulama modülü kullanılır.
+/profile üstte 36 yarıçaplı baş harf avatarı, ortalı kullanıcı adı ve e-posta, ardından XP, Seviye, Günlük seri ve Rol kartı gösterir. learner/admin için Profili düzenle, Ayarlar, Bildirimler, Öğrenme raporu bağlantıları; admin için Yönetim bağlantısı ekle. Altta Çıkış yap bulunur. /profile/edit kullanıcı adı alanını mevcut değerle açar. /settings seviye, ana dil, tema ve bildirim anahtarını sırayla gösterir.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Ayar ekranı ayrıntıları
+- Öğrenme seviyesi açılır listesi A1, A2, B1, B2, C1 sırasındadır. Ana dil listesi Turkish, English, Spanish, French, German sırasındadır.
+- Tema tercihi için Sistem, Açık, Koyu etiketlerini sırasıyla system, light, dark değerlerine eşleştir. Bildirimlere izin ver anahtarını altına koy.
+- Ayarları kaydet düğmesi sırasında Kaydediliyor… göster. Başarıda ekranda kal ve Ayarlar kaydedildi. bildirimi göster.
+
+### Ekran sözleşmesi
+- Profilde baş harf avatarı, kullanıcı adı ve e-posta ortalıdır. İstatistik kartı dört ListTile içerir. Bağlantılar kart şeklinde ve sağ ok ikonludur.
+- Profili düzenle ekranında tek kullanıcı adı alanı ve Değişiklikleri kaydet düğmesi bulunur. Başarılı kayıtta geri dön, hata halinde ekranda kal.
+- Ayarlarda dört kontrolü dikey sırada göster. Seviye, ana dil ve tema açılır liste; bildirim tercihi SwitchListTile olsun.
+### Örnek durum
+GET settings içinde preferred_level=B1, native_language=Turkish, theme=dark, notifications_enabled=1 geldiğinde kontroller B1, Turkish, Koyu ve açık görünür. Kaydederken aynı değerler camelCase alanlarla gönderilir.
+
+## İş kuralları
+
+Kullanıcı adını trim sonrası 3–32 karakter doğrula. Seviye A1,A2,B1,B2,C1; ana dil Turkish,English,Spanish,French,German; tema system,light,dark. Varsayılan A1, Turkish, system ve bildirim açık. Başarılı kayıtta formdan dön veya ayarlarda kalıp başarı mesajı göster. Tema tercihini kaydetmek mevcut açık temanın otomatik değiştiği anlamına gelmez.
 
 ## API ve veri iletişimi
 
-`POST /api/auth/register` `{username,email,password,nativeLanguage}` alır. `POST /api/auth/login` `{username,password}` alır ve token ile kullanıcı döndürür. `GET /api/auth/me` oturumu doğrular. `PATCH /api/user/profile` profil alanlarını günceller. `GET/PATCH /api/user/settings` tercihleri okur ve kaydeder.
+GET /api/auth/me profil ve rolleri döndürür. PATCH /api/user/profile {username:"deniz"} alır. GET /api/user/settings snake_case alanları döndürür. PATCH /api/user/settings {preferredLevel:"B1",nativeLanguage:"Turkish",theme:"system",notificationsEnabled:true} gönderir.
 
-## İş kuralları ve erişim
+### Profil düzenleme örneği
+- /auth/me yanıtındaki username alanını metin kutusuna yerleştir. En fazla 32 karakter girilebilsin.
+- 'ab' değeri kaydedilmez ve Kullanıcı adı 3–32 karakter olmalı. mesajı görünür.
+- 'deniz' için PATCH /api/user/profile {"username":"deniz"} gönder. Başarıda önceki ekrana dön, hatada metni koru.
 
-Kullanıcı adı 3–32, parola 6–128 karakterdir. E-posta geçerli ve benzersiz olmalıdır. Yeni kullanıcı `learner` rolünü alır. Profil ve ayarlar oturum sahibine aittir. Kullanıcı araması rol yönetimi akışında yetkili kullanıcıya açılır.
+## Roller ve erişim
 
-## Doğrulama ve ekran durumları
+learner/admin kişisel düzenleme ve ayar bağlantılarını görür. viewer/editor profil özetini ve çıkışı görür. Yönetim bağlantısı yalnızca admin rolünde görünür.
 
-Formda zorunlu alan ve biçim hataları gösterilir. Yinelenen kullanıcı adı veya e-posta için anlaşılır mesaj sunulur. Oturum doğrulanamazsa girişe dönülür. Kaydetme sırasında düğme bekleme durumuna geçer. Başarıda geri bildirim gösterilir.
+## Doğrulama ve hata davranışı
+
+Profil yüklenirken LoadingPanel, başarısızsa ErrorPanel göster. Kaydetme sırasında düğmeyi kilitle. Geçersiz kullanıcı adında alan hatası göster. Başarısız kayıtta girilen değerleri koru; başarılı ayarda Ayarlar kaydedildi. mesajını göster.
 
 ## Modüller arası ilişkiler
 
-Ana sayfa oturum bilgisini kullanır. Rol yönetimi kullanıcı aramasını, bildirim ve raporlama profilden açılan ekranları sağlar.
+Auth oturumu ve profil bilgisi dashboard menüsünü besler. Bildirim ve raporlama profilden açılır. Rol yönetimi yalnızca admin bağlantısını kullanır.
 
 ## Mimari ve kodlama kuralları
 
-`AuthRepository` API çağrılarını, `AuthController` oturum durumunu yönetir. Token `flutter_secure_storage` içinde tutulur. Profil ve ayarlar `account_screens.dart` içinde mevcut Dio ve GoRouter düzenini kullanır.
+ProfileScreen, EditProfileScreen ve SettingsScreen account_screens.dart içinde ScreenFrame kullanır. Dio ile yükle/kaydet, mounted kontrolünden sonra setState uygula. TextEditingController nesnesini dispose et.
 
-## Test senaryoları ve kabul ölçütleri
+## Test senaryoları
 
-1. Geçerli kayıt 201 döndürür ve öğrenci rolü atanır.
-2. Geçersiz e-posta veya kısa parola reddedilir.
-3. Doğru giriş oturumu açar, yanlış parola hata gösterir.
-4. Profil ve ayarlar kaydedilip yeniden okunur.
-5. Çıkıştan sonra korunan ekran girişe yönlendirir.
+Profil yükle → avatar baş harfi ve istatistikler görünür. İki harfli ad kaydet → hata. B1 ve koyu tema kaydet → PATCH alanları doğru. Ağ hatası → form değerleri kalır. Admin → Yönetim bağlantısı görünür.
 
-Bu senaryolar beklenen davranışı tanımlar. Çalıştırılmış doğrulamalar için [test planına](../08-test-plan.md) ve [PDD geliştirme kaydına](../11-pdd-execution-log.md) bakın.
+## Kabul ölçütleri
 
-## İlgili görev promptu
+Profil sırası, düzenleme ve ayar alanları tanımla eşleşir; kaydedilen tercihler tekrar yüklenir; başarısız işlem başarı mesajı üretmez.
 
-[Kullanıcı yönetimi görev promptu](../prompts/04-user-management.md) bu gereksinimleri geliştirme adımlarına bağlar. [API sözleşmesi](../06-api-contracts.md) ve [ekran envanteri](../04-screen-inventory.md) ortak ayrıntıları içerir.
+## Uygulama talimatı
+
+Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya veri modeli ekleme. Önce mevcut davranışı tanımla, ardından uygulanacak değişiklikleri ve doğrulamayı sırala.
+
+## İzlenebilirlik kaydı
+
+Görev 04 / Kullanıcı yönetimi. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
+
+[Görev promptu](../prompts/04-user-management.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)

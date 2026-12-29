@@ -54,10 +54,10 @@
 | 1 | PDD kapsamı, gereksinim, mimari, veri modeli, ekran akışları ve prompt seti | Tamamlandı |
 | 2 | Veritabanı, güvenli migration, roller/izinler ve online CRUD API | Tamamlandı; yerel DB yedekli migration edildi |
 | 3 | Flutter API istemcisi, Riverpod auth, güvenli token ve yönlendirme | Tamamlandı |
-| 4 | Kayıt/giriş, dashboard, hikâye üretim/okuma ve anlama testi | Kodlandı; gerçek Gemini isteği henüz çalıştırılmadı |
+| 4 | Kayıt/giriş, dashboard, hikâye üretim/okuma ve anlama testi | Kodlandı; önceki Gemini ve Android giriş doğrulama bilgileri için `08-test-plan.md` kaydına bakın. |
 | 5 | Kütüphane, keşif, yer imi, yorum, rapor ve lider tablosu | Tamamlandı ve backend testinde doğrulandı |
 | 6 | Profil, ayarlar, bildirimler ve rol yönetimi | Tamamlandı; backend testinde doğrulandı |
-| 7 | Statik analiz, Flutter widget ve backend entegrasyon testleri, Android APK | Geçti; bağlı cihazda kabul testi bekliyor |
+| 7 | Statik analiz, Flutter widget ve backend entegrasyon testleri, Android APK | Önceki kontroller geçti; Android giriş doğrulaması ve güncel ortamın sınırları `08-test-plan.md` içinde kayıtlı. Tam cihaz kabul testi bekliyor. |
 | 8 | Remote HTTPS deploy, secrets, GitHub CI çalıştırma ve release imzası | Dağıtım şablonu hazır; dış servis/hesap ayarı bekliyor |
 
 ## Mevcut Durum (2026-12-09)

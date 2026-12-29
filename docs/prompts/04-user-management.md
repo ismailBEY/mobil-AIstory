@@ -2,56 +2,78 @@
 
 ## Amaç ve kapsam
 
-Profil ve ayar işlemlerini, yönetici kullanıcı aramasını geliştir. Kayıt ve giriş için kimlik doğrulama görevini kullan.
+Profil, profil düzenleme ve öğrenme tercihleri ekranlarını oluştur. Oturum açmış kullanıcı kendi kullanıcı adını ve tercihlerini yönetir. Yönetici rol ataması ayrı modüldedir.
 
 ## Referanslar ve bağlam
 
-docs/modules/user-management.md, docs/modules/authentication.md, docs/05-authentication-authorization.md, docs/06-api-contracts.md, lib/src/screens/account_screens.dart
+docs/modules/user-management.md, docs/04-screen-inventory.md, lib/src/screens/account_screens.dart, lib/src/auth/auth_controller.dart. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
-users kullanıcı adı ve profil bilgilerini, user_settings seviye, dil, bildirim ve tema tercihlerini tutar. user_roles rol ilişkisini sağlar.
+Profil id, username, email, roles, xp, preferred_level, streak alanlarını okur. user_settings preferred_level, native_language, theme, notifications_enabled alanlarını taşır. İsteklerde camelCase preferredLevel, nativeLanguage, notificationsEnabled kullanılır; theme system/light/dark değeridir.
 
 ## Ekranlar ve kullanıcı akışları
 
-/profile profil özetini, /profile/edit düzenlemeyi, /settings tercihleri gösterir. /admin/users arama ve sayfalama sunar.
+/profile üstte 36 yarıçaplı baş harf avatarı, ortalı kullanıcı adı ve e-posta, ardından XP, Seviye, Günlük seri ve Rol kartı gösterir. learner/admin için Profili düzenle, Ayarlar, Bildirimler, Öğrenme raporu bağlantıları; admin için Yönetim bağlantısı ekle. Altta Çıkış yap bulunur. /profile/edit kullanıcı adı alanını mevcut değerle açar. /settings seviye, ana dil, tema ve bildirim anahtarını sırayla gösterir.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Ayar ekranı ayrıntıları
+- Öğrenme seviyesi açılır listesi A1, A2, B1, B2, C1 sırasındadır. Ana dil listesi Turkish, English, Spanish, French, German sırasındadır.
+- Tema tercihi için Sistem, Açık, Koyu etiketlerini sırasıyla system, light, dark değerlerine eşleştir. Bildirimlere izin ver anahtarını altına koy.
+- Ayarları kaydet düğmesi sırasında Kaydediliyor… göster. Başarıda ekranda kal ve Ayarlar kaydedildi. bildirimi göster.
+
+### Ekran sözleşmesi
+- Profilde baş harf avatarı, kullanıcı adı ve e-posta ortalıdır. İstatistik kartı dört ListTile içerir. Bağlantılar kart şeklinde ve sağ ok ikonludur.
+- Profili düzenle ekranında tek kullanıcı adı alanı ve Değişiklikleri kaydet düğmesi bulunur. Başarılı kayıtta geri dön, hata halinde ekranda kal.
+- Ayarlarda dört kontrolü dikey sırada göster. Seviye, ana dil ve tema açılır liste; bildirim tercihi SwitchListTile olsun.
+### Örnek durum
+GET settings içinde preferred_level=B1, native_language=Turkish, theme=dark, notifications_enabled=1 geldiğinde kontroller B1, Turkish, Koyu ve açık görünür. Kaydederken aynı değerler camelCase alanlarla gönderilir.
 
 ## İş kuralları
 
-Kullanıcı kendi profil ve ayarlarını günceller. Kullanıcı adı 3–32 karakterdir. Yönetici aramasında sayfa boyutu sınırlandırılır.
+Kullanıcı adını trim sonrası 3–32 karakter doğrula. Seviye A1,A2,B1,B2,C1; ana dil Turkish,English,Spanish,French,German; tema system,light,dark. Varsayılan A1, Turkish, system ve bildirim açık. Başarılı kayıtta formdan dön veya ayarlarda kalıp başarı mesajı göster. Tema tercihini kaydetmek mevcut açık temanın otomatik değiştiği anlamına gelmez.
 
 ## API ve veri iletişimi
 
-PATCH /api/user/profile username ve avatar alır. GET/PATCH /api/user/settings tercihleri okur ve yazar. GET /api/admin/users page, limit, search ile kullanıcıları döndürür.
+GET /api/auth/me profil ve rolleri döndürür. PATCH /api/user/profile {username:"deniz"} alır. GET /api/user/settings snake_case alanları döndürür. PATCH /api/user/settings {preferredLevel:"B1",nativeLanguage:"Turkish",theme:"system",notificationsEnabled:true} gönderir.
+
+### Profil düzenleme örneği
+- /auth/me yanıtındaki username alanını metin kutusuna yerleştir. En fazla 32 karakter girilebilsin.
+- 'ab' değeri kaydedilmez ve Kullanıcı adı 3–32 karakter olmalı. mesajı görünür.
+- 'deniz' için PATCH /api/user/profile {"username":"deniz"} gönder. Başarıda önceki ekrana dön, hatada metni koru.
 
 ## Roller ve erişim
 
-Profil işlemleri profile:read:own ve profile:update:own izinlerine bağlıdır. Kullanıcı araması user:read ister.
+learner/admin kişisel düzenleme ve ayar bağlantılarını görür. viewer/editor profil özetini ve çıkışı görür. Yönetim bağlantısı yalnızca admin rolünde görünür.
 
 ## Doğrulama ve hata davranışı
 
-Yinelenen kullanıcı adı için çakışma mesajı göster. Geçersiz tercihleri reddet. Yükleme, boş arama ve bağlantı hatalarını göster.
+Profil yüklenirken LoadingPanel, başarısızsa ErrorPanel göster. Kaydetme sırasında düğmeyi kilitle. Geçersiz kullanıcı adında alan hatası göster. Başarısız kayıtta girilen değerleri koru; başarılı ayarda Ayarlar kaydedildi. mesajını göster.
 
 ## Modüller arası ilişkiler
 
-Kimlik doğrulama kullanıcıyı sağlar. Rol yönetimi arama sonucundan rol ekranını açar.
+Auth oturumu ve profil bilgisi dashboard menüsünü besler. Bildirim ve raporlama profilden açılır. Rol yönetimi yalnızca admin bağlantısını kullanır.
 
 ## Mimari ve kodlama kuralları
 
-Mevcut Dio ve Riverpod akışını kullan. Profil ve ayar verilerini sunucudan yenile.
+ProfileScreen, EditProfileScreen ve SettingsScreen account_screens.dart içinde ScreenFrame kullanır. Dio ile yükle/kaydet, mounted kontrolünden sonra setState uygula. TextEditingController nesnesini dispose et.
 
 ## Test senaryoları
 
-Geçerli profil → güncellenir. Aynı kullanıcı adı → 409. Yetkisiz arama → 403. Tercih kaydı → yeniden açılışta korunur.
+Profil yükle → avatar baş harfi ve istatistikler görünür. İki harfli ad kaydet → hata. B1 ve koyu tema kaydet → PATCH alanları doğru. Ağ hatası → form değerleri kalır. Admin → Yönetim bağlantısı görünür.
 
 ## Kabul ölçütleri
 
-Profil ve ayarlar sunucu verisiyle eşleşir. Yönetici araması rol koşuluna uyar.
+Profil sırası, düzenleme ve ayar alanları tanımla eşleşir; kaydedilen tercihler tekrar yüklenir; başarısız işlem başarı mesajı üretmez.
 
 ## Uygulama talimatı
 
-İlgili kaynakları incele, görevi mevcut yapı içinde uygula, değişiklikleri gözden geçir ve ilgili doğrulamaları çalıştır. Sonuçları belgelere yansıt.
+1. Bu dosyayı ve belirtilen kaynakları oku. Mevcut uygulama ile tanımı karşılaştır, belirsizliği kaydet.
+2. Yalnızca bu görevin kapsamını uygula. Ekran metinlerini, alan adlarını, rota ve yanıt biçimlerini koru.
+3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
+4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
 ## İzlenebilirlik kaydı
 
-Gereksinim, görev dosyası, değişen kod ve gerçekleşen doğrulamaları docs/07-pdd-traceability.md ve docs/11-pdd-execution-log.md ile ilişkilendir. Bekleyen işleri belirt.
+Görev 04 / Kullanıcı yönetimi. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

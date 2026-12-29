@@ -11,8 +11,8 @@
 | Bildirimler ve raporlama | `modules/notification.md`, `modules/reporting.md` | `prompts/08-notification.md`, `prompts/09-reporting.md` | Account screens ve `/api/user/*` | Ayar kalıcılığı/kelimesiz rapor backend testi |
 | Gerçek online API; deploy yapılandırması | `02-technical-architecture.md`, `06-api-contracts.md`, `09-functional-requirements.md` | `prompts/10-testing.md`, `prompts/11-testing-and-release.md` | `lib/src/core/api_client.dart`, `server/Dockerfile`, `server/docker-compose.yml` | Local API testi; cloud HTTPS dağıtımı bekliyor |
 | Loading/error/empty/success davranışları | `10-ui-ux-guidelines.md`, `04-screen-inventory.md` | `prompts/10-testing.md` | `lib/src/screens/shared.dart` ve ekran state'leri | Widget testi ve ekran incelemesi |
-| Kişisel kitaplık, arama ve paylaşım | `modules/library.md` | `prompts/07-story-learning-module.md` | `lib/src/screens/learning_screens.dart`, `server/server.js` | Kitaplık, paylaşım ve sahiplik senaryoları |
-| Topluluk, yorumlar ve lider tablosu | `modules/community-discovery.md` | `prompts/07-story-learning-module.md`, `prompts/05-role-management.md` | `lib/src/screens/learning_screens.dart`, `server/server.js` | Yorum ve moderasyon senaryoları |
+| Kişisel kitaplık, arama ve paylaşım | `modules/library.md` | `prompts/12-library.md` | `lib/src/screens/learning_screens.dart`, `server/server.js` | Kitaplık, paylaşım ve sahiplik senaryoları |
+| Topluluk, yorumlar ve lider tablosu | `modules/community-discovery.md` | `prompts/13-community-discovery.md`, `prompts/05-role-management.md` | `lib/src/screens/learning_screens.dart`, `server/server.js` | Yorum ve moderasyon senaryoları |
 
 ## Uygulama kuralı
 

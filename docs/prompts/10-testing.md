@@ -1,57 +1,87 @@
-# Test görev promptu
+# Test planı ve doğrulama görev promptu
 
 ## Amaç ve kapsam
 
-Flutter ve backend iş akışlarını mevcut test planına göre doğrula.
+Flutter ve backend için tekrarlanabilir doğrulama senaryoları oluştur. Mevcut testleri koru, eksik ekran senaryolarını ayrı testlere böl. Gerçek çalıştırma sonuçlarını kaydet.
 
 ## Referanslar ve bağlam
 
-docs/08-test-plan.md, docs/06-api-contracts.md, server/server.test.js, test/
+docs/08-test-plan.md, docs/04-screen-inventory.md, docs/06-api-contracts.md, test/, server/server.test.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
-Backend testleri geçici SQLite kullanır. Kullanıcı, hikâye, rol, test ve ilerleme kayıtları senaryoya göre hazırlanır.
+Test verisi için learner, viewer, editor, admin kullanıcıları; id 12 hikâye, soru ve seçenek kimlikleri, okunmamış bildirim ve quiz denemesi üret. Geçici SQLite kullan; gerçek stories.db dosyasını test için değiştirme.
 
 ## Ekranlar ve kullanıcı akışları
 
-Kayıt, giriş, üretim, okuma, test ve rol görünürlüğü senaryolarını ilgili ekranlarda değerlendir. Cihaz kontrolü ayrıca kaydedilir.
+Widget testlerinde kayıt formu, üretim formu, okuyucu, quiz, kitaplık, keşif, profil ve rapor durumlarını ayrı senaryolarla doğrula. LoadingPanel, ErrorPanel, EmptyPanel ve SnackBar metinlerini kontrol et. Küçük ekran ve klavye açık form için taşma kontrolü ekle.
+
+Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+
+### Örnek test düzeni
+- given: boş kayıt formu. when: Hesap oluştur düğmesine dokun. then: zorunlu alan uyarıları görünür, ağ çağrısı yapılmaz.
+- given: id 12 hikâyesi ve başarısız paylaşım yanıtı. when: paylaş düğmesine dokun. then: hata gösterilir, is_shared değişmez.
+- given: üç sorudan ikisi yanıtlandı. when: Testi tamamla. then: eksik yanıt mesajı gösterilir, POST yapılmaz.
+
+Örnek test düzeni
+- given: boş kayıt formu. when: Hesap oluştur düğmesine dokun. then: zorunlu alan uyarıları görünür, ağ çağrısı yapılmaz.
+- given: id 12 hikâyesi ve başarısız paylaşım yanıtı. when: paylaş düğmesine dokun. then: hata gösterilir, is_shared değişmez.
+- given: üç sorudan ikisi yanıtlandı. when: Testi tamamla. then: eksik yanıt mesajı gösterilir, POST yapılmaz.
+
+Kontrol kaydı
+- Her senaryoda başlangıç verisini, eylemi, gözlenen sonucu ve çalıştırma durumunu kaydet. Çalıştırılmayanları bekliyor olarak işaretle.
+- Testte geçici SQLite ve örnek AI yanıtı kullan. Gerçek kullanıcı verisi veya dış AI kotası tüketilmesi gerekmemeli.
+- Komut çıktısını kısa özetle. Mevcut test sayısını çalıştırmadan varsayma.
 
 ## İş kuralları
 
-Gerçek kullanıcı verisini test için değiştirme. AI yanıtı gerektiren senaryolarda sahte yanıt kullan. Gerçek hizmet kontrolünü ayrı kaydet.
+Her test bağımsız kurulum ve temizleme kullanır. Ağ yanıtını kontrollü örneklerle temsil et. Başarı, boş sonuç, geçersiz girdi, bağlantı hatası ve rol görünürlüğü için beklenen sonucu açıkça yaz. Gerçek Gemini çağrısı gerektirmeyen testlerde örnek üretim çıktısı kullan.
 
 ## API ve veri iletişimi
 
-API testleri yanıt kodunu ve gövdeyi doğrular. Auth, rol, sahiplik ve puanlama senaryolarını kapsar.
+Flutter testinde Dio yanıtlarını kontrollü örneklerle temsil et. Backend npm test komutu server.test.js çalıştırır. /api/auth/register, /api/stories/generate, /api/stories/:id/quiz-attempts, /api/user/report ve /api/admin/users uçları için örnek yanıtları kullan.
+
+### Kontrol kaydı
+- Her senaryoda başlangıç verisini, eylemi, gözlenen sonucu ve çalıştırma durumunu kaydet. Çalıştırılmayanları bekliyor olarak işaretle.
+- Testte geçici SQLite ve örnek AI yanıtı kullan. Gerçek kullanıcı verisi veya dış AI kotası tüketilmesi gerekmemeli.
+- Komut çıktısını kısa özetle. Mevcut test sayısını çalıştırmadan varsayma.
 
 ## Roller ve erişim
 
-Learner, editor, viewer ve admin için izinli ve izinsiz işlemler beklenen sonuçlarla karşılaştırılır.
+Test kullanıcıları rol bazlı görünür menüleri ve izinli işlemlerin sonuçlarını temsil eder. Kişisel kayıtların farklı kullanıcılar arasında karışmadığını geçici veriyle doğrula.
 
 ## Doğrulama ve hata davranışı
 
-Başarısız kontrollerin nedenini kaydet. Çalıştırılmayan cihaz ve dış hizmet kontrollerini açık bırak.
+Başarısız testi gizleme. Çalışmayan platform veya eksik ortamı bekliyor olarak kaydet. API hatasında düğme tekrar etkinleşmesini ve girilen form verisinin korunmasını doğrula.
 
 ## Modüller arası ilişkiler
 
-Tüm modüllerin kabul ölçütleri test planına bağlanır.
+Tüm modüllerin kabul ölçütleri bu senaryolara bağlanır. Yayın görevi doğrulama sonuçlarını kullanır.
 
 ## Mimari ve kodlama kuralları
 
-Flutter widget testlerini test/ altında, Node entegrasyon testlerini server altında tut. Gizli değerleri çıktıya yazma.
+flutter analyze ve flutter test proje kökünde, npm test server/ içinde çalışır. Widget testinde sağlayıcıları kontrollü değerlerle değiştir. Test adı giriş, eylem ve beklenen sonucu anlatsın.
 
 ## Test senaryoları
 
-Geçerli kayıt → 201. Oturumsuz istek → 401. Yetkisiz işlem → 403. Geçerli test → doğru puan ve XP.
+- Kayıt formu boşken gönderime basıldığında alan uyarıları görünür ve ağ çağrısı yapılmaz.
+- Hikâye paylaşımı başarısız döndüğünde düğmenin paylaşım durumu değişmez.
+- Üç sorudan ikisi yanıtlandığında test gönderilmez. Üçü de yanıtlandığında sunucu sonucu açılır.
+- Rapor örneğinde iki üretim ve bir test varsa özet 2 ve 1 gösterir. Okuma konumu kaydı üretim sayısını değiştirmez.
+
+Boş kayıt → alan hatası. Geçerli giriş → dashboard. Üretim hatası → tekrar dene. Quiz eksik cevap → gönderilmez. Kitaplık silme iptali → kayıt kalır. Rapor yalnızca üretilen sayıyı sayar. Rol seçimi boş → uyarı.
 
 ## Kabul ölçütleri
 
-Çalıştırılan testlerin sonucu ve kapsamı kaydedilir. Çalıştırılmayan senaryolar başarılı olarak işaretlenmez.
+Çalıştırılan komutlar ve sonuçlar kaydedilir; testler gerçek kullanıcı verisini değiştirmez; otomatik kapsam ile yalnızca planlanan senaryolar ayrılır.
 
 ## Uygulama talimatı
 
-İlgili kaynakları incele, görevi mevcut yapı içinde uygula, değişiklikleri gözden geçir ve ilgili doğrulamaları çalıştır. Sonuçları belgelere yansıt.
+1. Bu dosyayı ve belirtilen kaynakları oku. Mevcut uygulama ile tanımı karşılaştır, belirsizliği kaydet.
+2. Yalnızca bu görevin kapsamını uygula. Ekran metinlerini, alan adlarını, rota ve yanıt biçimlerini koru.
+3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
+4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
 ## İzlenebilirlik kaydı
 
-Gereksinim, görev dosyası, değişen kod ve gerçekleşen doğrulamaları docs/07-pdd-traceability.md ve docs/11-pdd-execution-log.md ile ilişkilendir. Bekleyen işleri belirt.
+Görev 10 / Test planı ve doğrulama. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
