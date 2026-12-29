@@ -22,7 +22,18 @@ const storySchema = {
     required: ['title', 'sentences', 'quiz', 'info']
 };
 
-function validateStory(story) {
+function isEnglishText(text) {
+    const words = (text.toLowerCase().match(/[a-zçğıöşü]+/g) || []);
+    const markers = new Set(['the', 'a', 'an', 'is', 'was', 'were', 'he', 'she', 'they',
+        'his', 'her', 'and', 'to', 'in', 'at', 'it', 'of', 'with', 'on', 'had', 'there']);
+    const turkish = new Set(['bir', 've', 'bu', 'çok', 'için', 'ile', 'ona', 'ben', 'dedi',
+        'olduğunu', 'vardı', 'gibi', 'sonra', 'olarak', 'ama', 'daha', 'onu', 'evine']);
+    const englishCount = words.filter(w => markers.has(w)).length;
+    const turkishCount = words.filter(w => turkish.has(w)).length;
+    return englishCount >= 3 && englishCount > turkishCount * 2;
+}
+
+function validateStory(story, sourceLanguage, targetLanguage) {
     if (!story || typeof story.title !== 'string' || !story.title.trim() ||
         !Array.isArray(story.sentences) || story.sentences.length < 12 || story.sentences.length > 15 ||
         story.sentences.some(s => !s || typeof s.source !== 'string' || !s.source.trim() ||
@@ -41,12 +52,21 @@ function validateStory(story) {
         story.info.keyPoints.some(p => typeof p !== 'string' || !p.trim())) {
         throw new Error('Ollama returned invalid story information.');
     }
+    if (sourceLanguage === 'English' && !isEnglishText(story.sentences.map(s => s.source).join(' '))) {
+        throw new Error('Ollama source text is not English.');
+    }
+    if (targetLanguage === 'English' && !isEnglishText(story.sentences.map(s => s.target).join(' '))) {
+        throw new Error('Ollama translation is not English.');
+    }
     return story;
 }
 
 async function generateStory(level, topic, sourceLanguage = 'English', targetLanguage = 'Turkish') {
     const prompt = `You are a language tutor. Write a coherent story of 12 to 15 complete
 sentences in ${sourceLanguage}, at CEFR level ${level}, about: ${JSON.stringify(topic)}.
+IMPORTANT: The source field of EVERY sentence must be written in ${sourceLanguage}.
+The topic can be in another language. Translate its meaning mentally into
+${sourceLanguage} before writing. Never copy the translation into source.
 Use one complete sentence per sentences array entry. Give the story a beginning,
 development and ending with specific events and motivations. Use vocabulary
 and sentence complexity suitable for the level. Translate each sentence into ${targetLanguage}.
@@ -70,7 +90,7 @@ Return only JSON with this shape:
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 model: process.env.OLLAMA_MODEL || 'llama3.1:latest',
-                prompt: prompt + (attempt ? '\nReturn 12-15 sentence pairs and five distinct questions with four options each. Check that each correctIndex matches the story.' : ''),
+                prompt: prompt + (attempt ? `\nRewrite the source sentences entirely in ${sourceLanguage}; translations must be in ${targetLanguage}. Return 12-15 sentence pairs and five distinct questions.` : ''),
                 format: storySchema,
                 stream: false,
                 options: { temperature: 0.3 }
@@ -80,7 +100,7 @@ Return only JSON with this shape:
         if (!response.ok) throw new Error(`Ollama returned HTTP ${response.status}.`);
         const result = await response.json();
         try {
-            return validateStory(JSON.parse(result.response));
+            return validateStory(JSON.parse(result.response), sourceLanguage, targetLanguage);
         } catch (error) {
             validationError = error;
             console.warn(`Ollama output validation failed (attempt ${attempt + 1}).`);
@@ -89,4 +109,4 @@ Return only JSON with this shape:
     throw validationError;
 }
 
-module.exports = { generateStory, validateStory };
+module.exports = { generateStory, validateStory, isEnglishText };

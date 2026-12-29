@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { validateStory } = require('./ollamaStoryService');
+const { validateStory, isEnglishText } = require('./ollamaStoryService');
 
 function sample() {
     return {
@@ -19,6 +19,14 @@ function sample() {
 
 test('accepts five questions and learning information', () => {
     assert.equal(validateStory(sample()).quiz.length, 5);
+});
+
+test('detects Turkish source text even when labeled English', () => {
+    assert.equal(isEnglishText('The cat was in the house. She went to the door.'), true);
+    assert.equal(isEnglishText('Bir araba vardı. Arabanın rengi maviydi. Ben ona teşekkür ettim.'), false);
+    const story = sample();
+    story.sentences = story.sentences.map(() => ({ source: 'Bir kedi vardı.', target: 'Kedi uyudu.' }));
+    assert.throws(() => validateStory(story, 'English', 'Turkish'), /not English/);
 });
 test('rejects missing questions, invalid answers and incomplete information', () => {
     const short = sample();
