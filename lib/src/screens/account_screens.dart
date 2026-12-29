@@ -561,7 +561,7 @@ class _ActivityReportScreenState extends ConsumerState<ActivityReportScreen> {
                 child: Column(
                   children: [
                     _ReportValue(
-                      label: 'Bu hafta okunan hikâye',
+                      label: 'Bu hafta oluşturulan hikâye',
                       value: '${_report['storiesThisWeek'] ?? 0}',
                     ),
                     _ReportValue(
