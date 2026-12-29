@@ -57,3 +57,9 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 - Bulut ortamı, kalıcı disk, `JWT_SECRET`, erişilebilir Ollama servisi ve HTTPS adresi barındırma ortamında yapılandırılmalıdır.
 - Android release imzalama anahtarı ve mağaza yayın bilgileri dış platforma bağlıdır.
 - GitHub Actions workflow'u hazırdır; workflow'un çalışması için proje bir GitHub deposuna gönderilmelidir.
+
+## Test kayıtlarının güncellenmesi
+
+- `08-test-plan.md` içindeki eski tek widget testi ifadesi güncel 11 testin kapsamına göre düzeltildi. Kontrollü yanıtlarla yapılan testler ve Android cihazda gözlenen akış ayrı belirtildi.
+- Ollama için üç doğrulama testinin ayrı çalıştırıldığı ve mevcut `npm test` komutuna dahil olmadığı kaydedildi.
+- Tüm rota matrisi, güncel tam backend çalıştırması, uzak HTTPS ve mağaza doğrulamaları bekleyen işler olarak işaretlendi. Bu belge düzenlemesinde yeni test çalıştırılmadı.

@@ -31,7 +31,7 @@
 - Rapor etiketi, XP ve son test gösterimi.
 - Bildirim boş durumu, geçersiz JSON için varsayılan mesaj ve okundu işlemi.
 
-Yeni testler kontrollü Dio yanıtları kullanır. Gerçek Gemini çağrısı, canlı cihazda gezinme, tüm rotaların uçtan uca testi ve mağaza derlemesi bu çalışmanın kapsamına girmedi.
+Yeni testler kontrollü Dio yanıtları kullanır. Gerçek Ollama çağrısı, canlı cihazda gezinme, tüm rotaların uçtan uca testi ve mağaza derlemesi bu otomatik test çalışmasının kapsamına girmedi. Android cihaz akışı ayrıca yukarıda kaydedildi.
 
 ## Backend unit/integration
 
@@ -56,7 +56,13 @@ Yeni testler kontrollü Dio yanıtları kullanır. Gerçek Gemini çağrısı, c
 - Story reader, quiz puanı ve progress restore
 - Küçük ekran, büyük metin, klavye açılışı ve erişilebilir label
 
-Şu an otomatik Flutter widget testi register ekranındaki zorunlu alan ve format validasyonlarını kapsar. Diğer rota/widget senaryoları bu planda kalmıştır.
+Otomatik Flutter widget testleri kayıt, hikâye formu, kitaplık, keşif, quiz, rapor ve bildirim durumlarının bir bölümünü kapsar. Tüm 21 rotanın erişim ve yönlendirme matrisi, model testleri ve farklı ekran boyutları için kapsam henüz tamamlanmadı.
+
+## Kalan doğrulama işleri
+
+- Ollama doğrulama testleri ayrı olarak `node --test server/ollamaStoryService.test.js` ile çalıştırıldı; üç test geçti. Mevcut `npm test` komutu yalnızca `server.test.js` dosyasını çalıştırır.
+- Tam backend test takımının güncel sürümle yeniden çalıştırılması, tüm rotaların otomatik doğrulanması ve farklı ekran boyutlarının kontrolü bekliyor.
+- Uzak HTTPS ortamı, mağaza derlemeleri ve yayın doğrulaması bekliyor. Yerel cihaz akışı bu kontrollerin yerine geçmez.
 
 ## Uçtan uca demo
 
