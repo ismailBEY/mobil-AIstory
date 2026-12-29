@@ -47,6 +47,11 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 - Yerel API sağlık yanıtı başarılıydı. Konteyner Ollama model listesine erişti.
 - Yapılandırmada yayınlanmış HTTPS API adresi bulunamadı. Uzak erişim doğrulaması bekliyor.
 
+## Android uçtan uca kabul akışı — 2026-12-29
+
+- Emülatörde kayıt, giriş, hikâye üretimi, çift dilli okuyucu, beş soruluk test, sonuç, kitaplık ve rapor açıldı. Ayrıntılar `08-test-plan.md` içindedir.
+- Yerel üretimde bir çıktı yeniden denendi. Çeviri anlatımı için iyileştirme ihtiyacı gözlendi.
+
 ## Yayın için dış ortama bağlı adımlar
 
 - Bulut ortamı, kalıcı disk, `JWT_SECRET`, erişilebilir Ollama servisi ve HTTPS adresi barındırma ortamında yapılandırılmalıdır.

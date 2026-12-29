@@ -1,5 +1,13 @@
 # Test Planı
 
+## Android uçtan uca kullanıcı akışı — 2026-12-29
+
+- Bağlı Android emülatöründe yeni deneme hesabı oluşturuldu ve giriş yapıldı. Ana sayfa açıldı.
+- A1 seviyesinde English → Turkish hikâyesi üretildi. Okuyucuda İngilizce kaynak, Türkçe çeviri, özet, üç bilgi maddesi ve beş soru görüldü.
+- Beş soru yanıtlandı. Sonuç ekranı 2/5, %40 ve +8 XP gösterdi. Kitaplıkta hikâye ve öğrenme raporunda son testler açıldı.
+- İlk üretim çıktısı doğrulamadan geçmedi ve otomatik tekrarlandı. Üretim süresi model ve donanıma bağlıdır. Türkçe çeviride anlatım hataları gözlendi.
+- Kontrol yerel Docker API ve Ollama ile yapıldı. Uzak HTTPS ortamı bu akışta kullanılmadı.
+
 ## Uzak erişim kontrolü — 2026-12-29
 
 - Yerel `http://localhost:5000/api/health` çağrısı `{"status":"ok"}` döndürdü. Docker API servisi sağlıklıydı.
