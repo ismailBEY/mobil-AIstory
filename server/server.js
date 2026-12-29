@@ -6,6 +6,7 @@ require('dotenv').config();
 
 const db = require('./db');
 const storyService = require('./storyService');
+const ollamaStoryService = require('./ollamaStoryService');
 const authMiddleware = require('./authMiddleware');
 
 const app = express();
@@ -431,8 +432,8 @@ app.post('/api/stories/generate', authMiddleware, authMiddleware.requirePermissi
     try {
         // Generate story and cover data in parallel
         const [storyData, coverData] = await Promise.all([
-            storyService.generateStory(level, normalizedTopic, sLang, tLang),
-            storyService.generateCoverData(normalizedTopic)
+            ollamaStoryService.generateStory(level, normalizedTopic, sLang, tLang),
+            Promise.resolve({ emoji: '📖', gradient: ['#236B4A', '#A8D5BA'] })
         ]);
 
         const sourceText = storyData.sentences.map(s => s.source).join(' ');
@@ -469,7 +470,7 @@ app.post('/api/stories/generate', authMiddleware, authMiddleware.requirePermissi
     } catch (error) {
         console.error('Story generation error:', error);
         if (savedStoryId) await runDb('DELETE FROM stories WHERE id = ?', [savedStoryId]).catch(() => {});
-        res.status(500).json({ error: 'Failed to generate story. Check API key and quota.' });
+        res.status(503).json({ error: 'Yerel hikâye üretimi başarısız. Ollama bağlantısını ve modeli kontrol edin.' });
     }
 });
 
@@ -703,7 +704,7 @@ app.get('/api/user/report', authMiddleware, authMiddleware.requirePermission('re
     ]).then(([storiesThisWeek, quizzesThisWeek, user]) => res.json({
         storiesThisWeek, quizzesThisWeek, xp: user.xp || 0, streak: user.streak || 0,
         level: user.level || 1,
-        tips: storiesThisWeek < 3 ? ['Bu hafta daha fazla hikâye okumayı dene! Hedef: 3 hikâye.'] : []
+        tips: storiesThisWeek < 3 ? ['Bu hafta daha fazla hikâye oluşturmayı dene! Hedef: 3 hikâye.'] : []
     })).catch(() => res.status(500).json({ error: 'Could not load learning report' }));
 });
 

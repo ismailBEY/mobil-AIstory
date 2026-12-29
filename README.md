@@ -5,13 +5,13 @@ CEFR seviyesine ve konuya göre İngilizce hikâye üretme, çift dilli okuma, a
 ## Teknoloji ve uygulama kapsamı
 
 - Flutter/Dart; Riverpod durum yönetimi, GoRouter navigasyonu, Dio REST istemcisi ve `flutter_secure_storage`.
-- Node.js/Express backend; JWT doğrulama, merkezi RBAC izinleri, SQLite migration ve Gemini hikâye üretimi.
+- Node.js/Express backend; SQLite ve yerel Ollama hikâye üretimi. Üretim beş anlama sorusu, kısa özet ve üç öğrenme maddesi içerir.
 - Envanterde 21 ayrı rota ve 22 veritabanı tablosu bulunur; mevcut 8 kullanıcı hesabı ve 7 hikâye migration sırasında korunmuştur.
 - `server/backups/` içindeki migration öncesi SQLite yedeği var olan yerel verileri korumak içindir. Bu dosyayı paylaşmayın veya kaynak depoya eklemeyin.
 
 ## Yerel başlatma
 
-1. `server` klasöründe `.env.example` dosyasını `.env` olarak kopyalayıp `JWT_SECRET` ve `GEMINI_API_KEY` değerlerini yerel ortamda doldurun. Bu dosyayı Git'e eklemeyin.
+1. Ollama'yı başlatın ve `ollama pull llama3.1:latest` ile modeli hazırlayın. `server` altında `.env.example` dosyasını `.env` olarak kopyalayın. Yerel ortamda gerekli ayarları doldurun. Docker için `OLLAMA_BASE_URL=http://host.docker.internal:11434`, doğrudan Node.js için `http://localhost:11434` kullanın. `OLLAMA_MODEL` ile modeli değiştirebilirsiniz. `.env` dosyasını Git'e eklemeyin.
 2. Backend:
 
    ```powershell
@@ -57,7 +57,7 @@ Kendini yönetici yapma endpoint'i public değildir. Rol ataması backend rol/iz
 
 ## Uzak backend
 
-`server/Dockerfile` ve `server/docker-compose.yml` backend'i `/data` kalıcı volume'u ile paketler. Barındırma ortamında `JWT_SECRET`, `GEMINI_API_KEY` ve HTTPS reverse proxy yapılandırılmalı; Flutter `API_BASE_URL` HTTPS adresine ayarlanmalıdır. Bulut hesabı/domain/secret bu çalışma alanında henüz yapılandırılmadığı için online cloud endpoint yayında değildir. Android release build'de HTTP bağlantısı açılmaz.
+`server/Dockerfile` ve `server/docker-compose.yml` backend'i `/data` kalıcı volume'u ile paketler. Barındırma ortamında Ollama adresi, model, çalışma ayarları ve HTTPS adresi yapılandırılmalıdır. Flutter `API_BASE_URL` uzak API adresine ayarlanır.
 
 ## Dokümantasyon
 

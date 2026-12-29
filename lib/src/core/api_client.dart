@@ -26,7 +26,7 @@ class ApiClient {
         BaseOptions(
           baseUrl: apiBaseUrl.endsWith('/') ? apiBaseUrl : '$apiBaseUrl/',
           connectTimeout: const Duration(seconds: 15),
-          receiveTimeout: const Duration(seconds: 120),
+          receiveTimeout: const Duration(minutes: 9),
           headers: const {'Content-Type': 'application/json'},
         ),
       ) {

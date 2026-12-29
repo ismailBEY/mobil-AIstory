@@ -444,7 +444,34 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
               color: Color(0xFF526159),
             ),
           ),
+          if (asMap(asMap(story['structured_content'])['info']).isNotEmpty) ...[
+            const SizedBox(height: 20),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Hikâye hakkında',
+                        style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 8),
+                    Text(asMap(asMap(story['structured_content'])['info'])
+                            ['summary']?.toString() ?? ''),
+                    for (final point in
+                        (asMap(asMap(story['structured_content'])['info'])
+                                ['keyPoints'] as List? ?? const []))
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text('• ${point.toString()}'),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
           if (canLearn) ...[
+            const SizedBox(height: 20),
+            StoryQuestionPreview(storyId: widget.storyId),
             const SizedBox(height: 24),
             FilledButton.icon(
               onPressed: () async {
@@ -465,6 +492,69 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
       ),
     );
   }
+}
+
+class StoryQuestionPreview extends ConsumerStatefulWidget {
+  const StoryQuestionPreview({required this.storyId, super.key});
+  final String storyId;
+
+  @override
+  ConsumerState<StoryQuestionPreview> createState() => _StoryQuestionPreviewState();
+}
+
+class _StoryQuestionPreviewState extends ConsumerState<StoryQuestionPreview> {
+  late Future<List<Map<String, dynamic>>> _questions;
+
+  Future<List<Map<String, dynamic>>> _load() async {
+    final response = await appDio(ref).get('stories/${widget.storyId}/questions');
+    return asMapList(response.data);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _questions = _load();
+  }
+
+  @override
+  void didUpdateWidget(covariant StoryQuestionPreview oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.storyId != widget.storyId) _questions = _load();
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<Map<String, dynamic>>>(
+    future: _questions,
+    builder: (context, snapshot) {
+      if (snapshot.connectionState != ConnectionState.done) {
+        return const LinearProgressIndicator();
+      }
+      if (snapshot.hasError) {
+        return TextButton(
+          onPressed: () => setState(() => _questions = _load()),
+          child: const Text('Soruları yeniden yükle'),
+        );
+      }
+      final questions = snapshot.data ?? [];
+      if (questions.isEmpty) return const SizedBox.shrink();
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Hikâye soruları', style: Theme.of(context).textTheme.titleMedium),
+              for (var i = 0; i < questions.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text('${i + 1}. ${questions[i]['question'] ?? ''}'),
+                ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
 }
 
 class StoryQuizScreen extends ConsumerStatefulWidget {

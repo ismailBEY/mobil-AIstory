@@ -6,7 +6,9 @@ services:
       NODE_ENV: production
       PORT: 5000
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the deployment environment}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY in the deployment environment}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:latest}
+      OLLAMA_TIMEOUT_MS: ${OLLAMA_TIMEOUT_MS:-240000}
       DB_PATH: /data/stories.sqlite
     ports:
       - "5000:5000"
