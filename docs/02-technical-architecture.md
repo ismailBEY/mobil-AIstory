@@ -4,6 +4,8 @@
 
 Flutter istemcisi yapılandırılabilir `API_BASE_URL` üzerinden Node.js/Express REST API ile konuşur. Backend JWT kimliğini doğrular, her istekte rol izinlerini merkezi SQLite veritabanından yükler. Sunucu SQLite dosyasını kalıcı volume'da tutacak şekilde Docker ile paketlenmiştir; gerçek bulut HTTPS adresi henüz yapılandırılmamıştır.
 
+2026-12-29 yerel kontrolde API sağlık yanıtı ve konteynerden Ollama model erişimi doğrulandı. Yayınlanmış HTTPS adresi bulunmadığı için uzak ortam doğrulaması bekliyor. Sonuç ayrıntıları `08-test-plan.md` içindedir.
+
 ## Mobil katmanlar
 
 - `core/config`: ortam bazlı API adresi ve ortak sabitler

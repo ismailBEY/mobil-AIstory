@@ -42,6 +42,11 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 - Toplam 11 test `flutter test --no-pub --reporter expanded` ile geçti. `flutter analyze --no-pub` sorun bildirmedi.
 - Kapsam, test planında belirtilen ekran durumlarıyla sınırlıdır. Canlı cihaz ve gerçek AI üretimi bu testlerde çalıştırılmadı.
 
+## Uzak backend erişimi kontrolü — 2026-12-29
+
+- Yerel API sağlık yanıtı başarılıydı. Konteyner Ollama model listesine erişti.
+- Yapılandırmada yayınlanmış HTTPS API adresi bulunamadı. Uzak erişim doğrulaması bekliyor.
+
 ## Yayın için dış ortama bağlı adımlar
 
 - Bulut ortamı, kalıcı disk, `JWT_SECRET`, erişilebilir Ollama servisi ve HTTPS adresi barındırma ortamında yapılandırılmalıdır.

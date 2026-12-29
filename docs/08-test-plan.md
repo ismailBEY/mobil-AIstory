@@ -1,5 +1,12 @@
 # Test Planı
 
+## Uzak erişim kontrolü — 2026-12-29
+
+- Yerel `http://localhost:5000/api/health` çağrısı `{"status":"ok"}` döndürdü. Docker API servisi sağlıklıydı.
+- API konteynerinden Ollama model listesine erişildi ve `llama3.1:latest` görüldü.
+- Depo yapılandırmasında doğrulanabilir bir herkese açık HTTPS API adresi bulunamadı. İnternet üzerinden erişim ve uzak ortamda hikâye üretimi doğrulanmadı.
+- Uzak ortam hazır olduğunda Flutter `API_BASE_URL` ile o adresi kullanmalı. Sağlık yanıtı ve örnek hikâye akışı ayrı kaydedilmelidir.
+
 ## Güncel Ollama kontrolleri
 
 `node --test server/ollamaStoryService.test.js` üç testi kapsar. Biçim, 12–15 cümle, beş farklı soru, bilgi alanları ve İngilizce kaynak için sezgisel kontrol doğrulanır. Önceki yerel Ollama denemesinde 13 cümle, 5 soru ve 3 bilgi maddesi alındı. Bu kontrol çevirinin anlamsal doğruluğunu garanti etmez.
