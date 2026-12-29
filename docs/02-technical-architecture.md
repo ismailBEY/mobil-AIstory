@@ -20,7 +20,8 @@ Flutter istemcisi yapılandırılabilir `API_BASE_URL` üzerinden Node.js/Expres
 - `server/server.js`: Express endpointleri, alan doğrulama, sahiplik filtresi, quiz puanlama ve XP iş kuralları
 - `server/authMiddleware.js`: JWT doğrulama ve `requirePermission(code)`
 - `server/db.js`: idempotent schema migration, foreign key ve indeksler
-- `server/storyService.js`: AI üretim/çeviri servisi; AI anahtarı backend env değişkeninde
+- `server/ollamaStoryService.js`: Ollama üzerinden yerel hikâye, çeviri, beş soru ve öğrenme bilgisi üretir. `OLLAMA_BASE_URL`, `OLLAMA_MODEL` ve `OLLAMA_TIMEOUT_MS` ile yapılandırılır. Docker varsayılan adresi `host.docker.internal:11434` olur.
+- `server/storyService.js`: Önceki Gemini ve sohbet/çeviri işlevlerini içerir. Hikâye üretim rotası Ollama servisini çağırır.
 
 ## Güvenlik Kuralları
 

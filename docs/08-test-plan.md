@@ -1,5 +1,9 @@
 # Test Planı
 
+## Güncel Ollama kontrolleri
+
+`node --test server/ollamaStoryService.test.js` üç testi kapsar. Biçim, 12–15 cümle, beş farklı soru, bilgi alanları ve İngilizce kaynak için sezgisel kontrol doğrulanır. Önceki yerel Ollama denemesinde 13 cümle, 5 soru ve 3 bilgi maddesi alındı. Bu kontrol çevirinin anlamsal doğruluğunu garanti etmez.
+
 ## Flutter otomatik kapsamı — 2026-12-29
 
 `test/auth_screen_test.dart` ve `test/learning_views_test.dart` toplam 11 widget testi içerir. Bu oturumda `flutter test --no-pub --reporter expanded` ve `flutter analyze --no-pub` başarılı oldu. Windows üzerinde proje geçici ASCII sürücü yolundan çalıştırıldı.

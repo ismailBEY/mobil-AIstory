@@ -21,12 +21,12 @@ Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. Sc
 ### Örnek test düzeni
 - given: boş kayıt formu. when: Hesap oluştur düğmesine dokun. then: zorunlu alan uyarıları görünür, ağ çağrısı yapılmaz.
 - given: id 12 hikâyesi ve başarısız paylaşım yanıtı. when: paylaş düğmesine dokun. then: hata gösterilir, is_shared değişmez.
-- given: üç sorudan ikisi yanıtlandı. when: Testi tamamla. then: eksik yanıt mesajı gösterilir, POST yapılmaz.
+- given: beş sorudan dördü yanıtlandı. when: Testi tamamla. then: eksik yanıt mesajı gösterilir, POST yapılmaz.
 
 Örnek test düzeni
 - given: boş kayıt formu. when: Hesap oluştur düğmesine dokun. then: zorunlu alan uyarıları görünür, ağ çağrısı yapılmaz.
 - given: id 12 hikâyesi ve başarısız paylaşım yanıtı. when: paylaş düğmesine dokun. then: hata gösterilir, is_shared değişmez.
-- given: üç sorudan ikisi yanıtlandı. when: Testi tamamla. then: eksik yanıt mesajı gösterilir, POST yapılmaz.
+- given: beş sorudan dördü yanıtlandı. when: Testi tamamla. then: eksik yanıt mesajı gösterilir, POST yapılmaz.
 
 Kontrol kaydı
 - Her senaryoda başlangıç verisini, eylemi, gözlenen sonucu ve çalıştırma durumunu kaydet. Çalıştırılmayanları bekliyor olarak işaretle.
@@ -35,7 +35,7 @@ Kontrol kaydı
 
 ## İş kuralları
 
-Her test bağımsız kurulum ve temizleme kullanır. Ağ yanıtını kontrollü örneklerle temsil et. Başarı, boş sonuç, geçersiz girdi, bağlantı hatası ve rol görünürlüğü için beklenen sonucu açıkça yaz. Gerçek Gemini çağrısı gerektirmeyen testlerde örnek üretim çıktısı kullan.
+Her test bağımsız kurulum ve temizleme kullanır. Ağ yanıtını kontrollü örneklerle temsil et. Başarı, boş sonuç, geçersiz girdi, bağlantı hatası ve rol görünürlüğü için beklenen sonucu açıkça yaz. Gerçek Ollama çağrısı gerektirmeyen testlerde örnek üretim çıktısı kullan.
 
 ## API ve veri iletişimi
 
@@ -66,7 +66,7 @@ flutter analyze ve flutter test proje kökünde, npm test server/ içinde çalı
 
 - Kayıt formu boşken gönderime basıldığında alan uyarıları görünür ve ağ çağrısı yapılmaz.
 - Hikâye paylaşımı başarısız döndüğünde düğmenin paylaşım durumu değişmez.
-- Üç sorudan ikisi yanıtlandığında test gönderilmez. Üçü de yanıtlandığında sunucu sonucu açılır.
+- Beş sorudan dördü yanıtlandığında test gönderilmez. Beşi de yanıtlandığında sunucu sonucu açılır.
 - Rapor örneğinde iki üretim ve bir test varsa özet 2 ve 1 gösterir. Okuma konumu kaydı üretim sayısını değiştirmez.
 
 Boş kayıt → alan hatası. Geçerli giriş → dashboard. Üretim hatası → tekrar dene. Quiz eksik cevap → gönderilmez. Kitaplık silme iptali → kayıt kalır. Rapor yalnızca üretilen sayıyı sayar. Rol seçimi boş → uyarı.

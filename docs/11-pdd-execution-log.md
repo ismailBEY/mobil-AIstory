@@ -13,12 +13,15 @@ Bu kayıt, dokümante edilen kullanıcı isteklerini, AI görevini, değişen mo
 
 Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. Değişiklik yalnızca kapsam içi dosyalara yapılır; model/API sözleşmesi, rol/izin, loading/error/empty davranışı ve test senaryosu birlikte değerlendirilir. İş bitiminde gerçek komut çıktısı/eksik platform doğrulaması kayda eklenir. AI tarafından önerilen kod inceleme ve test olmadan tamamlanmış sayılmaz.
 
-## Henüz dış ortama bağlı adımlar
+## Güncel teslim hazırlığı
+
+- PDD belgeleri mevcut Ollama hikâye akışına göre eşleştirildi. Önceki Gemini ve test kayıtları tarihsel bilgi olarak korunur.
+- Rapor etiketi düzeltmesi ve sonraki test sonuçları aşağıdaki kayıtlarda yer alır.
 
 ## PDD belgelerinin yeniden üretim için ayrıntılandırılması
 
 - 13 görev promptu ve 9 modül belgesi ortak 14 başlık altında yeniden düzenlendi. Ekran sırası, varsayılan değerler, rota geçişleri, veri alanları, örnek istekler ve kabul senaryoları eklendi.
-- Kitaplık ve topluluk görevleri hikâye üretiminden ayrı tanımlandı. Raporlama belgesinde son yedi gündeki oluşturulan hikâye sayımı ile mevcut ekran etiketi arasındaki fark kaydedildi. Etiketin kodda düzeltilmesi ayrı iş olarak bekliyor.
+- Kitaplık ve topluluk görevleri hikâye üretiminden ayrı tanımlandı. Raporlama etiketi daha sonraki düzeltmede oluşturulan hikâye sayımıyla eşleştirildi.
 - Bu çalışma belge düzenlemesidir. Uygulama kodu değiştirilmedi ve sıfırdan yeniden üretim denemesi yapılmadı. Görsel benzerlik ve işlev eşdeğerliği için bağımsız bir üretim ve karşılaştırma gerekir.
 
 ## Rapor etiketi düzeltmesi
@@ -41,6 +44,6 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 
 ## Yayın için dış ortama bağlı adımlar
 
-- Bulut ortamı, kalıcı disk, gerçek `JWT_SECRET`, Gemini anahtarı ve HTTPS domain'i kullanıcı/hosting hesabında yapılandırılmalıdır.
+- Bulut ortamı, kalıcı disk, `JWT_SECRET`, erişilebilir Ollama servisi ve HTTPS adresi barındırma ortamında yapılandırılmalıdır.
 - Android release imzalama anahtarı ve mağaza yayın bilgileri dış platforma bağlıdır.
 - GitHub Actions workflow'u hazırdır; workflow'un çalışması için proje bir GitHub deposuna gönderilmelidir.

@@ -36,7 +36,7 @@ Okuma konumu kaydı lastPosition tam sayı ve completed boolean içerir. Geri y�
 
 ## İş kuralları
 
-Konu trim sonrası 1–160 karakter, seviye A1–C1 listesinden ve diller farklı olmalı. AI çıktısı yaklaşık 100–150 kelimelik metin, hedef dil çevirisi ve hedef dilde 5 soru, soru başına 4 seçenek içersin. Okuyucu başlık için structured_content.title, yoksa topic kullanır. Seviye/dil çipleri, 18 punto kaynak metin, ayırıcı ve 17 punto çeviri gösterir. Okuma konumunu kaydet kaydırma offset değerini yuvarlar; Anlama testine geç önce completed=true kaydeder. Okuyucu açılışında kayıtlı konumu içerik sınırına göre geri yükle.
+Konu trim sonrası 1–160 karakter, seviye A1–C1 listesinden ve diller farklı olmalı. Ollama çıktısı 12–15 kaynak cümle, hedef dil çevirisi ve hedef dilde 5 soru, soru başına 4 seçenek içersin. İngilizce kaynak için sezgisel dil kontrolü uygulanır. Okuyucu başlık için structured_content.title, yoksa topic kullanır. Seviye/dil çipleri, kaynak metin, ayırıcı ve çeviri gösterir. Okuma konumunu kaydet kaydırma offset değerini yuvarlar; Anlama testine geç önce completed=true kaydeder. Okuyucu açılışında kayıtlı konumu içerik sınırına göre geri yükle.
 
 ## API ve veri iletişimi
 
@@ -61,7 +61,7 @@ Başarılı üretim kitaplıkta görünür ve bildirim oluşturabilir. Test sonu
 
 ## Mimari ve kodlama kuralları
 
-StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen learning_screens.dart içinde yer alır. Üretimi ekran başına bir kez başlat. Dio istekleri ve GoRouter extra haritasını kullan; doğrudan id ile açılışta ayrıntıyı yükle. ScrollController ve metin controller nesnelerini dispose et. AI üretimini server/storyService.js üzerinden sunucuda yürüt.
+StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen learning_screens.dart içinde yer alır. Üretimi ekran başına bir kez başlat. Dio istekleri ve GoRouter extra haritasını kullan; doğrudan id ile açılışta ayrıntıyı yükle. ScrollController ve metin controller nesnelerini dispose et. AI hikâye üretimini server/ollamaStoryService.js üzerinden sunucuda yürüt.
 
 ## Test senaryoları
 

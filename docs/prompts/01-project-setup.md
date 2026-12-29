@@ -29,7 +29,7 @@ learner ve admin beş menüyü görür. Diğer roller Ana Sayfa, Keşfet ve Prof
 
 ## API ve veri iletişimi
 
-API_BASE_URL derleme parametresini destekle. Web varsayılanı http://localhost:5000/api, Android emülatörü http://10.0.2.2:5000/api. Fiziksel cihaz için erişilebilir sunucu adresi verilir. GET /api/health servis durumunu {status:"ok"} ile bildirir. Dio bağlantı süresi 15 sn, yanıt süresi 120 sn olsun.
+API_BASE_URL derleme parametresini destekle. Web varsayılanı http://localhost:5000/api, Android emülatörü http://10.0.2.2:5000/api. Fiziksel cihaz için erişilebilir sunucu adresi verilir. GET /api/health servis durumunu {status:"ok"} ile bildirir. Dio bağlantı süresi 15 sn, yanıt süresi 9 dakika olsun.
 
 ### Ortam ve görünüm örneği
 - /dashboard → Ana Sayfa seçili. /explore/12 → Keşfet seçili.
@@ -51,7 +51,7 @@ AuthController oturum durumunu, appRouterProvider yönlendirmeyi, HomeShell men�
 
 ## Mimari ve kodlama kuralları
 
-lib/main.dart girişini ProviderScope ile başlat. lib/src/app.dart tema, app_router.dart rotalar, core/api_client.dart Dio ve depolama, auth/ oturum, home/ shell, screens/ ekranlar içindir. server/server.js Express, db.js SQLite, storyService.js içerik üretimini yürütür. pubspec.yaml içinde riverpod, go_router, dio ve flutter_secure_storage kullan.
+lib/main.dart girişini ProviderScope ile başlat. lib/src/app.dart tema, app_router.dart rotalar, core/api_client.dart Dio ve depolama, auth/ oturum, home/ shell, screens/ ekranlar içindir. server/server.js Express, db.js SQLite, ollamaStoryService.js hikâye üretimini yürütür. pubspec.yaml içinde riverpod, go_router, dio ve flutter_secure_storage kullan.
 
 ## Test senaryoları
 

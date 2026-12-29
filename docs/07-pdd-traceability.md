@@ -2,7 +2,8 @@
 
 | Gereksinim | Gereksinim/modül belgesi | AI prompt | Gerçek kod | Doğrulama |
 |---|---|---|---|---|
-| Ürün kapsamı ve hariç modüller | `01-project-overview.md`, `09-functional-requirements.md` | `prompts/01-project-setup.md` | `lib/src/app_router.dart`, `lib/src/home/home_shell.dart`, `server/storyService.js` | Route ve üretim JSON denetimi |
+| Ürün kapsamı ve hariç modüller | `01-project-overview.md`, `09-functional-requirements.md` | `prompts/01-project-setup.md` | `lib/src/app_router.dart`, `lib/src/home/home_shell.dart`, `server/ollamaStoryService.js` | Rota envanteri ve Ollama çıktı doğrulama testleri |
+| 12–15 cümle, İngilizce kaynak kontrolü, beş soru ve öğrenme bilgisi | `modules/story-learning.md` | `prompts/07-story-learning-module.md` | `server/ollamaStoryService.js`, `lib/src/screens/learning_screens.dart` | `server/ollamaStoryService.test.js`: biçim ve İngilizce sezgisel kontrolü; gerçek model çıktısı ayrıca gözle incelenmeli |
 | En az 15 ilişkili tablo; migration | `03-database-design.md` | `prompts/02-database-and-authorization.md` | `server/db.js` | Gerçek DB migration sonrası 22 tablo; veri sayımı |
 | En az 15 mobil ekran, akış ve erişilebilirlik | `04-screen-inventory.md`, `10-ui-ux-guidelines.md` | `prompts/07-story-learning-module.md` | `lib/src/screens/`, `lib/src/app_router.dart` | Rota envanteri, widget testi, Android build |
 | Kullanıcı doğrulama ve güvenli oturum | `05-authentication-authorization.md`, `modules/authentication.md`, `modules/user-management.md` | `prompts/03-authentication.md`, `prompts/04-user-management.md` | `lib/src/auth/`, `lib/src/core/api_client.dart`, `/api/auth/*` | Widget + legacy migration/auth API testi |

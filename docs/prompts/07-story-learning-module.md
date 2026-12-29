@@ -8,7 +8,7 @@ Seviye ve dil seçimiyle hikâye üret, çift dilli okuyucuyu, okuma konumu kayd
 
 ## Referanslar ve bağlam
 
-docs/modules/story-learning.md, docs/03-database-design.md, docs/06-api-contracts.md, lib/src/screens/learning_screens.dart, server/storyService.js, server/server.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/story-learning.md, docs/03-database-design.md, docs/06-api-contracts.md, lib/src/screens/learning_screens.dart, server/ollamaStoryService.js, server/server.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
@@ -38,7 +38,7 @@ Okuma konumu kaydı lastPosition tam sayı ve completed boolean içerir. Geri y�
 
 ## İş kuralları
 
-Konu trim sonrası 1–160 karakter, seviye A1–C1 listesinden ve diller farklı olmalı. Ollama çıktısı yaklaşık 100–150 kelimelik metin, hedef dil çevirisi ve hedef dilde 5 soru, soru başına 4 seçenek ve tek doğru cevap içersin. `info.summary` kısa özet, `info.keyPoints` üç öğrenme maddesi içerir. Okuyucuda çevirinin altında Hikâye hakkında kartını göster. Eski kayıtlarda bilgi yoksa kartı gizle. Okuyucu başlık için structured_content.title, yoksa topic kullanır. Okuma konumunu kaydet kaydırma offset değerini yuvarlar; Anlama testine geç önce completed=true kaydeder.
+Konu trim sonrası 1–160 karakter, seviye A1–C1 listesinden ve diller farklı olmalı. Ollama çıktısı 12–15 cümle, hedef dil çevirisi ve hedef dilde 5 soru, soru başına 4 seçenek ve tek doğru cevap içersin. İngilizce kaynak metin için dil kontrolünü ve geçersiz çıktı tekrarını uygula. `info.summary` kısa özet, `info.keyPoints` üç öğrenme maddesi içerir. Okuyucuda çevirinin altında Hikâye hakkında kartını göster. Eski kayıtlarda bilgi yoksa kartı gizle. Okuyucu başlık için structured_content.title, yoksa topic kullanır. Okuma konumunu kaydet kaydırma offset değerini yuvarlar; Anlama testine geç önce completed=true kaydeder.
 
 ## API ve veri iletişimi
 
@@ -63,7 +63,7 @@ Başarılı üretim kitaplıkta görünür ve bildirim oluşturabilir. Test sonu
 
 ## Mimari ve kodlama kuralları
 
-StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen learning_screens.dart içinde yer alır. Üretimi ekran başına bir kez başlat. Dio istekleri ve GoRouter extra haritasını kullan; doğrudan id ile açılışta ayrıntıyı yükle. ScrollController ve metin controller nesnelerini dispose et. AI üretimini server/storyService.js üzerinden sunucuda yürüt.
+StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen learning_screens.dart içinde yer alır. Üretimi ekran başına bir kez başlat. Dio istekleri ve GoRouter extra haritasını kullan; doğrudan id ile açılışta ayrıntıyı yükle. ScrollController ve metin controller nesnelerini dispose et. AI üretimini server/ollamaStoryService.js üzerinden sunucuda yürüt.
 
 ## Test senaryoları
 
