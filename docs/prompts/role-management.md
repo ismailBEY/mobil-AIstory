@@ -1,3 +1,0 @@
-# Role Management Prompt
-
-`docs/modules/role-management.md` and `docs/05-authentication-authorization.md` are authoritative. Implement the admin user list and role assignment screens with the existing Riverpod, GoRouter, and Dio architecture. Load the central role catalog; allow only admin to search users and assign roles. Show editor moderation controls only when the current user has editor/admin permission. Protect routes and API actions server-side, prevent self-demotion, validate unknown roles, and test learner/editor/viewer/admin allow/deny cases. Do not add excluded vocabulary or grammar screens.
