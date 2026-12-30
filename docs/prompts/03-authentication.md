@@ -76,6 +76,12 @@ Kayıt ve giriş metinleri, alan sırası ve görünürlük düğmesi eşleşir;
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Girişte özgün ekrandaki açık yeşil şeridi kullanılabilir genişliğe yay ve kitap simgesini ortala. “Seviyene uygun hikâyelerle her gün biraz daha ilerle.” açıklamasını kullan. Başlık, kenarlık, boşluk ve düğmeyi özgün ekran görüntüsüyle karşılaştır.
+- Kayıt alanları kullanıcı adı, e-posta, şifre sırasındadır. Başarılı kayıt girişe döner, şifre temizlenir. Hatalı girişte form korunur. Şifre görünürlüğü göz düğmesiyle değişir.
+- Oturum geri yüklenirken yükleme görünümü göster. Kullanıcı bilgisi alınamıyorsa bağlantı hatası ile geçersiz oturumu ayrı ele al. Uygulamayı kapatıp açarak ve çıkış yaparak doğrula.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

@@ -74,6 +74,12 @@ Profil sırası, düzenleme ve ayar alanları tanımla eşleşir; kaydedilen ter
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Profil düzenlemede mevcut değerleri doldur. Farklı bir kullanıcı adıyla kaydet, profile dön ve yeni değeri yeniden yükleyerek doğrula. Başarısız kayıtta formu koru.
+- Ayarlarda seviye ve tema seçimini kaydet. Yeniden açılışta sunucudan gelen seçimi göster. Yükleme, hata ve başarı durumlarını ayır.
+- Profilde XP, seviye ve seri değerlerini sunucudan göster. Çıkışta giriş ekranına dön. Kabulde yalnızca ekran açılışını değil değişikliklerin kalıcılığını doğrula.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

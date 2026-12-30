@@ -80,6 +80,13 @@ Form seçenekleri ve varsayılanlar eşleşir; üretim tek istekle başlar; okuy
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Ollama üretiminde kaynak dil İngilizce seçildiyse 12–15 İngilizce cümle ve hedef dilde karşılıklarını ayrı alanlarda göster. Aynı metni iki alana kopyalama. Dil çiftini ve başlığı okuyucuda görünür kıl.
+- Beş soru hikâyedeki olay, neden veya çıkarımla ilişkili olsun. Her soruda dört farklı seçenek ve tek doğru cevap bulunsun. Genel bilgi ya da birbirinin tekrarı sorular kabul edilmesin. Özet ve üç öğrenme maddesini ayrı kartta göster.
+- Üretimi ekran açılışında bir kez başlat. Geçersiz çıktı veya bağlantı hatasında anlaşılır tekrar deneme sun. Test puanını sunucudan al. Kabulde gerçek üretimde iki dilin dolu olduğunu, cümle sayısını ve beş sorunun hikâyeyle ilişkisini kontrol et.
+- Okuma konumunu kaydet ve yeniden açılışta sınırlar içine kırp. Teste geçerken tamamlandı durumunu kaydet. Doğrudan kimlikle açılan hikâyeyi yeniden yükle.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

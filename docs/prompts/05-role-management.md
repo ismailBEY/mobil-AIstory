@@ -74,6 +74,12 @@ Arama, seçim ve kayıt akışı çalışır; rol açıklamaları görünür; ba
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Kullanıcı aramasını mevcut GET /api/admin/users sözleşmesine bağla. Arama metnini değiştirince listeyi yenile. Rol ekranı doğrudan açıldığında hedef kullanıcıyı mevcut arama yanıtından çöz; bulunamazsa açık hata ve geri dönüş sun.
+- Rol seçeneklerini GET /api/admin/roles ile yükle. Seçili rolleri kullanıcıdan doldur. PUT /api/admin/users/:id/roles için roleCodes dizisini gönder. Başarıdan sonra kullanıcıyı yeniden yükle.
+- Kabulde farklı bir kullanıcıya rol ata, yeniden açıp doğrula. Sunucu işlemi reddederse mevcut seçimi koru ve açıklama göster. Yönetici olmayan görünümde yönetim menüsü bulunmasın.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

@@ -54,3 +54,11 @@ Tüm promptlar aşağıdaki başlıkları aynı sırada kullanır. Bir bölüm i
 - Var olan davranışla hedeflenen davranışı ayırın. Tamamlanmamış işleri tamamlandı olarak yazmayın.
 - [İzlenebilirlik matrisi](07-pdd-traceability.md) prompt, kod ve doğrulama ilişkisini gösterir. Geliştirme kaydı, gerçekten verilen görevi ve sonucunu belirtir. Sonradan hazırlanan şablonları geçmişte verilmiş komutlar gibi sunmayın.
 - Parola, API anahtarı ve ortam dosyası değerlerini promptlara veya kayıtlara eklemeyin.
+
+## Son denemeden kabul kuralları
+
+- Ekran referansında bileşenlerin hizasını, genişliğini, metnini, boşluklarını ve durumlarını belirt. Aynı cihazda karşılaştırma yap.
+- Arama ve filtrelerde her değişimin listeye etkisini, birlikte filtrelemeyi ve sonuç bulunamadı durumunu tanımla.
+- Kayıt, rol, yorum, bildirim ve ayar işlemlerinde başarı sonrası yeniden okuma ve hata sonrası korunacak durumu belirt.
+- API alanlarının anlamını koru. Eski ve eksik veriyi örnekle. Çalıştırılan test ile planlanan testi ayrı kaydet.
+- Yerel ve uzak ortam doğrulamalarını ayrı raporla. Eksik görsel veya cihaz doğrulamasını başarı olarak işaretleme.

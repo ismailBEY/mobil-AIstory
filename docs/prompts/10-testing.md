@@ -82,6 +82,13 @@ Boş kayıt → alan hatası. Geçerli giriş → dashboard. Üretim hatası →
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Her özellik için olumlu, boş, hata ve yeniden açılış senaryolarını ayrı yaz. Ekranın açılmasını işlemin tamamlanması sayma.
+- Filtre testinde cat ve A2 birlikte yalnızca iki koşula uyan kayıtları göstermeli. Alan değişince görünüm yenilenmeli. Eşleşme yokken boş kitaplık mesajından farklı mesaj göster.
+- Giriş oturumu geri yükleme, profil değer değişikliği, rol atama, bildirim okundu, yorum moderasyonu ve paylaşım işlemlerini ayrı doğrula. Başarı sonrası veriyi yeniden oku.
+- Aynı cihaz ve boyutta özgün ve yeni ekran görüntülerini karşılaştır. Ölçülmeyen ekranlar için benzerlik oranı verme. Çalıştırılmayan kontrolleri açıkça kaydet.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

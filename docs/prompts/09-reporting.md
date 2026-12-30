@@ -76,6 +76,12 @@ Etiket sayımın gerçek anlamını açıklar; haftalık değerler ve son 10 tes
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- “Bu hafta oluşturulan hikâye” son 7 günde oluşturulan kayıtları ifade eder. Okuma sayısı olarak etiketleme. Tamamlanan testleri tamamlanma tarihine göre göster.
+- Rapor ve test geçmişini yükle. Son 10 testte konu, tarih ve doğru/toplam göster. Sayısal eksiklerde 0, konu eksikse Hikâye kullan. XP ve seriyi sunucudan al.
+- Kabulde oluşturulan fakat okunmayan hikâyenin oluşturma sayısını artırdığını doğrula. Test tamamlandığında raporu yenile ve sunucu sonucuyla karşılaştır.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

@@ -75,6 +75,12 @@ Keşif, yorum, moderasyon ve sıralama tanımlanan görünümü izler; başarıs
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Keşifte arama ve filtre değişince görünen listeyi yenile. Ayrıntı doğrudan açıldığında hikâyeyi kimlikle yükle. Boş sonuç ve bağlantı hatasını ayır.
+- Yorum gönderiminde boş metni engelle. Başarıdan sonra yorum listesini yeniden yükle. Başarısızlıkta yazılan metni koru. Viewer için gönderme kontrolü gösterme.
+- Editörün moderasyon işlemini mevcut API sözleşmesine göre uygula. Başarılı işlemden sonra listeyi yenile. Kabulde yorum gönderme ve moderasyonu ayrı kullanıcı rolleriyle doğrula.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

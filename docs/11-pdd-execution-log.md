@@ -79,3 +79,9 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 - Ayrı Android Flutter projesi güncel belgelerden oluşturuldu. APK derlendi. Analiz 14 bildirimle 1 çıkış kodu verdi.
 - Doğrudan rol rotası, okuma konumu, bildirim mesajı, tarih biçimi ve geç üretim yanıtı için eksikler belirlendi. Canlı API ve görsel karşılaştırma yapılmadı.
 - 13 promptta kabul ayrıntıları genişletildi. Yeni belge değişiklikleriyle tekrar üretim henüz yapılmadı.
+
+## Son kabul koşulları güncellemesi
+
+- Önceki denemede giriş görünümü farklıydı ve filtre testi başarısızdı. Deneme projesindeki filtre düzeltmesi cihazda yeniden doğrulanamadı.
+- 13 görev promptu, 9 modül bağlantısı ve prompt standardı güncellendi. Oturum, rol, bildirim, moderasyon, görsel karşılaştırma ve uzak ortam için kabul koşulları açıklandı.
+- Bu güncelleme belge değişikliğidir. Yeni bir uygulama üretimi veya cihaz testi bu aşamada çalıştırılmadı.

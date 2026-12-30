@@ -68,6 +68,12 @@ Tema renkleri ve menü sırası tanıma uyar; giriş yönlendirmesi ve rol bazl�
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Android, iOS ve web hedeflerinin başlangıç yapılandırmasını ve mevcut rota envanterini kullan. Yerel Android emülatöründe API adresini 10.0.2.2 üzerinden ayarlanabilir tut. Fiziksel cihaz ve uzak ortam için adresi yapılandırmadan al.
+- Beş ana sekmenin seçili durumunu alt rotalarda koru. Doğrudan ayrıntı bağlantısında extra yoksa kimlikle yükle. Bilinmeyen rota ve eksik kimlik için anlaşılır hata göster.
+- Kabulde soğuk açılış, sekmeler arası dönüş ve doğrudan ayrıntı açılışını ayrı doğrula. Ekran görüntülerini aynı cihaz boyutu ve yazı ölçeğiyle karşılaştır.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

@@ -69,6 +69,12 @@ Mesaj seçimi ve simgeler doğru; okundu durumu başarılı yanıttan sonra değ
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- payload_json nesneyse doğrudan, metinse JSON olarak oku. Bozuk veya boş veride type tabanlı Türkçe mesaj kullan. story_generated için “Yeni hikâyen hazır.” göster.
+- read_at boşsa Okundu düğmesini göster. PATCH /api/user/notifications/:id/read başarılı olduktan sonra satırı yenile ve düğmeyi kaldır. Hata durumunda okunmamış görünümü koru.
+- Kabulde nesne, JSON metni ve bozuk metin örneklerini; ardından okundu işleminden sonra listeyi yeniden açmayı doğrula. Tarihleri dd.MM.yyyy biçiminde göster.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

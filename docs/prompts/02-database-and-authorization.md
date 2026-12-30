@@ -69,6 +69,12 @@ Boş geçici DB → 18 uygulama tablosu ve migration kaydı. Aynı açılışı 
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Veri sözleşmelerini docs/06-api-contracts.md ve mevcut sunucu yanıtlarıyla eşleştir. Kullanıcıya ait kayıtları kullanıcı bağlamında getir. Rol ve sahiplik durumlarını ilgili ekranlarda tutarlı göster.
+- Bildirim payload_json alanının nesne veya JSON metni olmasını ve eski kayıtların boş alanlarını ele al. Tarihleri tek yardımcıyla yerel göster.
+- Kabulde temiz deneme verisi ve eski kayıt örnekleriyle liste, ayrıntı ve işlem sonrası yeniden okuma sonuçlarını karşılaştır. Mevcut veriyi silme.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

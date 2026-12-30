@@ -75,6 +75,12 @@ Liste, arama ve ayrıntı aynı kayıtları gösterir; paylaşım ve silme yaln�
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Arama metnini trim et ve büyük/küçük harf duyarsız uygula. Seviye ile birlikte filtrele. Her metin veya seviye değişiminde görünür listeyi yeniden oluştur.
+- Boş kitaplıkta üretim bağlantısı, eşleşmeyen aramada “Eşleşen hikâye yok” göster. Yenileme sonrası etkin filtreleri koru.
+- Kabulde cat + A2, eşleşmeyen metin ve filtre temizleme adımlarını doğrula. Paylaşım ve silme sonrası listeyi yeniden yükle. Silme onayında Vazgeç işlem yapmasın.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

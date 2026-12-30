@@ -74,6 +74,12 @@ Kart sırası, metinler, varsayılanlar ve rol görünürlüğü eşleşir; tüm
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Ana sayfadaki istatistikleri sunucudan yükle. Üret, Kitaplık, Keşfet ve Profil geçişleri ilgili sekmeyi seçsin. Haftalık hikâye sayısını “Bu hafta oluşturulan hikâye” olarak adlandır.
+- Yükleniyor, hata, boş ve dolu durumları ayrı göster. Yenilemede önceki veriyi mümkünse koru. Başarılı üretim ve testten sonra istatistikleri yeniden yükle.
+- Kabulde yeni kullanıcı ve hikâye üreten kullanıcı verileriyle sayaçları karşılaştır. Ana sayfadan açılan bağlantıların geri dönüşünü doğrula.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları

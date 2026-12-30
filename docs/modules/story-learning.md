@@ -75,6 +75,10 @@ Form seçenekleri ve varsayılanlar eşleşir; üretim tek istekle başlar; okuy
 
 Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya veri modeli ekleme. Önce mevcut davranışı tanımla, ardından uygulanacak değişiklikleri ve doğrulamayı sırala.
 
+## Yeniden üretim doğrulaması
+
+Bu modülün ekran, veri ve işlem kabul koşulları [görev 07](../prompts/07-story-learning-module.md) içindeki “Yeniden üretim için ayrıntılı kabul koşulları” bölümündedir. Uygulamadan sonra her eylemin sonucunu yeniden yükleyerek doğrula. Yalnızca ekranın açılmasını başarı sayma. Görsel referans yoksa eşleşmeyi doğrulanmadı olarak kaydet.
+
 ## İzlenebilirlik kaydı
 
 ### Yeniden üretim için davranış sözleşmesi

@@ -68,6 +68,12 @@ Yerel çalıştırma adımları tekrar uygulanabilir; derleme sonucu ve platform
 3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
+## Yeniden üretim için ayrıntılı kabul koşulları
+
+- Yerel emülatör ve uzak ortam adreslerini ayrı yapılandır. Uzak ortamda HTTPS bağlantısını gerçek cihaz veya emülatör üzerinden doğrula. Uzak ortam yoksa doğrulanmadı olarak kaydet.
+- Flutter analiz, test ve hedef platform derlemelerini ayrı çalıştır. Başarısız derleme çıktısını ve ortamı kaydet. iOS derlemesini uygun macOS ortamında doğrula.
+- Kabulde temiz kurulum, giriş, hikâye üretimi ve tekrar açılışı doğrula. Sürüm ve yapılandırma adımlarını yeniden uygulanabilir biçimde belgele.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
