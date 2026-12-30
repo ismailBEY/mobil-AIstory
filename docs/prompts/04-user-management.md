@@ -76,4 +76,8 @@ Profil sırası, düzenleme ve ayar alanları tanımla eşleşir; kaydedilen ter
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Profil düzenleme ile ayar kaydını ayrı istekler olarak ele al. Ayar açılışında sunucu değerlerini kontrollere aktar. Kaydetme hatasında seçimi koru. Profil değişince oturum kullanıcı bilgisini yenile. Tema seçiminin saklanması ve uygulama temasına uygulanması ayrı kabul maddeleridir. Kabulde viewer/editor için kişisel düzenleme bağlantılarının görünmediğini kontrol et.
+
 Görev 04 / Kullanıcı yönetimi. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

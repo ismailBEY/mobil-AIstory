@@ -35,6 +35,11 @@ Tüm promptlar aşağıdaki başlıkları aynı sırada kullanır. Bir bölüm i
 
 ## Yeniden üretim için ayrıntı düzeyi
 
+- Her ekran için açılış, yükleme, boş veri, hata, başarı ve geri dönüş durumlarını ayrı tanımlayın.
+- API gerektiren eylemlerde istek öncesi, başarılı yanıt sonrası ve hata sonrası ekran durumunu belirtin.
+- Oturumun uygulama kapatılıp açıldığında nasıl geri yükleneceğini ve çıkışta hangi yerel verinin silineceğini açıklayın.
+- Yeniden üretim raporunda derleme, canlı API akışı ve yan yana ekran karşılaştırmasını ayrı sonuçlar olarak kaydedin. İncelenen kaynakları belirtin.
+
 - Her ekranı yukarıdan aşağıya tarif edin. Başlık, alan sırası, varsayılanlar, simgeler, boşluklar, düğme metinleri ve gezinme hedeflerini belirtin.
 - Her işlem için başlangıç durumunu, kullanıcı eylemini, istek ve yanıt alanlarını, başarı ve hata sonuçlarını yazın. Örnek kimlikler ve içerikler temsili olmalıdır.
 - Veri alanlarında tür, zorunluluk, varsayılan değer ve ilişkileri belirtin. Veritabanı alanları ile mobil istek alanlarının adlandırmasını ayırın.

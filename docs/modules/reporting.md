@@ -75,6 +75,10 @@ Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya ver
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için davranış sözleşmesi
+
+Rapor ve son test isteklerini birlikte yükle. Özet satırlarını oluşturulan hikâye, tamamlanan test, toplam XP ve günlük seri sırasıyla göster. Son testler en fazla 10 satırdır. Bir istek başarısızsa tekrar dene sun.
+
 Görev 09 / Raporlama. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
 
 [Görev promptu](../prompts/09-reporting.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)

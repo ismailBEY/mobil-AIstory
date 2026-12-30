@@ -76,4 +76,8 @@ Kart sırası, metinler, varsayılanlar ve rol görünürlüğü eşleşir; tüm
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Kart sırası Yeni hikâye üret, Kitaplığım, Topluluğu keşfet, Etkinlik raporu, Lider tablosu olur. learner/admin ilk dört karta erişir, diğer roller keşif ve lider tablosunu görür. Kullanıcı adı yoksa Öğrenci, XP ve seri yoksa 0 göster. Kartların hedeflerini /stories/generate, /library, /explore, /activity, /leaderboard ile eşleştir. Kabulde geri dönüşte ana sayfanın görünmesini kontrol et.
+
 Görev 06 / Ana sayfa. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

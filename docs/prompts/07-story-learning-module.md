@@ -82,4 +82,8 @@ Form seçenekleri ve varsayılanlar eşleşir; üretim tek istekle başlar; okuy
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Üretim formundan bekleme ekranına istek verisini aktar. Bekleme ekranı açıldığında tek POST başlat, yeniden çizimde ikinci istek gönderme. Başarıda hikâye id ile okuyucuya geç. Okuyucuda kaynak, ayırıcı, çeviri, info.summary ve üç keyPoints maddesini sırala. Bilgi yoksa kartı gizle. GET progress ile konumu yükle, kaydırma offset değerini PUT ile kaydet. Quiz açılmadan önce completed=true kaydet. Sonuçta sunucunun score, total, percent, xpEarned değerlerini göster. Kabulde eski hikâye ve eksik cevap durumlarını ayrıca ele al.
+
 Görev 07 / Hikâye öğrenme. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

@@ -74,6 +74,10 @@ Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya ver
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için davranış sözleşmesi
+
+Ayrıntıda hikâyeden sonra yorum listesini yükle. Yorum gönderimi başarılıysa taslağı temizle ve listeyi yenile. Hata halinde taslağı koru. Editor/admin gizleme eylemi görür. Viewer yorum alanı görmez. Lider tablosunda sunucu sırasını koru.
+
 Görev 13 / Topluluk ve keşif. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
 
 [Görev promptu](../prompts/13-community-discovery.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)

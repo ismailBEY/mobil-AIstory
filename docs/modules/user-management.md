@@ -73,6 +73,10 @@ Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya ver
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için davranış sözleşmesi
+
+Ayarlar yüklenirken ilerleme göster, başarısız yüklemede tekrar dene sun. Kaydetme yanıtı gelmeden başarı gösterme. Tema tercihi kaydı ile anlık tema uygulamasını ayrı değerlendir.
+
 Görev 04 / Kullanıcı yönetimi. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
 
 [Görev promptu](../prompts/04-user-management.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)

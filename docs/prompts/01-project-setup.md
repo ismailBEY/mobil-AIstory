@@ -70,4 +70,8 @@ Tema renkleri ve menü sırası tanıma uyar; giriş yönlendirmesi ve rol bazl�
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Başlangıçta /login ve /register oturumsuz açılır. Oturum varsa /dashboard hedeflenir. Alt menü sırası Ana Sayfa, Hikâye Üret, Kitaplık, Keşfet, Profil olur. Rol kısıtlı sekmeleri kullanıcıya gösterme. API_BASE_URL derleme parametresini kullan; Android emülatöründe http://10.0.2.2:5000/api adresini yerel geliştirme için tanımla. Kabulde doğrudan rota açılışını ve oturum değişimini ayrı değerlendir.
+
 Görev 01 / Proje kurulumu. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

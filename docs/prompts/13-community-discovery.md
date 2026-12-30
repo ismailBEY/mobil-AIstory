@@ -77,4 +77,8 @@ Keşif, yorum, moderasyon ve sıralama tanımlanan görünümü izler; başarıs
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Keşif kartı seçilince /explore/:id aç ve yorumları GET /stories/:id/comments ile yükle. Kaynak ve çeviriden sonra Yorumlar başlığı gelir. Yorum taslağı hata halinde korunur. Başarıda taslağı temizle ve yorumları yenile. editor/admin gizleme işleminde PATCH /comments/:id/moderation gönder. Lider tablosu XP sırasını korur. Kabulde viewer için yazma alanının bulunmadığını kontrol et.
+
 Görev 13 / Topluluk ve keşif. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

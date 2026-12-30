@@ -75,6 +75,10 @@ Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya ver
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için davranış sözleşmesi
+
+Oturum açılışında güvenli depodan token oku ve /auth/me yanıtını bekle. Başarısız doğrulamada tokenı temizle. Kayıt sonrası girişe dön. Form hatasında alanları koru.
+
 Görev 03 / Kimlik doğrulama. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
 
 [Görev promptu](../prompts/03-authentication.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)

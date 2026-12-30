@@ -68,6 +68,10 @@ Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya ver
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için davranış sözleşmesi
+
+payload_json nesne veya JSON metni olabilir. Ayrıştırma başarısızsa type üzerinden varsayılan mesaj göster. Yalnızca okunmamış satırda Okundu göster. Başarıda satırı güncelle, hatada önceki durumu koru.
+
 Görev 08 / Bildirimler. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
 
 [Görev promptu](../prompts/08-notification.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)

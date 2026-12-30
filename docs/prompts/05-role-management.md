@@ -76,4 +76,8 @@ Arama, seçim ve kayıt akışı çalışır; rol açıklamaları görünür; ba
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Liste aramasında search ve limit=50 parametrelerini gönder. Rol düzenleme açıldığında hedef kullanıcı ile rol kataloğunu yükle. Checkbox değişiminde istek gönderme. Kaydet yalnızca seçili rol kodlarının tamamını roleCodes dizisinde PUT ile gönderir. Hata seçimleri korur. Kendi admin rolünü kaldırma girişiminde sunucu yanıtını göster. Kabulde boş seçim ve başarılı geri dönüşü tanımla.
+
 Görev 05 / Rol yönetimi. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

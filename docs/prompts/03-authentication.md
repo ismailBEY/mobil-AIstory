@@ -78,4 +78,8 @@ Kayıt ve giriş metinleri, alan sırası ve görünürlük düğmesi eşleşir;
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Başlangıçta saklanan oturumu yükle, /auth/me tamamlanana kadar splash göster. Geçersiz oturumda girişe dön. Kayıt başarılıysa giriş formunu aç ve parola alanını temizle. Giriş başarılıysa kullanıcı ve rolleri yükle, oturumu mobil güvenli depoya yaz. Çıkışta oturumu sil. Kabulde uygulama yeniden açılışı ve başarısız girişte formun korunmasını kontrol et.
+
 Görev 03 / Kimlik doğrulama. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

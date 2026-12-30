@@ -77,6 +77,10 @@ Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya ver
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için davranış sözleşmesi
+
+Üretim isteğini bekleme ekranında bir kez başlat. Başarıda id ile okuyucuya geç. Kaynak ve çeviriyi ayırıcıyla göster, bilgi varsa özet ve üç maddeyi ekle. Konumu sunucudan yükle ve kaydet. Quizde tüm yanıtlar seçilmeden gönderme. Sonucu sunucudan al.
+
 Görev 07 / Hikâye öğrenme. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
 
 [Görev promptu](../prompts/07-story-learning-module.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)

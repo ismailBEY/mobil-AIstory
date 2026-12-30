@@ -78,4 +78,8 @@ Etiket sayımın gerçek anlamını açıklar; haftalık değerler ve son 10 tes
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+/activity açılışında /user/report ve /user/quiz-attempts birlikte yüklenir. Özet kartında Bu hafta oluşturulan hikâye, Tamamlanan test, Toplam XP, Günlük seri sırasını koru. Son testler en fazla 10 satır gösterir. İki yanıttan biri başarısızsa yeniden deneme sun. Son yedi gün created_at ile completed_at sayımlarını ayrı tut. Kabulde boş geçmişte özet kartını koru.
+
 Görev 09 / Raporlama. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

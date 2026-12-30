@@ -84,4 +84,8 @@ Boş kayıt → alan hatası. Geçerli giriş → dashboard. Üretim hatası →
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Kontrollü yanıtlarla kayıt doğrulaması, üretim hatası, filtre, paylaşım, silme iptali, eksik quiz cevabı, rapor sayımı ve bildirim okundu durumlarını ayrı senaryolara böl. Ollama doğrulama testi gerçek model çağrısı içermez. Cihaz ve uzak ortam kontrollerini ayrı kaydet. Her sonuç için komut, tarih, çıktı ve kapsam belirt.
+
 Görev 10 / Test planı ve doğrulama. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

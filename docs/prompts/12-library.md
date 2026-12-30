@@ -77,4 +77,8 @@ Liste, arama ve ayrıntı aynı kayıtları gösterir; paylaşım ve silme yaln�
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Liste kartı konu, iki satır kaynak, seviye ve tarih gösterir. Arama metni ve seviye birlikte uygulanır. Detayda oku, paylaşımı değiştir, sil sırasını koru. Silme onayında Vazgeç istek göndermez. PATCH share başarılı olmadan is_shared görünümünü değiştirme. Başarılı silmede listeyi yenile. Kabulde boş liste ve boş arama sonucunu ayrı göster.
+
 Görev 12 / Kitaplık. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

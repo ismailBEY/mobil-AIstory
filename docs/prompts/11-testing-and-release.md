@@ -70,4 +70,8 @@ Yerel çalıştırma adımları tekrar uygulanabilir; derleme sonucu ve platform
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Android debug APK ile mağaza için AAB çıktısını ayrı kaydet. Emülatörde 10.0.2.2 adresi kullanılır. Uzak HTTPS adresi sağlanmadıysa uzak kabulü bekliyor yaz. Derleme başarısı canlı API akışını kanıtlamaz. Kabul kaydında platform, API ortamı, çalıştırılan komut ve sonucu ayrı alanlarda tut.
+
 Görev 11 / Derleme ve dağıtım. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

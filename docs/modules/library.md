@@ -74,6 +74,10 @@ Bu modül için eşleşen görev promptunu uygula. Kapsam dışı ekran veya ver
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için davranış sözleşmesi
+
+Arama metni ve seviye filtresini birlikte uygula. Liste boşluğu ile filtre sonucu boşluğunu ayır. Silme onayında Vazgeç istek göndermez. Paylaşım görünümünü yalnızca başarılı yanıt sonrası değiştir.
+
 Görev 12 / Kitaplık. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
 
 [Görev promptu](../prompts/12-library.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)

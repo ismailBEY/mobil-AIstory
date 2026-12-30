@@ -36,7 +36,7 @@ Sadece oturum sahibinin kayıtlarını göster. Başarılı okundu işleminden s
 
 GET /api/user/notifications bildirim dizisini döndürür. PATCH /api/user/notifications/12/read ilgili kaydı okundu olarak işaretler. İstek gövdesi gerekmez.
 
-### undefined
+Bildirim satırı değişikliğini yalnızca başarılı PATCH yanıtından sonra göster. Başarısız istekte Okundu düğmesini koru.
 
 ## Roller ve erişim
 
@@ -70,5 +70,9 @@ Mesaj seçimi ve simgeler doğru; okundu durumu başarılı yanıttan sonra değ
 4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
 
 ## İzlenebilirlik kaydı
+
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Listeyi açınca GET /user/notifications çağır. payload_json nesne veya JSON metni olabilir. message yoksa type için varsayılan metni seç. read_at null ise Okundu göster. PATCH /user/notifications/:id/read başarılıysa satırı yenile, hata olursa okunmamış durumunu koru. Boş listede Yeni bildirimin yok göster. Kabulde bozuk JSON ve yenileme davranışını tanımla.
 
 Görev 08 / Bildirimler. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.

@@ -71,4 +71,8 @@ Boş geçici DB → 18 uygulama tablosu ve migration kaydı. Aynı açılışı 
 
 ## İzlenebilirlik kaydı
 
+### Yeniden üretim için uygulama ve kabul ayrıntıları
+
+Tablo tanımları için docs/03-database-design.md alanlarını migration ile eşleştir. Temiz DB ve eski DB başlangıç durumlarını ayrı ele al. user_roles ve role_permissions bağlantılarını tekrar ekleme. İşlem başarısızsa ilişkili quiz ve XP yazımlarını birlikte geri al. Kabulde tablo sayısını ve ilişkilerin amaçlarını kaydet.
+
 Görev 02 / Veritabanı ve rol temeli. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
