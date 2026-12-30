@@ -71,6 +71,10 @@ Boş geçici DB → 18 uygulama tablosu ve migration kaydı. Aynı açılışı 
 
 ## İzlenebilirlik kaydı
 
+### Uygulama ve kabul sözleşmesi
+
+Migration sırasını schema_migrations sürümüne bağla. Yeni veritabanı ve eski veritabanı için ayrı başlangıç senaryoları tanımla. stories → comprehension_questions → question_options ve quiz_attempts → quiz_answers ilişkilerinde kimlikleri koru. Kullanıcı ve hikâye başına tek reading_progress ve bookmarks kaydı tut. Örnek kabul senaryosunda migration ikinci kez çalışınca kayıt sayıları değişmez. Quiz ve XP kaydı başarısız olursa işlem geri alınır.
+
 ### Yeniden üretim için uygulama ve kabul ayrıntıları
 
 Tablo tanımları için docs/03-database-design.md alanlarını migration ile eşleştir. Temiz DB ve eski DB başlangıç durumlarını ayrı ele al. user_roles ve role_permissions bağlantılarını tekrar ekleme. İşlem başarısızsa ilişkili quiz ve XP yazımlarını birlikte geri al. Kabulde tablo sayısını ve ilişkilerin amaçlarını kaydet.

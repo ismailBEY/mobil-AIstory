@@ -70,6 +70,10 @@ Tema renkleri ve menü sırası tanıma uyar; giriş yönlendirmesi ve rol bazl�
 
 ## İzlenebilirlik kaydı
 
+### Uygulama ve kabul sözleşmesi
+
+Başlangıç ekranı splash → oturum yükleme → giriş veya dashboard sırasını izler. MaterialApp.router, ProviderScope ve ShellRoute kullan. Alt menü seçimini rota ön ekinden hesapla. /library/12 açıldığında Kitaplık seçili kalır. Ortak ekran gövdesi dar ekranda tek sütun, geniş ekranda en çok 900 dp olsun. API_BASE_URL verilirse tüm isteklerde aynı kökü kullan. Kabul örneği uygulamayı yeniden açınca oturumun geri gelmesi ve geri tuşunda seçili sekmenin korunmasıdır.
+
 ### Yeniden üretim için uygulama ve kabul ayrıntıları
 
 Başlangıçta /login ve /register oturumsuz açılır. Oturum varsa /dashboard hedeflenir. Alt menü sırası Ana Sayfa, Hikâye Üret, Kitaplık, Keşfet, Profil olur. Rol kısıtlı sekmeleri kullanıcıya gösterme. API_BASE_URL derleme parametresini kullan; Android emülatöründe http://10.0.2.2:5000/api adresini yerel geliştirme için tanımla. Kabulde doğrudan rota açılışını ve oturum değişimini ayrı değerlendir.

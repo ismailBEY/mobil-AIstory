@@ -84,6 +84,10 @@ Boş kayıt → alan hatası. Geçerli giriş → dashboard. Üretim hatası →
 
 ## İzlenebilirlik kaydı
 
+### Uygulama ve kabul sözleşmesi
+
+Her senaryoda başlangıç verisi, kullanıcı eylemi ve beklenen sonucu yaz. Örnek kayıt senaryosunda boş alanlarla gönderime basıldığında alan uyarısı görünür ve istek yapılmaz. Quizde 4/5 seçimde gönderim engellenir, 5/5 seçimde sunucu sonucu açılır. Kitaplık silme iptalinde DELETE yapılmaz. Ollama doğrulama testi ve canlı üretimi ayrı kaydet. Test komutu, ortam ve sonuç bilgilerini raporla.
+
 ### Yeniden üretim için uygulama ve kabul ayrıntıları
 
 Kontrollü yanıtlarla kayıt doğrulaması, üretim hatası, filtre, paylaşım, silme iptali, eksik quiz cevabı, rapor sayımı ve bildirim okundu durumlarını ayrı senaryolara böl. Ollama doğrulama testi gerçek model çağrısı içermez. Cihaz ve uzak ortam kontrollerini ayrı kaydet. Her sonuç için komut, tarih, çıktı ve kapsam belirt.

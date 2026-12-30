@@ -76,6 +76,10 @@ Arama, seçim ve kayıt akışı çalışır; rol açıklamaları görünür; ba
 
 ## İzlenebilirlik kaydı
 
+### Uygulama ve kabul sözleşmesi
+
+/admin/users listesinde arama alanı, ileri düğmesi ve kullanıcı kartları yer alır. Satırdan /admin/users/:id/roles açılır. Rol kataloğu ve hedef kullanıcının mevcut rolleri yüklenince checkbox seçimlerini oluştur. Kartta ad, açıklama ve izinler sıralanır. PUT /admin/users/12/roles örnek gövdesi {"roleCodes":["learner","editor"]} olur. Boş seçimde istek gönderme. Başarıda listeyi yenile, hata halinde seçimleri koru.
+
 ### Yeniden üretim için uygulama ve kabul ayrıntıları
 
 Liste aramasında search ve limit=50 parametrelerini gönder. Rol düzenleme açıldığında hedef kullanıcı ile rol kataloğunu yükle. Checkbox değişiminde istek gönderme. Kaydet yalnızca seçili rol kodlarının tamamını roleCodes dizisinde PUT ile gönderir. Hata seçimleri korur. Kendi admin rolünü kaldırma girişiminde sunucu yanıtını göster. Kabulde boş seçim ve başarılı geri dönüşü tanımla.

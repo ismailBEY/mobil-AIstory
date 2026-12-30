@@ -35,6 +35,10 @@ Tüm promptlar aşağıdaki başlıkları aynı sırada kullanır. Bir bölüm i
 
 ## Yeniden üretim için ayrıntı düzeyi
 
+- Her promptun uygulama ve kabul sözleşmesi bölümünde başlangıç durumu, eylem, istek, başarı ve hata sonucunu belirtin. İlgiliyse örnek JSON ve rota parametrelerini verin.
+- Ekran karşılaştırmasında başlık, bileşen sırası, boşluk, boyut, renk, ikon ve geri dönüş davranışını ayrı değerlendirin. Referans görüntü yoksa görsel eşleşmeyi doğrulanmış saymayın.
+- Oturum saklama, yükleme sırasında ikinci isteği önleme ve eski kayıtlardaki eksik alanlar için beklenen davranışı ilgili görevde yazın.
+
 - Her ekran için açılış, yükleme, boş veri, hata, başarı ve geri dönüş durumlarını ayrı tanımlayın.
 - API gerektiren eylemlerde istek öncesi, başarılı yanıt sonrası ve hata sonrası ekran durumunu belirtin.
 - Oturumun uygulama kapatılıp açıldığında nasıl geri yükleneceğini ve çıkışta hangi yerel verinin silineceğini açıklayın.

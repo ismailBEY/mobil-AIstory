@@ -78,6 +78,10 @@ Kayıt ve giriş metinleri, alan sırası ve görünürlük düğmesi eşleşir;
 
 ## İzlenebilirlik kaydı
 
+### Uygulama ve kabul sözleşmesi
+
+Giriş formunda 440 dp azami genişlik, 68 dp kitap simgesi, 34 sp başlık ve alanlar arasında 14 dp boşluk kullan. Şifre görünürlüğü yalnızca göz düğmesiyle değişir. Kayıtta username 3–32, password 6–128 karakter olmalı. Başarılı kayıt /login açar ve şifreyi temizler. Giriş yanıtındaki token ve user değerlerini ayır. Yeniden açılışta /auth/me tamamlanana kadar splash göster. Geçersiz oturumda girişe dön. Ağ hatasında form değerlerini koru.
+
 ### Yeniden üretim için uygulama ve kabul ayrıntıları
 
 Başlangıçta saklanan oturumu yükle, /auth/me tamamlanana kadar splash göster. Geçersiz oturumda girişe dön. Kayıt başarılıysa giriş formunu aç ve parola alanını temizle. Giriş başarılıysa kullanıcı ve rolleri yükle, oturumu mobil güvenli depoya yaz. Çıkışta oturumu sil. Kabulde uygulama yeniden açılışı ve başarısız girişte formun korunmasını kontrol et.

@@ -70,6 +70,10 @@ Yerel çalıştırma adımları tekrar uygulanabilir; derleme sonucu ve platform
 
 ## İzlenebilirlik kaydı
 
+### Uygulama ve kabul sözleşmesi
+
+Android debug APK ve mağaza AAB çıktılarını ayrı tanımla. Emülatör API adresini ve fiziksel cihaz adresini çalışma yönergesinde belirt. Derleme başarılı olsa bile giriş ve üretim akışlarını cihazda ayrı doğrula. Uzak HTTPS adresi yoksa uzak kabul beklemede kalır. Her doğrulama için ortam, komut, tarih ve sonuç kaydet. Yayın ayarları eksikse eksik girdileri listele.
+
 ### Yeniden üretim için uygulama ve kabul ayrıntıları
 
 Android debug APK ile mağaza için AAB çıktısını ayrı kaydet. Emülatörde 10.0.2.2 adresi kullanılır. Uzak HTTPS adresi sağlanmadıysa uzak kabulü bekliyor yaz. Derleme başarısı canlı API akışını kanıtlamaz. Kabul kaydında platform, API ortamı, çalıştırılan komut ve sonucu ayrı alanlarda tut.

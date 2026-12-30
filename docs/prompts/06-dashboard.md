@@ -76,6 +76,10 @@ Kart sırası, metinler, varsayılanlar ve rol görünürlüğü eşleşir; tüm
 
 ## İzlenebilirlik kaydı
 
+### Uygulama ve kabul sözleşmesi
+
+Başlık English Stories olur. 20 dp kenar boşluğunda karşılama, açıklama, ilerleme kartı ve kısa yollar sıralanır. İlerleme kartında 34 dp ateş simgesi, XP, seri ve seviye çipi bulunur. Kartlarda solda simge, ortada başlık ve açıklama, sağda ok yer alır. learner/admin için üretim, kitaplık, keşif, rapor, lider sırasını koru. viewer/editor için keşif ve lider kartlarını göster. Kart hedeflerini ilgili rotalara bağla.
+
 ### Yeniden üretim için uygulama ve kabul ayrıntıları
 
 Kart sırası Yeni hikâye üret, Kitaplığım, Topluluğu keşfet, Etkinlik raporu, Lider tablosu olur. learner/admin ilk dört karta erişir, diğer roller keşif ve lider tablosunu görür. Kullanıcı adı yoksa Öğrenci, XP ve seri yoksa 0 göster. Kartların hedeflerini /stories/generate, /library, /explore, /activity, /leaderboard ile eşleştir. Kabulde geri dönüşte ana sayfanın görünmesini kontrol et.

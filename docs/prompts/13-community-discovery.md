@@ -77,6 +77,10 @@ Keşif, yorum, moderasyon ve sıralama tanımlanan görünümü izler; başarıs
 
 ## İzlenebilirlik kaydı
 
+### Uygulama ve kabul sözleşmesi
+
+/explore kartında konu, iki satır kaynak, seviye ve yazar göster. Kart /explore/:id açar. Ayrıntıda kaynak, ayırıcı, çeviri, Yorumlar sırasını koru. GET comments ile listeyi yükle. learner/admin için 1–2000 karakterlik yorum alanı ve gönder düğmesi göster. POST başarılı olursa alanı temizle ve listeyi yenile. Hata halinde taslağı koru. editor/admin için gizleme eyleminde PATCH moderation gönder. /leaderboard en çok 10 satırı sunucu sırasıyla gösterir.
+
 ### Yeniden üretim için uygulama ve kabul ayrıntıları
 
 Keşif kartı seçilince /explore/:id aç ve yorumları GET /stories/:id/comments ile yükle. Kaynak ve çeviriden sonra Yorumlar başlığı gelir. Yorum taslağı hata halinde korunur. Başarıda taslağı temizle ve yorumları yenile. editor/admin gizleme işleminde PATCH /comments/:id/moderation gönder. Lider tablosu XP sırasını korur. Kabulde viewer için yazma alanının bulunmadığını kontrol et.

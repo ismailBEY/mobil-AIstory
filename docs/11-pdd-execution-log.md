@@ -68,3 +68,8 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 - Ayrı Flutter denemesinde giriş oturumu, okuyucu bilgileri, yorumlar ve rol düzenleme eksikleri görüldü. APK derlendi. Canlı API ve yan yana ekran kontrolü yapılmadı.
 - 13 görev promptuna ve 8 modül belgesine davranış ve kabul ayrıntıları eklendi. Prompt standardı güncellendi.
 - Bu değişiklik belge kapsamındadır. Yeniden üretim başarısı için yeni bir bağımsız deneme henüz yapılmadı.
+
+## İkinci deneme sonrası prompt ayrıntıları
+
+- Ayrı Flutter denemesindeki eksikler temel alınarak 13 promptun uygulama ve kabul sözleşmesi genişletildi. Oturum, üretim bekleme, okuyucu, yorumlar, rol yönetimi ve rapor akışları somutlaştırıldı.
+- Prompt standardına ekran karşılaştırması ve hata durumları eklendi. Asıl uygulama kodu değiştirilmedi. Bu son değişikliklerin bağımsız üretim sonucu henüz ölçülmedi.

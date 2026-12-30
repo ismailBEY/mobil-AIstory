@@ -77,6 +77,10 @@ Liste, arama ve ayrıntı aynı kayıtları gösterir; paylaşım ve silme yaln�
 
 ## İzlenebilirlik kaydı
 
+### Uygulama ve kabul sözleşmesi
+
+/library kartında konu tek satır, kaynak önizleme iki satır, seviye ve tarih alt satırda yer alır. /library/search metin ve seviye koşullarını birlikte uygular. Boş kitaplıkta üretim bağlantısı, boş aramada filtreyi değiştirme mesajı göster. /library/:id ayrıntıda dört satır önizleme, oku, paylaşım ve silme sırasını koru. PATCH share yanıtı gelmeden görünümü değiştirme. Silme onayında Vazgeç istek göndermez. Başarılı DELETE sonrası listeye dön.
+
 ### Yeniden üretim için uygulama ve kabul ayrıntıları
 
 Liste kartı konu, iki satır kaynak, seviye ve tarih gösterir. Arama metni ve seviye birlikte uygulanır. Detayda oku, paylaşımı değiştir, sil sırasını koru. Silme onayında Vazgeç istek göndermez. PATCH share başarılı olmadan is_shared görünümünü değiştirme. Başarılı silmede listeyi yenile. Kabulde boş liste ve boş arama sonucunu ayrı göster.
