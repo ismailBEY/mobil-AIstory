@@ -79,4 +79,4 @@ Görev 03 / Kimlik doğrulama. Gereksinimi, kullanılan promptu, değişen dosya
 
 [Görev promptu](../prompts/03-authentication.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)
 
-Android girişine ilişkin önceki başarı bildirimi ve güncel cihaz gözlemleri [doğrulama kaydında](../08-test-plan.md#gemini-ve-android-doğrulama-kaydı--2026-12-29) ayrılmıştır. Güncel giriş akışı bu oturumda yeniden yürütülmedi.
+Önceki Gemini bildirimi tarihsel kayıtta korunur. 2026-12-29 Android uçtan uca akışında kayıt ve giriş yerel API ile doğrulandı. Ayrıntılar [test planında](../08-test-plan.md) yer alır.

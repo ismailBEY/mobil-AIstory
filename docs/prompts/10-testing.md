@@ -39,7 +39,7 @@ Her test bağımsız kurulum ve temizleme kullanır. Ağ yanıtını kontrollü 
 
 ## API ve veri iletişimi
 
-Flutter testinde Dio yanıtlarını kontrollü örneklerle temsil et. Backend npm test komutu server.test.js çalıştırır. /api/auth/register, /api/stories/generate, /api/stories/:id/quiz-attempts, /api/user/report ve /api/admin/users uçları için örnek yanıtları kullan.
+Flutter testinde Dio yanıtlarını kontrollü örneklerle temsil et. Backend npm test komutu server.test.js çalıştırır. Ollama çıktı doğrulaması için ayrıca node --test server/ollamaStoryService.test.js komutunu proje kökünden çalıştır. /api/auth/register, /api/stories/generate, /api/stories/:id/quiz-attempts, /api/user/report ve /api/admin/users uçları için örnek yanıtları kullan.
 
 ### Kontrol kaydı
 - Her senaryoda başlangıç verisini, eylemi, gözlenen sonucu ve çalıştırma durumunu kaydet. Çalıştırılmayanları bekliyor olarak işaretle.
