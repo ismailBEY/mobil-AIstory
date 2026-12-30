@@ -71,6 +71,10 @@ Boş geçici DB → 18 uygulama tablosu ve migration kaydı. Aynı açılışı 
 
 ## İzlenebilirlik kaydı
 
+### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
+
+Migration için boş ve mevcut DB örneklerini ayrı tanımla. Tekrar çalıştırmada veri sayıları korunmalı. Quiz ve XP yazımlarının başarısızlık durumunu ayrı kabul senaryosunda belirt.
+
 ### Uygulama ve kabul sözleşmesi
 
 Migration sırasını schema_migrations sürümüne bağla. Yeni veritabanı ve eski veritabanı için ayrı başlangıç senaryoları tanımla. stories → comprehension_questions → question_options ve quiz_attempts → quiz_answers ilişkilerinde kimlikleri koru. Kullanıcı ve hikâye başına tek reading_progress ve bookmarks kaydı tut. Örnek kabul senaryosunda migration ikinci kez çalışınca kayıt sayıları değişmez. Quiz ve XP kaydı başarısız olursa işlem geri alınır.

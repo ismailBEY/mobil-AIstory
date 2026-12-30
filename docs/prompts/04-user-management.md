@@ -76,6 +76,10 @@ Profil sırası, düzenleme ve ayar alanları tanımla eşleşir; kaydedilen ter
 
 ## İzlenebilirlik kaydı
 
+### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
+
+Ayarlar yüklenmeden kaydetmeyi açma. Başarıda Ayarlar kaydedildi. göster. Hata halinde değişen seçimleri koru. Profil düzenlemesi sonrası oturum verisini Session güncelleme metodu üzerinden yenile.
+
 ### Uygulama ve kabul sözleşmesi
 
 Profilde avatar, ad, e-posta, XP, seviye, seri ve rol sırasını koru. Düzenleme formu mevcut username ile açılır. PATCH /user/profile başarılı olunca /auth/me ile profili yenile ve geri dön. Ayarlar GET yanıtında preferred_level, native_language, theme, notifications_enabled alanlarını kontrollere bağla. PATCH gövdesinde preferredLevel, nativeLanguage, theme, notificationsEnabled kullan. Örnek B1 seçip kaydetme hatasında B1 seçimi korunur.

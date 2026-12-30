@@ -76,6 +76,10 @@ Kart sırası, metinler, varsayılanlar ve rol görünürlüğü eşleşir; tüm
 
 ## İzlenebilirlik kaydı
 
+### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
+
+Kısa yol kartlarının ikon ve açıklama eşlemesini sabitle. Üretim, kitaplık, keşif, rapor ve lider kartlarında sırasıyla auto_awesome, bookmarks, explore, analytics ve emoji_events ikonlarını kullan. Dar ekranda kart metninin sarılmasına izin ver.
+
 ### Uygulama ve kabul sözleşmesi
 
 Başlık English Stories olur. 20 dp kenar boşluğunda karşılama, açıklama, ilerleme kartı ve kısa yollar sıralanır. İlerleme kartında 34 dp ateş simgesi, XP, seri ve seviye çipi bulunur. Kartlarda solda simge, ortada başlık ve açıklama, sağda ok yer alır. learner/admin için üretim, kitaplık, keşif, rapor, lider sırasını koru. viewer/editor için keşif ve lider kartlarını göster. Kart hedeflerini ilgili rotalara bağla.

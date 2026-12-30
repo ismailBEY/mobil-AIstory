@@ -77,6 +77,10 @@ Keşif, yorum, moderasyon ve sıralama tanımlanan görünümü izler; başarıs
 
 ## İzlenebilirlik kaydı
 
+### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
+
+Yorum alanı yalnızca learner/admin için açılır. Göndermeden önce trim ve 1–2000 sınırını doğrula. Başarıda alanı temizle ve yorumları yenile, hata halinde metni koru. Moderasyon başarılı olunca listeyi yenile. Lider satırında sıra, ad, rank ve XP göster.
+
 ### Uygulama ve kabul sözleşmesi
 
 /explore kartında konu, iki satır kaynak, seviye ve yazar göster. Kart /explore/:id açar. Ayrıntıda kaynak, ayırıcı, çeviri, Yorumlar sırasını koru. GET comments ile listeyi yükle. learner/admin için 1–2000 karakterlik yorum alanı ve gönder düğmesi göster. POST başarılı olursa alanı temizle ve listeyi yenile. Hata halinde taslağı koru. editor/admin için gizleme eyleminde PATCH moderation gönder. /leaderboard en çok 10 satırı sunucu sırasıyla gösterir.

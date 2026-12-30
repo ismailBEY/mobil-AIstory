@@ -78,6 +78,10 @@ Etiket sayımın gerçek anlamını açıklar; haftalık değerler ve son 10 tes
 
 ## İzlenebilirlik kaydı
 
+### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
+
+Son testleri completed_at tarihinden dd.MM.yyyy biçiminde göster. Rapor ve geçmiş isteklerinin ikisi bitmeden içerik gösterme. Boş geçmişte özet kalır. Sonuçlardan biri hata verirse tekrar dene iki isteği yeniden yükler.
+
 ### Uygulama ve kabul sözleşmesi
 
 /activity açılışında GET /user/report ve GET /user/quiz-attempts çağrılarını birlikte başlat. Özet kartında storiesThisWeek, quizzesThisWeek, xp, streak sırasını koru. Son testlerde en çok 10 satır göster. Satırda konu, tarih dd.MM.yyyy ve score/total_questions bulunur. Örnek 2 üretim ve 1 tamamlanan test için ilk iki değer 2 ve 1 olur. Okuma konumu değişince üretim sayısı değişmez. İki yanıttan biri başarısızsa tekrar dene sun.

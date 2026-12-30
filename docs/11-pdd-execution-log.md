@@ -73,3 +73,9 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 
 - Ayrı Flutter denemesindeki eksikler temel alınarak 13 promptun uygulama ve kabul sözleşmesi genişletildi. Oturum, üretim bekleme, okuyucu, yorumlar, rol yönetimi ve rapor akışları somutlaştırıldı.
 - Prompt standardına ekran karşılaştırması ve hata durumları eklendi. Asıl uygulama kodu değiştirilmedi. Bu son değişikliklerin bağımsız üretim sonucu henüz ölçülmedi.
+
+## Yeni proje ile üçüncü üretim denemesi
+
+- Ayrı Android Flutter projesi güncel belgelerden oluşturuldu. APK derlendi. Analiz 14 bildirimle 1 çıkış kodu verdi.
+- Doğrudan rol rotası, okuma konumu, bildirim mesajı, tarih biçimi ve geç üretim yanıtı için eksikler belirlendi. Canlı API ve görsel karşılaştırma yapılmadı.
+- 13 promptta kabul ayrıntıları genişletildi. Yeni belge değişiklikleriyle tekrar üretim henüz yapılmadı.

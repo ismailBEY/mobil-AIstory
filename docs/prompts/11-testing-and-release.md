@@ -70,6 +70,10 @@ Yerel çalıştırma adımları tekrar uygulanabilir; derleme sonucu ve platform
 
 ## İzlenebilirlik kaydı
 
+### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
+
+Debug APK ve analiz çıkış kodunu kaydet. Bilgi düzeyindeki analiz bildirimlerini ayrıca listele. Gerçek cihazda oturum yeniden açılışı ve API çağrıları doğrulanmadıysa bekliyor yaz. Referans görüntü yoksa görsel eşleşme ölçülmedi belirt.
+
 ### Uygulama ve kabul sözleşmesi
 
 Android debug APK ve mağaza AAB çıktılarını ayrı tanımla. Emülatör API adresini ve fiziksel cihaz adresini çalışma yönergesinde belirt. Derleme başarılı olsa bile giriş ve üretim akışlarını cihazda ayrı doğrula. Uzak HTTPS adresi yoksa uzak kabul beklemede kalır. Her doğrulama için ortam, komut, tarih ve sonuç kaydet. Yayın ayarları eksikse eksik girdileri listele.

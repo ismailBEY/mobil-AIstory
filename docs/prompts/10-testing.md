@@ -84,6 +84,10 @@ Boş kayıt → alan hatası. Geçerli giriş → dashboard. Üretim hatası →
 
 ## İzlenebilirlik kaydı
 
+### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
+
+Her rota için örnek girdi ve beklenen görünümü kaydet. Doğrudan rol rotası, geç dönen üretim isteği, eski hikâyede eksik info, bozuk bildirim JSON ve boş quiz için ayrı senaryo yaz. Derleme, analiz, canlı API ve görsel karşılaştırma sonuçlarını ayrı kaydet.
+
 ### Uygulama ve kabul sözleşmesi
 
 Her senaryoda başlangıç verisi, kullanıcı eylemi ve beklenen sonucu yaz. Örnek kayıt senaryosunda boş alanlarla gönderime basıldığında alan uyarısı görünür ve istek yapılmaz. Quizde 4/5 seçimde gönderim engellenir, 5/5 seçimde sunucu sonucu açılır. Kitaplık silme iptalinde DELETE yapılmaz. Ollama doğrulama testi ve canlı üretimi ayrı kaydet. Test komutu, ortam ve sonuç bilgilerini raporla.

@@ -82,6 +82,10 @@ Form seçenekleri ve varsayılanlar eşleşir; üretim tek istekle başlar; okuy
 
 ## İzlenebilirlik kaydı
 
+### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
+
+Üretim bekleme ekranını açılışta bir kez başlat. Yeniden çizim POST başlatmaz. Geri dönülürse geç gelen yanıtla başka ekran açma. Okuyucuda GET progress tamamlanınca scroll konumunu sınırlar içinde geri yükle. Kaydetme başarısızsa quiz açma. Sonuçta Tekrar dene yeni quiz açar. Özet ve üç madde structured_content.info altında yoksa kartı gizle.
+
 ### Uygulama ve kabul sözleşmesi
 
 /stories/generate formu A1, English, Turkish varsayılanlarıyla açılır. Konu en çok 160 karakterdir. POST gövdesi {"level":"A2","topic":"Lost cat","sourceLanguage":"English","targetLanguage":"Turkish"} olur. /stories/generating açılışında bir kez gönder; yeniden çizim ikinci istek başlatmaz. Hata halinde aynı girdilerle tekrar dene. Başarıda id ile /stories/:id/read aç. Okuyucuda başlık, seviye/dil çipleri, 18 sp kaynak, ayırıcı, 17 sp çeviri, info.summary ve keyPoints kartı sıralanır. GET progress ile last_position yükle ve scroll sınırına kırp. PUT progress gövdesinde lastPosition ve completed kullan. Quiz beş soruyu tek seçimli kartlarda gösterir. Tüm cevaplar seçilince answers dizisini gönder. Sonuçta score, total, percent ve xpEarned göster. Eski kayıtta info yoksa kartı gizle.

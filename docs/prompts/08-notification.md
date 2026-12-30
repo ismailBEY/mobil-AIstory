@@ -71,6 +71,10 @@ Mesaj seçimi ve simgeler doğru; okundu durumu başarılı yanıttan sonra değ
 
 ## İzlenebilirlik kaydı
 
+### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
+
+Bildirim satırında aktif veya boş zil, mesaj ve tarih sırala. payload_json hem nesne hem JSON metni olabilir. Geçersiz JSON için type tabanlı mesaj kullan. PATCH başarısızsa read_at değişmez.
+
 ### Uygulama ve kabul sözleşmesi
 
 GET /user/notifications yanıtı için yükleme, boş liste, hata ve dolu liste görünümleri tanımla. Satırda zil, mesaj ve tarih sıralanır. payload_json nesne veya JSON metni ise message alanını oku. Ayrıştırma başarısızsa story_generated için Yeni hikâyen hazır. göster. read_at null ise Okundu düğmesi ekle. PATCH /user/notifications/:id/read başarılı olunca düğmeyi kaldır. Hata halinde satırı koru.
