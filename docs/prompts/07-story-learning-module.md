@@ -165,3 +165,7 @@ Gönderim girdisi level (A1, A2, B1, B2, C1), topic (kırpılmış 1–160 karak
 5. Geçerli içeriği hikâye, çeviri ve soru/seçenek kayıtlarıyla birlikte sakla. Soru okuma yanıtında doğru seçenek dizini bulunmaz. İstemci kimlikli seçenekleri gönderir, sunucu puanlar.
 
 Tam JSON örneği [API örnekleri](../16-api-examples.md) içindeki Tam üretim örneği bölümündedir. Model çıktısının anlamsal kalitesi için canlı örnekte kaynak ve çeviri cümlelerini ve beş sorunun yanıtlarını ayrıca gözle kontrol et. Canlı model yoksa bu kontrol çalıştırılmadı olarak kalır.
+
+## İçerik kalitesi kontrolü
+
+Çeviride kişi, zaman, özel ad ve anlam korunur. Sorular kaynakta yanıtlanabilir olmalı, seçenekler aynı türde ve anlamlı olmalıdır. Tekrarlanan cümleleri ve Bilmiyorum gibi dolgu seçeneklerini reddet. Biçim kontrolü anlamsal doğruluğu kanıtlamaz. Canlı örnekleri ayrıca değerlendir.

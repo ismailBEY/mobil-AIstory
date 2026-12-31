@@ -128,3 +128,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Deneme hesabındaki A lost cat hikâyesi kitaplıktan paylaşıldı ve Keşfet listesinde göründü. Ayrıntıda yorum gönderildi, ekranda göründü ve yeniden açılışta korundu.
 - Öğrenme raporunda bir oluşturulan hikâye, bir test, 158 XP ve 2/5 son test görüldü. Hikâye ve quiz bildirimleri listelendi. Quiz bildirimi okundu işaretlendikten sonra yeniden açılışta düğme kayboldu.
 - Yönetim ve moderasyon bu cihaz denemesinde çalıştırılmadı.
+
+## İçerik kalitesi denemesi
+
+- Ollama yönergeleri doğal çeviri ve anlamlı seçenekler için güncellendi. Tekrarlanan cümleler ve bazı dolgu seçenekleri doğrulamada reddedilir.
+- Canlı llama3.1 denemesinde biçim geçse de Türkçe çeviride ve bazı sorularda anlam hataları görüldü. Ayrı çeviri turu yaklaşık 109 saniye sürdü ve hataları gidermediği için kaldırıldı.
+- Anlamsal doğruluk henüz otomatik olarak garanti edilmiyor. İçerik gözle kontrol edilmelidir.

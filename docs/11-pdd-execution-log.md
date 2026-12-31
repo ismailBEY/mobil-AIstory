@@ -131,3 +131,7 @@ Docker ve Ollama ile güncel x86_64 debug APK üzerinde kayıt, giriş, üretim,
 ## Android topluluk ve rapor akışı
 
 Paylaşım, keşifte görünme, yorumun yeniden açılışta korunması, öğrenme raporu ve bildirim okundu durumu emülatörde doğrulandı. Yönetim akışı bekliyor.
+
+## İçerik kalitesi iyileştirmesi
+
+Çeviri ve soru yönergeleri güncellendi, tekrar ve dolgu seçeneği kontrolleri eklendi. Canlı denemede anlamsal hatalar sürdü. Ek çeviri turu yarar sağlamadığı için kaldırıldı. Son tek aşamalı sürümün testleri yerelde çalıştırıldı.

@@ -33,6 +33,16 @@ function isEnglishText(text) {
     return englishCount >= 3 && englishCount > turkishCount * 2;
 }
 
+function normalizeAnswer(text) {
+    return text.normalize('NFKC').trim().toLocaleLowerCase('tr')
+        .replace(/[.!?…]+$/u, '').replace(/\s+/gu, ' ');
+}
+
+const placeholderAnswers = new Set([
+    'bilmiyorum', 'hiçbiri', 'hepsi', 'yok', "i don't know", 'i don’t know',
+    'none of the above', 'all of the above', 'not sure', 'unknown'
+]);
+
 function validateStory(story, sourceLanguage, targetLanguage) {
     if (!story || typeof story.title !== 'string' || !story.title.trim() ||
         !Array.isArray(story.sentences) || story.sentences.length < 12 || story.sentences.length > 15 ||
@@ -46,6 +56,17 @@ function validateStory(story, sourceLanguage, targetLanguage) {
             !Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3) ||
         new Set(story.quiz.map(q => q.question.trim().toLowerCase())).size !== 5) {
         throw new Error('Ollama returned an invalid story or quiz.');
+    }
+    for (const question of story.quiz) {
+        const options = question.options.map(normalizeAnswer);
+        if (new Set(options).size !== 4 || options.some(option => placeholderAnswers.has(option))) {
+            throw new Error('Ollama returned duplicate or placeholder quiz options.');
+        }
+    }
+    const sources = story.sentences.map(sentence => normalizeAnswer(sentence.source));
+    const targets = story.sentences.map(sentence => normalizeAnswer(sentence.target));
+    if (new Set(sources).size !== sources.length || new Set(targets).size !== targets.length) {
+        throw new Error('Ollama returned repeated story sentences.');
     }
     if (!story.info || typeof story.info.summary !== 'string' || !story.info.summary.trim() ||
         !Array.isArray(story.info.keyPoints) || story.info.keyPoints.length !== 3 ||
@@ -67,7 +88,11 @@ sentences in ${sourceLanguage}, at CEFR level ${level}, about: ${JSON.stringify(
 IMPORTANT: The source field of EVERY sentence must be written in ${sourceLanguage}.
 The topic can be in another language. Translate its meaning mentally into
 ${sourceLanguage} before writing. Never copy the translation into source.
-Use one complete sentence per sentences array entry. Give the story a beginning,
+Use one complete sentence per sentences array entry. Translate naturally into
+${targetLanguage}, preserving the speaker, tense, names and meaning. Use idiomatic
+grammar and natural word order. For Turkish, use natural possessive forms and
+correct subject and object pronouns. Do not translate word by word. Reread each
+pair and correct awkward phrasing or changes in meaning. Give the story a beginning,
 development and ending with specific events and motivations. Use vocabulary
 and sentence complexity suitable for the level. Translate each sentence into ${targetLanguage}.
 Create exactly five different comprehension questions in ${targetLanguage}.
@@ -75,6 +100,10 @@ Ask about one explicit detail, event order, a character's reason, a supported
 inference, and the main idea. Each question must be answerable from the story.
 Avoid vague questions, repeated questions and unrelated trivia. Give four
 plausible, distinct options with exactly one correct answer, correctIndex 0-3.
+Use specific alternatives of the same grammatical type. Never use filler such
+as 'I don't know', 'none of the above', 'bilmiyorum' or 'hepsi'. Check each answer
+against an explicit story detail or a supported inference. Avoid questions
+about unnamed characters or details absent from the story.
 Vary the correct answer position across questions.
 Also provide a short summary and three useful learning points in ${targetLanguage}.
 Learning points should explain key facts or useful expressions in context.
@@ -90,7 +119,7 @@ Return only JSON with this shape:
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 model: process.env.OLLAMA_MODEL || 'llama3.1:latest',
-                prompt: prompt + (attempt ? `\nRewrite the source sentences entirely in ${sourceLanguage}; translations must be in ${targetLanguage}. Return 12-15 sentence pairs and five distinct questions.` : ''),
+                prompt: prompt + (attempt ? `\nPrevious output failed validation: ${validationError.message} Rewrite the complete JSON, checking this condition and all original requirements.` : ''),
                 format: storySchema,
                 stream: false,
                 options: { temperature: 0.3 }
