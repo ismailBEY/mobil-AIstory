@@ -127,3 +127,7 @@ Yerel model biçim doğrulaması geçti. 14 cümle, 5 soru ve 3 bilgi maddesi al
 ## Android kabul akışı
 
 Docker ve Ollama ile güncel x86_64 debug APK üzerinde kayıt, giriş, üretim, okuyucu, quiz, sonuç ve kitaplık gözlendi. Çeviri ve soru kalitesinde iyileştirme ihtiyacı var. Ayrıntılar docs/08-test-plan.md içindedir.
+
+## Android topluluk ve rapor akışı
+
+Paylaşım, keşifte görünme, yorumun yeniden açılışta korunması, öğrenme raporu ve bildirim okundu durumu emülatörde doğrulandı. Yönetim akışı bekliyor.

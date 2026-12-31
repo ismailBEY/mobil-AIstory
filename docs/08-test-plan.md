@@ -122,3 +122,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Yeni deneme hesabında kayıt, giriş, A1 English → Turkish üretim, çift dilli okuyucu, bilgi kartı, beş soruluk quiz, sonuç ve kitaplık gözlendi. Sonuç 2/5, %40 ve +8 XP idi.
 - Üretim yaklaşık iki dakika bekletti. Türkçe çeviride anlatım hataları ve bazı soru seçeneklerinde kalite sorunları görüldü. Tek deneme tüm içeriklerin doğruluğunu kanıtlamaz.
 - Paylaşım, yorum, yönetim ve uzak HTTPS bu cihaz denemesinde doğrulanmadı.
+
+## Android topluluk ve bildirim kabulü
+
+- Deneme hesabındaki A lost cat hikâyesi kitaplıktan paylaşıldı ve Keşfet listesinde göründü. Ayrıntıda yorum gönderildi, ekranda göründü ve yeniden açılışta korundu.
+- Öğrenme raporunda bir oluşturulan hikâye, bir test, 158 XP ve 2/5 son test görüldü. Hikâye ve quiz bildirimleri listelendi. Quiz bildirimi okundu işaretlendikten sonra yeniden açılışta düğme kayboldu.
+- Yönetim ve moderasyon bu cihaz denemesinde çalıştırılmadı.
