@@ -1,127 +1,85 @@
-# Test planı ve doğrulama görev promptu
+# Test ve doğrulama görev promptu
 
 ## Amaç ve kapsam
 
-Flutter ve backend için tekrarlanabilir doğrulama senaryoları oluştur. Mevcut testleri koru, eksik ekran senaryolarını ayrı testlere böl. Gerçek çalıştırma sonuçlarını kaydet.
+Birim, widget, API ve Android kabul testlerini ayrı düzenle. Gerçek kullanıcı verisini kullanma.
 
 ## Referanslar ve bağlam
 
-docs/08-test-plan.md, docs/04-screen-inventory.md, docs/06-api-contracts.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+Önce [gereksinim belgesi](../08-test-plan.md), [kod standardı](../15-coding-standards.md), [UI/UX](../10-ui-ux-guidelines.md), [API](../06-api-contracts.md), [rota envanteri](../04-screen-inventory.md) ve [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) oku.
 
-Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
-
-Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
+01–09 ve 12–13 davranışları test edilir. Test verisini geçici veritabanında oluştur. Özgün uygulama kodunu üretim kaynağı olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
-Test verisi için learner, viewer, editor, admin kullanıcıları; id 12 hikâye, soru ve seçenek kimlikleri, okunmamış bildirim ve quiz denemesi üret. Geçici SQLite kullan; gerçek stories.db dosyasını test için değiştirme.
+Geçici test verisi: learner ve viewer hesapları, id 12 A2 hikâye, beş soru ve dört seçenek, okunmamış bildirim. Örnek yanıtlar gerçek API testlerinden ayrı tutulur.
 
 ## Ekranlar ve kullanıcı akışları
 
-Widget testlerinde kayıt formu, üretim formu, okuyucu, quiz, kitaplık, keşif, profil ve rapor durumlarını ayrı senaryolarla doğrula. LoadingPanel, ErrorPanel, EmptyPanel ve SnackBar metinlerini kontrol et. Küçük ekran ve klavye açık form için taşma kontrolü ekle.
+### Test görünümü
 
-Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+`Yeni uygulama ekranı eklenmez`
 
-### Örnek test düzeni
-- given: boş kayıt formu. when: Hesap oluştur düğmesine dokun. then: zorunlu alan uyarıları görünür, ağ çağrısı yapılmaz.
-- given: id 12 hikâyesi ve başarısız paylaşım yanıtı. when: paylaş düğmesine dokun. then: hata gösterilir, is_shared değişmez.
-- given: beş sorudan dördü yanıtlandı. when: Testi tamamla. then: eksik yanıt mesajı gösterilir, POST yapılmaz.
-
-Örnek test düzeni
-- given: boş kayıt formu. when: Hesap oluştur düğmesine dokun. then: zorunlu alan uyarıları görünür, ağ çağrısı yapılmaz.
-- given: id 12 hikâyesi ve başarısız paylaşım yanıtı. when: paylaş düğmesine dokun. then: hata gösterilir, is_shared değişmez.
-- given: beş sorudan dördü yanıtlandı. when: Testi tamamla. then: eksik yanıt mesajı gösterilir, POST yapılmaz.
-
-Kontrol kaydı
-- Her senaryoda başlangıç verisini, eylemi, gözlenen sonucu ve çalıştırma durumunu kaydet. Çalıştırılmayanları bekliyor olarak işaretle.
-- Testte geçici SQLite ve örnek AI yanıtı kullan. Gerçek kullanıcı verisi veya dış AI kotası tüketilmesi gerekmemeli.
-- Komut çıktısını kısa özetle. Mevcut test sayısını çalıştırmadan varsayma.
+Testler görünür widget metni, durum ve geçişleri denetler.
 
 ## İş kuralları
 
-Her test bağımsız kurulum ve temizleme kullanır. Ağ yanıtını kontrollü örneklerle temsil et. Başarı, boş sonuç, geçersiz girdi, bağlantı hatası ve rol görünürlüğü için beklenen sonucu açıkça yaz. Gerçek Ollama çağrısı gerektirmeyen testlerde örnek üretim çıktısı kullan.
+Widget testi örnek API kullanır. Canlı model testi ayrıca ve ayrı test verisiyle çalışır. İstek sayısı, hata sonrası taslak ve yeniden açılış sonucu kontrol edilir. Başarısız ve çalıştırılmayan testleri ayrı kaydet.
 
 ## API ve veri iletişimi
 
-Flutter testinde Dio yanıtlarını kontrollü örneklerle temsil et. Backend npm test komutu server.test.js çalıştırır. Ollama çıktı doğrulaması için ayrıca node --test server/ollamaStoryService.test.js komutunu proje kökünden çalıştır. /api/auth/register, /api/stories/generate, /api/stories/:id/quiz-attempts, /api/user/report ve /api/admin/users uçları için örnek yanıtları kullan.
-
-### Kontrol kaydı
-- Her senaryoda başlangıç verisini, eylemi, gözlenen sonucu ve çalıştırma durumunu kaydet. Çalıştırılmayanları bekliyor olarak işaretle.
-- Testte geçici SQLite ve örnek AI yanıtı kullan. Gerçek kullanıcı verisi veya dış AI kotası tüketilmesi gerekmemeli.
-- Komut çıktısını kısa özetle. Mevcut test sayısını çalıştırmadan varsayma.
+Örnek GET /stories → [{"id":12,"topic":"A lost cat","level":"A2"}]. Başarısız PATCH → {"error":"Could not update"}. Testte örnek yanıtı değiştirerek yükleniyor, boş, hata ve başarı durumlarını üret.
 
 ## Roller ve erişim
 
-Test kullanıcıları rol bazlı görünür menüleri ve izinli işlemlerin sonuçlarını temsil eder. Kişisel kayıtların farklı kullanıcılar arasında karışmadığını geçici veriyle doğrula.
+learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
 
 ## Doğrulama ve hata davranışı
 
-Başarısız testi gizleme. Çalışmayan platform veya eksik ortamı bekliyor olarak kaydet. API hatasında düğme tekrar etkinleşmesini ve girilen form verisinin korunmasını doğrula.
+Test düzeneği → örnek veya canlı ortam seçimi → çalıştırma → gözlenen sonuç. Başarısız testte beklenen ve gözlenen değerleri kaydet. Çalıştırılmayan senaryoyu ayrı işaretle.
+
 
 ## Modüller arası ilişkiler
 
-Tüm modüllerin kabul ölçütleri bu senaryolara bağlanır. Yayın görevi doğrulama sonuçlarını kullanır.
+01–09 ve 12–13 davranışları test edilir. Test verisini geçici veritabanında oluştur.
 
 ## Mimari ve kodlama kuralları
 
-flutter analyze ve flutter test proje kökünde, npm test server/ içinde çalışır. Widget testinde sağlayıcıları kontrollü değerlerle değiştir. Test adı giriş, eylem ve beklenen sonucu anlatsın.
+| Dosya | Sınıf veya yöntem sözleşmesi | Sorumluluk |
+|---|---|---|
+| `test/` | `testWidgets ve test` | Form, durum, filtre ve gezinme davranışlarını örnek API ile sınar. |
+| `server/server.test.js` | `Node test senaryoları` | Geçici DB ile CRUD, rol ve puan sonuçlarını doğrular. |
+| `server/ollamaStoryService.test.js` | `validateStory testleri` | Cümle sayısı, seçenek ve bilgi biçimini sınar. |
+| `docs/08-test-plan.md` | `Test kaydı` | Ortam, komut, beklenen ve gözlenen sonucu kaydeder. |
+
+İmzalar yeni üretim için hedef sözleşmedir. Aynı sorumluluktaki yöntemleri ilgili sınıfta tut; ayrı bir global durum oluşturma. Widget geçici form durumunu, Riverpod ortak oturum durumunu yönetir. Asenkron işlem tamamlandığında widget hâlâ bağlıysa görünümü güncelle. Controller kaynaklarını dispose et.
 
 ## Test senaryoları
 
-- Kayıt formu boşken gönderime basıldığında alan uyarıları görünür ve ağ çağrısı yapılmaz.
-- Hikâye paylaşımı başarısız döndüğünde düğmenin paylaşım durumu değişmez.
-- Beş sorudan dördü yanıtlandığında test gönderilmez. Beşi de yanıtlandığında sunucu sonucu açılır.
-- Rapor örneğinde iki üretim ve bir test varsa özet 2 ve 1 gösterir. Okuma konumu kaydı üretim sayısını değiştirmez.
+| Başlangıç | Eylem | Beklenen sonuç |
+|---|---|---|
+| cat ve A2 | Aramayı değiştir | Yalnız eşleşen kayıt görünür. |
+| 4/5 quiz yanıtı | Gönder | POST sayısı 0. |
+| Geçerli kullanıcı | Soğuk açılış | Oturum geri yüklenir. |
+| Rol ve bildirim | Kaydet, yeniden aç | Kalıcı sonuç görünür. |
+| Android ve canlı API | Kayıt → giriş → üretim → quiz | Her aşama ayrı kaydedilir; model zaman aşımı başarısızdır. |
 
-Boş kayıt → alan hatası. Geçerli giriş → dashboard. Üretim hatası → tekrar dene. Quiz eksik cevap → gönderilmez. Kitaplık silme iptali → kayıt kalır. Rapor yalnızca üretilen sayıyı sayar. Rol seçimi boş → uyarı.
+### Uygulama ayrıntısı
+
+Widget testinde API çağrılarını sayan sahte istemci kullan. Başarılı ve başarısız yanıtları ayrı testlerde döndür. Widget testi, Node geçici DB testi ve Android canlı testinin her biri için komut, çıkış kodu ve ortam kaydet. Test verisi yalnız geçici DB üzerinde tutulur.
 
 ## Kabul ölçütleri
 
-Çalıştırılan komutlar ve sonuçlar kaydedilir; testler gerçek kullanıcı verisini değiştirmez; otomatik kapsam ile yalnızca planlanan senaryolar ayrılır.
+Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.
 
 ## Uygulama talimatı
 
-1. Bu dosyayı ve belirtilen kaynakları oku. Mevcut uygulama ile tanımı karşılaştır, belirsizliği kaydet.
-2. Yalnızca bu görevin kapsamını uygula. Ekran metinlerini, alan adlarını, rota ve yanıt biçimlerini koru.
-3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
-4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
-
-## Yeniden üretim için ayrıntılı kabul koşulları
-
-- Her özellik için olumlu, boş, hata ve yeniden açılış senaryolarını ayrı yaz. Ekranın açılmasını işlemin tamamlanması sayma.
-- Filtre testinde cat ve A2 birlikte yalnızca iki koşula uyan kayıtları göstermeli. Alan değişince görünüm yenilenmeli. Eşleşme yokken boş kitaplık mesajından farklı mesaj göster.
-- Giriş oturumu geri yükleme, profil değer değişikliği, rol atama, bildirim okundu, yorum moderasyonu ve paylaşım işlemlerini ayrı doğrula. Başarı sonrası veriyi yeniden oku.
-- Aynı cihaz ve boyutta özgün ve yeni ekran görüntülerini karşılaştır. Ölçülmeyen ekranlar için benzerlik oranı verme. Çalıştırılmayan kontrolleri açıkça kaydet.
-
-## Bağımsız üretim için kabul sözleşmesi
-
-### Ayrı doğrulama katmanları
-- flutter analyze ve flutter test sonuçlarını ayrı kaydet. Widget testinde API yerine örnek yanıt kullan; istek sayısını ve görünür sonucu doğrula.
-- Android testinde kayıt → giriş → ana sayfa → üretim → okuyucu → quiz → sonuç akışını ayrı senaryo olarak çalıştır. Gerçek model yoksa üretim testini bekliyor işaretle. Zaman aşımını başarı sayma.
-- Filtrede cat + A2 yalnız iki koşulu sağlayan kaydı gösterir. Metni değiştir, filtreyi temizle, boş sonucu kontrol et. Bildirim, profil, rol, paylaşım ve moderasyon işlemlerinde yeniden açıp kalıcılığı doğrula.
-- Görsel karşılaştırmada aynı cihaz, çözünürlük, tema, yazı ölçeği ve veri kullan. Her ekran için özgün ve yeni görüntü ile fark listesini kaydet. Çalıştırılmayan senaryolara geçti yazma.
-
-## Modüle özgü uygulama sözleşmesi
-
-[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
-
-**Sorumluluk:** test/ widget ve birim testleri, server testleri ve cihaz kabul senaryoları ayrı tutulur.
-**Yöntemler:** Test adları başlangıç durumunu, eylemi ve beklenen sonucu belirtir. Örnek API ile gerçek API sonuçlarını ayrı kaydet.
-**Senaryolar:** cat + A2 filtre, boş sonuç, kayıt doğrulama, oturum yeniden açılışı, profil değişikliği, rol kaydı, bildirim okundu, paylaşım ve yorum moderasyonu.
-**Kabul:** flutter analyze, flutter test ve backend test sonuçlarını kaydet. Cihazda üretim → okuyucu → quiz akışını ayrıca çalıştır. Her başarısız veya çalıştırılmayan kontrolü açık yaz.
+1. Bağımlılıkları ve ilgili modülü oku.
+2. Dosya sorumluluklarını ve yöntem imzalarını uygula.
+3. Ekran ağacını, durumları ve veri bağlantılarını kur.
+4. Test senaryolarını çalıştır, sonuçları kaydet.
+5. Kapsam dışı özelliği ekleme. İzlenebilirlik kaydını güncelle.
 
 ## İzlenebilirlik kaydı
 
-### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
-
-Her rota için örnek girdi ve beklenen görünümü kaydet. Doğrudan rol rotası, geç dönen üretim isteği, eski hikâyede eksik info, bozuk bildirim JSON ve boş quiz için ayrı senaryo yaz. Derleme, analiz, canlı API ve görsel karşılaştırma sonuçlarını ayrı kaydet.
-
-### Uygulama ve kabul sözleşmesi
-
-Her senaryoda başlangıç verisi, kullanıcı eylemi ve beklenen sonucu yaz. Örnek kayıt senaryosunda boş alanlarla gönderime basıldığında alan uyarısı görünür ve istek yapılmaz. Quizde 4/5 seçimde gönderim engellenir, 5/5 seçimde sunucu sonucu açılır. Kitaplık silme iptalinde DELETE yapılmaz. Ollama doğrulama testi ve canlı üretimi ayrı kaydet. Test komutu, ortam ve sonuç bilgilerini raporla.
-
-### Yeniden üretim için uygulama ve kabul ayrıntıları
-
-Kontrollü yanıtlarla kayıt doğrulaması, üretim hatası, filtre, paylaşım, silme iptali, eksik quiz cevabı, rapor sayımı ve bildirim okundu durumlarını ayrı senaryolara böl. Ollama doğrulama testi gerçek model çağrısı içermez. Cihaz ve uzak ortam kontrollerini ayrı kaydet. Her sonuç için komut, tarih, çıktı ve kapsam belirt.
-
-Görev 10 / Test planı ve doğrulama. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
+Görev 10 için gereksinimi, değişen dosyaları, çalıştırılan testleri ve açık işleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir.

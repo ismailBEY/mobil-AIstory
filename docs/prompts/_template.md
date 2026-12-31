@@ -1,57 +1,63 @@
-# [Modül veya görev adı] görev promptu
+# [Görev adı] görev promptu
 
 ## Amaç ve kapsam
 
-[Kullanıcı ihtiyacını, görevi ve kapsam dışı işleri yazın.]
+[Kullanıcı ihtiyacı, görev sınırı, kapsam dışı işler.]
 
 ## Referanslar ve bağlam
 
-[İlgili modülü, docs/15-coding-standards.md, docs/10-ui-ux-guidelines.md ve ortak sözleşmeleri yazın. Bağımsız üretimde özgün kodu kaynak olarak kullanmayın.]
+[Modül, ortak standartlar, API, rota ve veri belgeleri. Ön koşul görevleri.]
 
 ## Veri modelleri ve ilişkiler
 
-[Alanları, türleri, tabloları, ilişkileri ve gerekiyorsa veri geçişini açıklayın.]
+[Alan, tür, nullable, varsayılan, ilişki ve örnek.]
 
 ## Ekranlar ve kullanıcı akışları
 
-[Her ekranın bileşen sırasını, ölçülerini, metinlerini, varsayılanlarını, eylemlerini, geri dönüşünü ve yükleme/boş/hata/başarı durumlarını tanımlayın.]
+### [Rota]
+
+[Bileşen ağacı, ölçü, metin, eylem, geri dönüş ve durumlar.]
 
 ## İş kuralları
 
-[İşlem kurallarını ve sınırları belirtin.]
+[Sınırlar, işlem sırası, kalıcılık.]
 
 ## API ve veri iletişimi
 
-[Yöntem, yol, istek ve yanıt alanlarını yazın. İlgili değilse nedenini belirtin.]
+[Yöntem, yol, örnek istek ve yanıt, hata. İlgili değilse nedenini yaz.]
 
 ## Roller ve erişim
 
-[Rollerin izinli işlemlerini ve kullanıcıya ait kayıtların kapsamını belirtin.]
+[Göreve özgü görünür işlem ve sahiplik.]
 
 ## Doğrulama ve hata davranışı
 
-[Geçersiz giriş, bağlantı hatası ve erişim reddi davranışlarını yazın.]
+[Durum sahibi, geçişler, başarısızlıkta korunan veri ve yeniden deneme.]
 
 ## Modüller arası ilişkiler
 
-[Bağımlı modülleri ve etkilenen akışları belirtin.]
+[Girdi, çıktı, bağımlı görev.]
 
 ## Mimari ve kodlama kuralları
 
-[Mevcut katmanları, dosya düzenini ve ilgili kodlama kurallarını belirtin.]
+| Dosya | Sınıf veya yöntem imzası | Sorumluluk |
+|---|---|---|
+| [yol] | [parametre ve dönüş türü] | [davranış] |
 
 ## Test senaryoları
 
-[Her senaryoda girdi, işlem ve beklenen sonucu yazın.]
+| Başlangıç | Eylem | Beklenen sonuç |
+|---|---|---|
+| [veri] | [işlem] | [görünüm ve istek sayısı] |
 
 ## Kabul ölçütleri
 
-[Gözlenebilir tamamlanma ölçütlerini listeleyin.]
+[Gözlenebilir tamamlanma koşulları.]
 
 ## Uygulama talimatı
 
-[Yapay zekâya verilecek görev adımlarını ve kapsam sınırlarını yazın.]
+[Uygulama sırası, kapsam sınırı, doğrulama ve kayıt.]
 
 ## İzlenebilirlik kaydı
 
-[İlgili gereksinim, kod, doğrulama ve açık işleri geliştirme kaydına bağlayın.]
+[Gereksinim, görev, değişen dosyalar, gerçek test sonuçları ve açık işler.]

@@ -96,3 +96,8 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 
 - docs/15-coding-standards.md eklendi. 13 görev promptu, 9 modül ve prompt şablonu yöntem adları, dosya sorumlulukları, görünüm ve kabul senaryolarıyla güncellendi.
 - Belge değişikliğidir. Yeni üretim ve cihaz testi bu aşamada çalıştırılmadı.
+
+## Teknik sözleşme düzenlemesi
+
+- Prompt standardı ve şablonu güncellendi. 13 görev promptu tekrarlar azaltılarak dosya/yöntem, ekran ağacı, veri, durum ve test sözleşmeleriyle yeniden yazıldı.
+- Bu belge değişikliğinden sonra sıfırdan üretim veya cihaz testi çalıştırılmadı.

@@ -2,112 +2,81 @@
 
 ## Amaç ve kapsam
 
-Uygulama içi öğrenme bildirimlerini listele ve okundu işaretle. Cihaz push bildirimi veya Firebase kurulumu bu göreve dahil değildir.
+Uygulama içi bildirimleri listele ve okundu işaretle. Push bildirimi kapsam dışıdır.
 
 ## Referanslar ve bağlam
 
-docs/modules/notification.md, docs/06-api-contracts.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+Önce [gereksinim belgesi](../modules/notification.md), [kod standardı](../15-coding-standards.md), [UI/UX](../10-ui-ux-guidelines.md), [API](../06-api-contracts.md), [rota envanteri](../04-screen-inventory.md) ve [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) oku.
 
-Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
-
-Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
+03 oturumu ve 04 profil bağlantısı gerekir. Özgün uygulama kodunu üretim kaynağı olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
-notifications id,user_id,type,payload_json,read_at,created_at alanlarını taşır. read_at null ise okunmamış kabul edilir. payload_json metnindeki message varsa onu göster; type story_generated veya quiz_completed olabilir.
+Notification: id int, type String, payload_json nesne, JSON metni veya null, read_at nullable tarih, created_at tarih. Mesaj payload içindeki message alanından alınır.
 
 ## Ekranlar ve kullanıcı akışları
 
-Profil > Bildirimler ile /notifications açılır. Satırda okunmamış için aktif zil, okunmuş için boş zil, mesaj ve tarih yer alır. Yalnızca okunmamış satırda Okundu düğmesi göster. Liste aşağı çekilerek yenilenir. Boş durumda Yeni bildirimin yok ve Öğrenme etkinliklerinle ilgili bildirimler burada görünür. metinlerini kullan.
+### /notifications
 
-Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
+`ScreenFrame → RefreshIndicator → ListView → ListTile`
 
-### Bildirim satırı ayrıntıları
-- Okunmamış kayıtta notifications_active_outlined, okunmuşta notifications_none kullan. Başlıkta mesaj, alt satırda created_at göster.
-- payload_json örneği {"message":"Hikâyen hazır","storyId":12} metin olarak gelebilir. JSON ayrıştırılamıyorsa type üzerinden varsayılan mesaj seç.
-- Okundu düğmesine basınca PATCH gönder. Başarıda read_at doldur, düğmeyi kaldır. Hata halinde satır değişmesin.
-
-### Ekran sözleşmesi
-- Bildirimler başlığının altında her satırda zil simgesi, mesaj ve oluşturulma zamanı görünür. Okunmamış satırda Okundu düğmesi vardır.
-- payload_json içindeki message metin ise onu göster. Ayrıştırma başarısızsa type değerinden varsayılan mesaj seç.
-- Örnek story_generated ve boş payload için Yeni hikâyen hazır. göster. Başarılı işaretlemede read_at doldurulur ve düğme kaldırılır.
+Zil, mesaj, dd.MM.yyyy tarih. Okunmamışta aktif zil ve Okundu düğmesi. Boşta Yeni bildirimin yok.
 
 ## İş kuralları
 
-Sadece oturum sahibinin kayıtlarını göster. Başarılı okundu işleminden sonra read_at güncellenir ve düğme kaldırılır. payload mesajı yoksa story_generated için Yeni hikâyen hazır., quiz_completed için Anlama testi tamamlandı., diğerleri için genel öğrenme mesajı kullan.
+payload_json message doluysa göster. Boş veya bozuksa story_generated için Yeni hikâyen hazır., quiz_completed için Anlama testi tamamlandı. diğerleri için genel mesaj. read_at null değilse düğme gösterme. Başarısız işlemde satır değişmez.
 
 ## API ve veri iletişimi
 
-GET /api/user/notifications bildirim dizisini döndürür. PATCH /api/user/notifications/12/read ilgili kaydı okundu olarak işaretler. İstek gövdesi gerekmez.
-
-Bildirim satırı değişikliğini yalnızca başarılı PATCH yanıtından sonra göster. Başarısız istekte Okundu düğmesini koru.
+GET /api/user/notifications → [{"id":2,"type":"story_generated","payload_json":"{\"message\":\"Hikâyen hazır\"}","read_at":null,"created_at":"2026-12-31T10:00:00Z"}]. PATCH /api/user/notifications/2/read → {"id":2,"read":true}.
 
 ## Roller ve erişim
 
-learner/admin kişisel bildirim ekranını açar. Kayıtlar oturum sahibine aittir.
+learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
 
 ## Doğrulama ve hata davranışı
 
-Yüklemede LoadingPanel, başarısız listede ErrorPanel ve Tekrar dene göster. Geçersiz JSON için genel tür mesajına dön. Okundu isteği başarısızsa satırı değiştirme ve SnackBar göster.
+Liste yükleniyor → dolu, boş veya hata. Okundu → bekliyor → yeniden yükleme. read_at dolunca düğme kalkar. PATCH hata verirse satır okunmamış kalır.
+
 
 ## Modüller arası ilişkiler
 
-Hikâye üretimi ve test tamamlama olayları bildirim üretir. Kullanıcı ayarları bildirim tercihini taşır.
+03 oturumu ve 04 profil bağlantısı gerekir.
 
 ## Mimari ve kodlama kuralları
 
-NotificationsScreen account_screens.dart içinde Dio, RefreshIndicator ve ortak durum bileşenlerini kullanır. JSON ayrıştırmasını başarısız içerikte listeyi bozmayacak biçimde yap.
+| Dosya | Sınıf veya yöntem sözleşmesi | Sorumluluk |
+|---|---|---|
+| `lib/src/screens/account_screens.dart` | `NotificationsScreen` | Bildirim listesini ve okundu eylemini gösterir. |
+| `lib/src/screens/account_screens.dart` | `loadNotifications() → Future<void>; markNotificationRead(int id) → Future<void>` | Başarılı PATCH sonrası listeyi yeniden yükler. |
+| `lib/src/screens/account_screens.dart` | `parseNotificationMessage(dynamic payload, String type) → String` | Nesne, JSON metni ve bozuk veride mesaj seçer. |
+
+İmzalar yeni üretim için hedef sözleşmedir. Aynı sorumluluktaki yöntemleri ilgili sınıfta tut; ayrı bir global durum oluşturma. Widget geçici form durumunu, Riverpod ortak oturum durumunu yönetir. Asenkron işlem tamamlandığında widget hâlâ bağlıysa görünümü güncelle. Controller kaynaklarını dispose et.
 
 ## Test senaryoları
 
-Boş liste → boş panel. story_generated ve boş payload → hazır mesajı. Okundu → zil değişir ve tekrar yüklemede okunmuş kalır. İstek hatası → düğme ve okunmamış durum korunur.
+| Başlangıç | Eylem | Beklenen sonuç |
+|---|---|---|
+| Bozuk payload | Listeyi aç | Tür mesajı görünür, liste açılır. |
+| Okunmamış satır | Okundu ve yeniden aç | Düğme kaybolur. |
+| PATCH başarısız | Okundu | Düğme kalır, hata görünür. |
+
+### Uygulama ayrıntısı
+
+parseNotificationMessage önce payload_json nesnesini veya JSON metnini okur. message boşsa type varsayılanına döner. PATCH yanıtında read=false ise başarı gösterme. Tekrar GET ile read_at değerini doğrula.
 
 ## Kabul ölçütleri
 
-Mesaj seçimi ve simgeler doğru; okundu durumu başarılı yanıttan sonra değişir; yenileme ve hata durumları çalışır.
+Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.
 
 ## Uygulama talimatı
 
-1. Bu dosyayı ve belirtilen kaynakları oku. Mevcut uygulama ile tanımı karşılaştır, belirsizliği kaydet.
-2. Yalnızca bu görevin kapsamını uygula. Ekran metinlerini, alan adlarını, rota ve yanıt biçimlerini koru.
-3. Olumlu, boş ve hata senaryolarını doğrula. Çalıştırılmayan kontrolleri açıkça belirt.
-4. İlgili modül ve izlenebilirlik belgelerini güncelle. Kapsam dışı işleri ayrı kaydet.
-
-## Yeniden üretim için ayrıntılı kabul koşulları
-
-- payload_json nesneyse doğrudan, metinse JSON olarak oku. Bozuk veya boş veride type tabanlı Türkçe mesaj kullan. story_generated için “Yeni hikâyen hazır.” göster.
-- read_at boşsa Okundu düğmesini göster. PATCH /api/user/notifications/:id/read başarılı olduktan sonra satırı yenile ve düğmeyi kaldır. Hata durumunda okunmamış görünümü koru.
-- Kabulde nesne, JSON metni ve bozuk metin örneklerini; ardından okundu işleminden sonra listeyi yeniden açmayı doğrula. Tarihleri dd.MM.yyyy biçiminde göster.
-
-## Bağımsız üretim için kabul sözleşmesi
-
-### Bildirim durum örnekleri
-- payload_json nesne, JSON metni, null veya bozuk metin olabilir. message dolu metinse göster. Yoksa story_generated için Yeni hikâyen hazır., quiz_completed için Anlama testi tamamlandı., diğerleri için genel öğrenme mesajı göster.
-- created_at tarihini dd.MM.yyyy biçimlendir. read_at null iken aktif zil ve Okundu düğmesi görünür. PATCH sonrası listeyi yeniden oku. Hata halinde düğme kalır.
-- Nesne ve metin örnekleriyle widget testi yap. Gerçek API testinde işlemden sonra ekranı kapatıp aç ve okundu durumunu yeniden doğrula.
-
-## Modüle özgü uygulama sözleşmesi
-
-[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
-
-**Sorumluluk:** NotificationsScreen account_screens.dart içinde liste ve okundu durumunu yönetir.
-**Yöntemler:** loadNotifications, markNotificationRead ve parseNotificationMessage.
-**Görünüm:** Bildirimler başlığında zil, mesaj, dd.MM.yyyy tarih ve yalnız okunmamış satırda Okundu düğmesi. Boşta Yeni bildirimin yok.
-**Veri:** GET /user/notifications. payload_json nesne veya JSON metni olabilir. message yoksa type üzerinden story_generated, quiz_completed veya genel mesaj seç. PATCH /user/notifications/:id/read sonrası listeyi yenile.
-**Kabul:** Bozuk JSON listeyi bozmaz. Başarısız PATCH düğmeyi kaldırmaz. Başarı sonrası yeniden açılışta satır okunmuş görünür.
+1. Bağımlılıkları ve ilgili modülü oku.
+2. Dosya sorumluluklarını ve yöntem imzalarını uygula.
+3. Ekran ağacını, durumları ve veri bağlantılarını kur.
+4. Test senaryolarını çalıştır, sonuçları kaydet.
+5. Kapsam dışı özelliği ekleme. İzlenebilirlik kaydını güncelle.
 
 ## İzlenebilirlik kaydı
 
-### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
-
-Bildirim satırında aktif veya boş zil, mesaj ve tarih sırala. payload_json hem nesne hem JSON metni olabilir. Geçersiz JSON için type tabanlı mesaj kullan. PATCH başarısızsa read_at değişmez.
-
-### Uygulama ve kabul sözleşmesi
-
-GET /user/notifications yanıtı için yükleme, boş liste, hata ve dolu liste görünümleri tanımla. Satırda zil, mesaj ve tarih sıralanır. payload_json nesne veya JSON metni ise message alanını oku. Ayrıştırma başarısızsa story_generated için Yeni hikâyen hazır. göster. read_at null ise Okundu düğmesi ekle. PATCH /user/notifications/:id/read başarılı olunca düğmeyi kaldır. Hata halinde satırı koru.
-
-### Yeniden üretim için uygulama ve kabul ayrıntıları
-
-Listeyi açınca GET /user/notifications çağır. payload_json nesne veya JSON metni olabilir. message yoksa type için varsayılan metni seç. read_at null ise Okundu göster. PATCH /user/notifications/:id/read başarılıysa satırı yenile, hata olursa okunmamış durumunu koru. Boş listede Yeni bildirimin yok göster. Kabulde bozuk JSON ve yenileme davranışını tanımla.
-
-Görev 08 / Bildirimler. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
+Görev 08 için gereksinimi, değişen dosyaları, çalıştırılan testleri ve açık işleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir.
