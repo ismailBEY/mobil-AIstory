@@ -92,3 +92,7 @@ Otomatik Flutter widget testleri kayıt, hikâye formu, kitaplık, keşif, quiz,
 - Bu oturumda yerel `/api/health` yanıtı `{"status":"ok"}` oldu. Docker servisinin sağlıklı olduğu ve `emulator-5554` cihazının bağlı olduğu gözlendi. English Stories uygulaması emülatörde kurulu göründü.
 - Konteyner kayıtlarında iki üretim isteği başlangıcı ve eşleşen üretim hata kaydı olmaması görüldü. Yerel veritabanında iki hikâye kaydı bulundu. Bu gözlemler tek başına Gemini yanıtının başarıyla döndüğünü kanıtlamaz.
 - Bu oturumda yeni Gemini isteği gönderilmedi ve emülatörde giriş akışı yeniden yürütülmedi. Güncel APK ile uçtan uca başarıyı doğrulamak için kayıtlı bir test hesabıyla giriş, hikâye üretimi ve okuyucuya geçiş gözlenmelidir.
+
+## Ekran kabul matrisi ve ortam ayrımı
+
+Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve istek sayısını [görev 10](prompts/10-testing.md) matrisinden uygula. Bu matris planlanan kapsamdır. Her çalıştırmada geçen, başarısız ve çalıştırılmayan senaryoları ayrı kaydet. Örnek API, canlı Ollama, cihaz ve uzak ortam sonuçlarını birbirinden ayır. Teslim kanıtları [görev 11](prompts/11-testing-and-release.md) içinde tanımlıdır.

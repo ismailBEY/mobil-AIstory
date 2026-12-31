@@ -102,3 +102,18 @@ Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Baş
 ## İzlenebilirlik kaydı
 
 Görev 11 için gereksinimi, değişen dosyaları, çalıştırılan testleri ve açık işleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir.
+
+## Ortama göre teslim ve doğrulama
+
+| Ortam | Hazırlık | Kontrol | Teslim kanıtı |
+|---|---|---|---|
+| Yerel backend | Docker veya yerel Node, kalıcı test verisi ve Ollama adresi/modeli | Health, test hesabıyla giriş, çift dilli üretim ve quiz | Komut, çıkış kodu, süre, model ve gözlem |
+| Android emülatör | API_BASE_URL=http://10.0.2.2:5000/api | Debug APK, kurulum, açılış, kayıt ve okuyucu | APK yolu, cihaz, her aşamanın sonucu |
+| Fiziksel Android | Bilgisayarın erişilebilir ağ adresi | Açılış ve API akışı | Cihaz ve adres türü, kişisel veri içermeyen gözlem |
+| Uzak ortam | Sağlanan HTTPS API adresi, kalıcı depolama ve model erişimi | Health sonrası ayrı giriş, üretim ve tekrar açılış | Ortam, süre ve gözlem; adres yoksa bekliyor |
+| iOS | macOS ve uygun Xcode ortamı | Derleme ve uygun cihazda açılış | Derleme sonucu ve cihaz gözlemi ayrı |
+| CI | Depoda tanımlı iş akışı | Analiz, test ve yapılandırılmış derlemeler | Çalışma bağlantısı ve her işin sonucu |
+
+Yerel doğrulamada flutter analyze, flutter test, backend testleri ve Ollama biçim testlerini ayrı çalıştır. Model çağrısı, Android kurulumu ve uzak erişim ayrı kabul adımlarıdır. Süre aşımında geçen süreyi ve son gözlenen aşamayı kaydet. Model erişimi yoksa canlı üretimi geçti olarak işaretleme.
+
+Her ortam için sürüm, komut, çıkış kodu, süre, beklenen ve gözlenen sonucu yaz. Üretilen paketin varlığı cihazda açılışı kanıtlamaz. Uzak servis, CI veya iOS ortamı yoksa ilgili kontrolü çalıştırılmadı olarak işaretle. Yayın başlatma ve mağaza gönderimi bu görevin kapsamı dışındadır.

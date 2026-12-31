@@ -25,3 +25,7 @@ Her görev sonunda dosya listesi, ilgili gereksinim, çalıştırılan komut, ç
 ## Bağımsız doğrulama
 
 Yeni projeyi ayrı dizinde oluştur. Üretimde yalnız docs belgelerini kullan. Karşılaştırmada aynı ekran boyutu, tema, dil ve örnek veriyle ekranları karşılaştır. Örnek API, canlı API ve yerel model sonuçlarını ayrı kaydet. Özgün kaynak kodu okunduysa bağımsız üretim olarak işaretleme.
+
+## Ek kabul kapsamı
+
+07 Ollama çıktı ve tekrar sözleşmesini, 08 bildirim olaylarını, 10 tüm ekranların kabul matrisini, 11 ortam bazlı teslim ölçütlerini uygular. Bunlar mevcut görevlerin kapsamıdır. Yeni görev sayısı değişmez.

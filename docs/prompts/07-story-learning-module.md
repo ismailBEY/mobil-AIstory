@@ -153,3 +153,15 @@ Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Baş
 ## İzlenebilirlik kaydı
 
 Görev 07 için gereksinimi, değişen dosyaları, çalıştırılan testleri ve açık işleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir.
+
+## Ollama üretim sözleşmesi
+
+Gönderim girdisi level (A1, A2, B1, B2, C1), topic (kırpılmış 1–160 karakter), sourceLanguage ve targetLanguage olur. Diller farklı olmalıdır. Sunucu OLLAMA_BASE_URL, OLLAMA_MODEL ve OLLAMA_TIMEOUT_MS ayarlarını kullanır. İstemci model adresini bilmez.
+
+1. Sunucu konu ve seviyeyi kullanarak seçilen kaynak dilde 12–15 tam cümle ister. Her cümlenin hedef dilde anlamı koruyan karşılığı bulunur. English seçildiyse kaynak İngilizce olmalıdır. Başlık kaynak dilde yazılır.
+2. Modelden yalnız JSON istenir. title, sentences [{source,target}], quiz [{question,options,correctIndex}] ve info {summary,keyPoints} alanları beklenir. Sorular kaynak metinden yanıtlanabilir olmalı ve birbirini tekrarlamamalıdır. Ayrıntı, sıra, neden, çıkarım ve ana fikir ayrı ayrı yoklanır. Her soruda dört farklı seçenek ve tek doğru seçenek bulunur. correctIndex sıfır tabanlı 0–3 arası tamsayıdır. Bilgi özeti ve üç kısa öğrenme maddesi hedef dilde olur.
+3. JSON ayrıştırılır. Boş alanlar, cümle sayısı, kaynak/hedef eşleşmesi, soru ve seçenek sayısı, doğru seçenek dizini, özet ve üç madde kontrol edilir. İngilizce kaynak için dil kontrolü sezgiseldir. Biçim geçerliliği anlam ve çeviri doğruluğunu tek başına kanıtlamaz.
+4. Biçim geçersizse başarısız koşulu kaydet ve en çok bir kez yeniden üret. Bağlantı veya zaman aşımını biçim hatasıyla karıştırma. Süre aşımında kullanıcıya yeniden deneme sun. Her denemenin süresini ve sonucunu ayrı kaydet. Tamamlanmamış içeriği başarılı hikâye olarak kaydetme.
+5. Geçerli içeriği hikâye, çeviri ve soru/seçenek kayıtlarıyla birlikte sakla. Soru okuma yanıtında doğru seçenek dizini bulunmaz. İstemci kimlikli seçenekleri gönderir, sunucu puanlar.
+
+Tam JSON örneği [API örnekleri](../16-api-examples.md) içindeki Tam üretim örneği bölümündedir. Model çıktısının anlamsal kalitesi için canlı örnekte kaynak ve çeviri cümlelerini ve beş sorunun yanıtlarını ayrıca gözle kontrol et. Canlı model yoksa bu kontrol çalıştırılmadı olarak kalır.

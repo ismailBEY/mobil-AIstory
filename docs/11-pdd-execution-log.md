@@ -107,3 +107,7 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 - 13 görev için sınıf alanları, durum geçişleri, doğrudan rota davranışı ve kabul örnekleri ayrıntılandırıldı.
 - Prompt standardına asenkron yaşam süresi, veri örnekleri ve istek sayısı kontrolleri eklendi.
 - Bu çalışma belge güncellemesidir. Yeni uygulama üretimi veya cihaz testi çalıştırılmadı.
+
+## Üretim, bildirim ve kabul sözleşmelerinin genişletilmesi
+
+07 Ollama üretim ve hata davranışı, 08 bildirim olayları, 10 ekran kabul matrisi, 11 ortam bazlı teslim ölçütleri ayrıntılandırıldı. İlgili modüller ve ortak belgeler eşleştirildi. Bu tur belge düzenlemesidir. Yeni uygulama üretimi ve canlı test çalıştırılmadı.

@@ -95,3 +95,7 @@ payload_json nesne veya JSON metni olabilir. Ayrıştırma başarısızsa type �
 Görev 08 / Bildirimler. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
 
 [Görev promptu](../prompts/08-notification.md) · [Ekran envanteri](../04-screen-inventory.md) · [API sözleşmesi](../06-api-contracts.md)
+
+## Bildirim olayları
+
+Hedef üretimde başarılı hikâye kaydı oluşturana story_generated, başarılı test kaydı gönderene quiz_completed bildirimi oluşturur. payload içinde message ve ilgili storyId veya attemptId bulunur. Bildirim tercihi kapalıysa kayıt oluşmaz. Başarısız işlem, okundu işareti ve aynı olayın tekrar işlenmesi yeni bildirim oluşturmaz. Yeni test denemesi ayrı olaydır. Bildirim yazma hatasını kaydet, tamamlanmış işlemi başarısız gösterme. Ayrıntı ve kabul örnekleri [görev 08](../prompts/08-notification.md) içindedir.

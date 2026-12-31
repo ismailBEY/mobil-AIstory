@@ -111,3 +111,7 @@ Görev 07 / Hikâye öğrenme. Gereksinimi, kullanılan promptu, değişen dosya
 Yeni hikâyeler 12–15 tam cümle içerir. Beş soru açık ayrıntı, olay sırası, karakterin nedeni, metinden çıkarım ve ana fikir üzerine kurulmalıdır. Her soruda dört farklı seçenek ve tek doğru yanıt bulunur. Sunucu uzunluğu ve soru biçimini doğrular. Anlamsal doğruluk model talimatına bağlıdır.
 
 Önceki Gemini doğrulama bilgisi [tarihsel kayıttadır](../08-test-plan.md). Yeni üretim Ollama üzerinden çalışır. Model beş farklı soru, her soruda dört seçenek ve tek doğru cevap, hedef dilde kısa özet ve üç öğrenme maddesi döndürür. Bilgiler `structured_content.info.summary` ve `keyPoints` içinde saklanır. Okuyucuda çevirinin altında Hikâye hakkında kartında gösterilir. Eski hikâyelerde bilgi yoksa kart gösterilmez. Önceki hikâyelerin soruları değiştirilmez.
+
+## Ollama kabul sözleşmesi
+
+Görev 07 içindeki Ollama üretim sözleşmesini uygula. 12–15 eşleşmiş cümle, beş farklı anlama sorusu, her soruda dört farklı seçenek, tek doğru seçenek ve hedef dilde özet ile üç bilgi maddesi beklenir. Biçim doğrulaması ile anlamsal kalite gözlemini ayrı kaydet. Biçim hatasında en çok bir tekrar yap, zaman aşımını ayrı sonuç olarak kaydet. Tam örnek [API belgesindedir](../16-api-examples.md).

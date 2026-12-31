@@ -36,3 +36,7 @@ Her ekranın yükleme durumu idle → loading → data, empty veya error olur. Y
 ## Tür ve yaşam süresi
 
 Story id:int, topic:String, level:String, sourceText:String, translatedText:String, isShared:bool ve structuredContent:Map<String,dynamic>? alanlarını taşır. Question id:int, question:String, options:List<QuestionOption> alanlarını taşır. QuestionOption id:int ve label:String içerir. QuizResult attemptId, score, total, percent ve xpEarned:int alanlarını taşır. JSON alan dönüştürmeleri model katmanında yapılır. Zorunlu kimlik yoksa ilgili eylem açılmaz. Kimlik parametresiyle açılan ekran geçici yönlendirme verisine bağımlı olmadan yüklenir. Quiz sonucu yönlendirme verisi yoksa sonuç uydurulmaz.
+
+## Bildirim oluşturma olayı
+
+Görev 08 hedef sözleşmesinde başarılı hikâye ve test kayıtları bildirim tercihine göre ilgili kullanıcıya olay oluşturur. Okundu eylemi bildirim üretmez. Aynı kayıt için tekrar ikinci bildirim oluşturmaz. Bildirim yazma hatası tamamlanmış hikâye veya test sonucunu değiştirmez.

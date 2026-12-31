@@ -102,3 +102,16 @@ Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Baş
 ## İzlenebilirlik kaydı
 
 Görev 08 için gereksinimi, değişen dosyaları, çalıştırılan testleri ve açık işleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir.
+
+## Bildirim olayları sözleşmesi
+
+Bildirimler uygulama içidir. Bu hedef davranış yeni üretimde uygulanır. Olay kaydı için [modül sözleşmesini](../modules/notification.md) de kullan.
+
+| Olay | Alıcı | Tür | Mesaj ve içerik | Oluşma zamanı |
+|---|---|---|---|---|
+| Hikâye üretimi başarıyla kaydedildi | Hikâyeyi oluşturan kullanıcı | story_generated | Yeni hikâyen hazır. payload içinde storyId ve message | Hikâye kaydı tamamlandıktan sonra |
+| Anlama testi tamamlandı | Testi gönderen kullanıcı | quiz_completed | Anlama testi tamamlandı. payload içinde attemptId ve message | Deneme sonucu kaydedildikten sonra |
+
+Ayarlar notificationsEnabled=false ise yeni uygulama içi bildirim oluşturma. Üretim veya test başarısızsa bildirim oluşturma. Bir başarılı işlem aynı olay için bir bildirim oluşturur. Aynı kaydedilmiş denemenin tekrar işlenmesi ikinci bildirim oluşturmamalı. Kullanıcının bilinçli yeni test denemesi ayrı olaydır. Bildirim yazma hatasını kaydet. Başarılı hikâye veya test sonucunu kullanıcıya başarısız diye gösterme.
+
+Kabul örnekleri. Etkin tercih ve başarılı üretimde bir bildirim; başarısız üretimde sıfır. Devre dışı tercihte sıfır yeni bildirim. Başarılı quizde bir bildirim. Okundu işleminde yeni bildirim oluşmaz. Olay tekrarında aynı kayıt için sayı artmaz. Bu senaryoları geçici verilerle doğrula.

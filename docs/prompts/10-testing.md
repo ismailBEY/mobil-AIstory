@@ -104,3 +104,33 @@ Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Baş
 ## İzlenebilirlik kaydı
 
 Görev 10 için gereksinimi, değişen dosyaları, çalıştırılan testleri ve açık işleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir.
+
+## 21 ekran için otomatik kabul matrisi
+
+Aşağıdaki her satır ayrı test senaryosu olur. İstek sayıları belirtilen eyleme aittir. İlk yükleme isteklerini ayrıca say. Geçici veri ve sahte API kullan. Başarı, boş, hata ve yeniden deneme durumlarını veri kullanan ekranlarda ayrı test et. Canlı kontrolü ayrı kaydet.
+
+| Rota | Başlangıç ve eylem | Beklenen görünüm ve geçiş | Eylem isteği |
+|---|---|---|---|
+| /login | Boş formu gönder | Alan uyarısı, form kalır | 0 |
+| /register | Geçerli formu gönder | Başarıda oturum akışına geç | 1 kayıt |
+| /dashboard | İstatistik hatasıyla aç | Kısa yollar kullanılabilir | Açılış isteği 1 |
+| /stories/generate | Boş konu veya aynı dil ile gönder | Alan uyarısı, bekleme açılmaz | 0 |
+| /stories/generating | Geçerli taslakla aç, hata al, tekrar dene | Hata ve tekrar düğmesi, başarıda okuyucu | İlk 1, tekrar 1 |
+| /stories/:id/read | Konum 120, sınır 80 ile aç | İki dil ve bilgi kartı, konum 80 | Hikâye ve konum GET toplam 2 |
+| /stories/:id/quiz | 4/5 seçimle gönder, sonra tamamla | İlkinde uyarı, ikincide sonuç | İlk 0, sonra 1 POST |
+| /stories/:id/result | Sonuç yokken doğrudan aç | Quiz veya ana sayfaya dönüş | 0 |
+| /library | Boş listeyle aç | Hikâye oluştur eylemi | 1 GET |
+| /library/search | cat ve A2 seç | Yalnız eşleşenler, geri dönüşte filtre korunur | Yerel filtre 0 |
+| /library/:id | Silme onayını iptal et, paylaş | İptalde kayıt kalır, başarıda paylaşım değişir | İptal 0, paylaşım 1 PATCH |
+| /explore | Listeyi yenile | Paylaşılan kayıtlar görünür | 1 GET |
+| /explore/:id | Yorum gönderimi hata versin | Taslak korunur, hata görünür | 1 POST |
+| /leaderboard | Boş listeyi aç | Boş sıralama mesajı | 1 GET |
+| /profile | Profil bağlantılarını aç | Ayarlar ve etkinlik rotaları açılır | Bağlantı eylemi 0 |
+| /profile/edit | Geçerli adı kaydet | Oturum bilgisi yenilenir, profile dönülür | 1 PATCH ve oturum yenileme |
+| /settings | Tercihi değiştir ve kaydet | Yeniden açılışta kaydedilen değer | 1 PATCH ve yeniden GET |
+| /notifications | Okundu eylemini uygula | Başarıda düğme kaybolur | 1 PATCH ve 1 GET |
+| /activity | Haftalık özeti aç | Bu hafta oluşturulan hikâye etiketi, son testler | Rapor ve geçmiş 2 GET |
+| /admin/users | Arama başlat | İlk sayfa ve yeni sonuçlar | 1 GET |
+| /admin/users/:id/roles | Rol seç ve kaydet | Listeye dön, hata halinde seçim korunsun | 1 PUT |
+
+Doğrudan açılan kimlikli rotalarda geçersiz kimlik için istek yapılmaz. Geri dönüşte liste kaydırması ve filtre korunur. Yükleme sırasında ikinci gönderimin oluşmadığını doğrula. Görsel testte aynı tema, yazı ölçeği, çözünürlük ve veri kullan. Her test için çalıştırıldı, geçti, başarısız veya çalıştırılmadı sonucunu kaydet. Widget testi canlı API veya cihaz testi yerine geçmez.
