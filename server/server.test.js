@@ -232,6 +232,19 @@ test('auth, role authorization, and admin role assignment', async () => {
         assert.equal((await (await fetch(`${base}/user/bookmarks`, { headers: learnerHeaders })).json()).length, 1);
         assert.equal((await fetch(`${base}/user/bookmarks/${story.storyId}`, { method: 'DELETE', headers: learnerHeaders })).status, 200);
 
+        // Disabled notifications must not prevent a successful quiz.
+        const disabledQuiz = await fetch(`${base}/stories/${story.storyId}/quiz-attempts`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ answers: [{ questionId: story.questionId, optionId: story.correctOptionId }] }),
+        });
+        assert.equal(disabledQuiz.status, 201);
+        assert.equal((await (await fetch(`${base}/user/notifications`, { headers: learnerHeaders })).json()).length, 0);
+        const enableNotifications = await fetch(`${base}/user/settings`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ notificationsEnabled: true }),
+        });
+        assert.equal(enableNotifications.status, 200);
+
         const quiz = await fetch(`${base}/stories/${story.storyId}/quiz-attempts`, {
             method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
             body: JSON.stringify({ answers: [{ questionId: story.questionId, optionId: story.correctOptionId }] }),
@@ -240,7 +253,7 @@ test('auth, role authorization, and admin role assignment', async () => {
         const quizResult = await quiz.json();
         assert.equal(quizResult.score, 1);
         assert.equal(quizResult.xpEarned, 20);
-        assert.equal((await (await fetch(`${base}/user/quiz-attempts`, { headers: learnerHeaders })).json()).length, 1);
+        assert.equal((await (await fetch(`${base}/user/quiz-attempts`, { headers: learnerHeaders })).json()).length, 2);
 
         const notifications = await fetch(`${base}/user/notifications`, { headers: learnerHeaders });
         assert.equal(notifications.status, 200);

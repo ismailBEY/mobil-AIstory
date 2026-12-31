@@ -7,6 +7,7 @@ require('dotenv').config();
 const db = require('./db');
 const storyService = require('./storyService');
 const ollamaStoryService = require('./ollamaStoryService');
+const { createLearningNotification } = require('./learningNotifications');
 const authMiddleware = require('./authMiddleware');
 
 const app = express();
@@ -451,8 +452,8 @@ app.post('/api/stories/generate', authMiddleware, authMiddleware.requirePermissi
         await runDb(`INSERT INTO xp_transactions (user_id, source_type, source_id, amount)
             VALUES (?, 'story_generated', ?, 50)`, [req.user.id, savedStoryId]);
         await runDb('UPDATE users SET xp = xp + 50 WHERE id = ?', [req.user.id]);
-        await runDb(`INSERT INTO notifications (user_id, type, payload_json) VALUES (?, 'story_generated', ?)`,
-            [req.user.id, JSON.stringify({ message: `Hikâyen hazır: ${normalizedTopic}`, storyId: savedStoryId })]);
+        await createLearningNotification(runDb, req.user.id, 'story_generated',
+            { message: `Hikâyen hazır: ${normalizedTopic}`, storyId: savedStoryId }, 'storyId');
 
         res.status(201).json({
             id: savedStoryId,
@@ -572,8 +573,8 @@ app.post('/api/stories/:id/quiz-attempts', authMiddleware, authMiddleware.requir
                     VALUES (?, 'quiz_completed', ?, ?)`, [req.user.id, attempt.lastID, xpEarned]);
                 await runDb('UPDATE users SET xp = xp + ? WHERE id = ?', [xpEarned, req.user.id]);
             }
-            await runDb(`INSERT INTO notifications (user_id, type, payload_json) VALUES (?, 'quiz_completed', ?)`,
-                [req.user.id, JSON.stringify({ message: `Test tamamlandı: ${correctCount}/${normalized.length}`, attemptId: attempt.lastID, xpEarned })]);
+            await createLearningNotification(runDb, req.user.id, 'quiz_completed',
+                { message: `Test tamamlandı: ${correctCount}/${normalized.length}`, attemptId: attempt.lastID, xpEarned }, 'attemptId');
             res.status(201).json({
                 attemptId: attempt.lastID,
                 score: correctCount,

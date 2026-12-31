@@ -96,3 +96,9 @@ Otomatik Flutter widget testleri kayıt, hikâye formu, kitaplık, keşif, quiz,
 ## Ekran kabul matrisi ve ortam ayrımı
 
 Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve istek sayısını [görev 10](prompts/10-testing.md) matrisinden uygula. Bu matris planlanan kapsamdır. Her çalıştırmada geçen, başarısız ve çalıştırılmayan senaryoları ayrı kaydet. Örnek API, canlı Ollama, cihaz ve uzak ortam sonuçlarını birbirinden ayır. Teslim kanıtları [görev 11](prompts/11-testing-and-release.md) içinde tanımlıdır.
+
+## Güncel yerel doğrulama
+
+- Flutter analiz ve 11 widget testi geçti. Unicode yolundaki analiz sunucusu hatası geçici ASCII sürücü yolu ile aşıldı.
+- Backend entegrasyon testi, üç Ollama biçim testi ve bildirim tercih/tekrar testi geçti.
+- Bildirimler kapalıyken yeni kayıt oluşturulması düzeltildi. Canlı model, Android cihazı ve uzak ortam bu turda çalıştırılmadı.

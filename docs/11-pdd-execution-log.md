@@ -111,3 +111,7 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 ## Üretim, bildirim ve kabul sözleşmelerinin genişletilmesi
 
 07 Ollama üretim ve hata davranışı, 08 bildirim olayları, 10 ekran kabul matrisi, 11 ortam bazlı teslim ölçütleri ayrıntılandırıldı. İlgili modüller ve ortak belgeler eşleştirildi. Bu tur belge düzenlemesidir. Yeni uygulama üretimi ve canlı test çalıştırılmadı.
+
+## Uygulama eksiklerine dönüş
+
+Bildirim tercihi ve aynı olayın tekrarını önleme uygulandı. Bildirim yazma hatası başarılı öğrenme işlemini etkilemez. Yerel backend ve Flutter testleri geçti. Canlı model ve cihaz kabulü bekliyor.
