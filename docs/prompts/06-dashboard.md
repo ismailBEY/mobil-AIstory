@@ -76,6 +76,31 @@ Oturum yüklenirken splash gösterilir. Oturum hazır olduğunda kartları role 
 
 Kısa yol ikonları sırasıyla auto_awesome, bookmarks, explore, analytics ve emoji_events olur. Kartın tamamı dokunulabilir. Özet yüklenirken oturum durumunu izle; dashboard kendi XP hesabını yapmaz. Oturum hatası 03 tarafından ele alınır.
 
+### Durum ve gezinme sözleşmesi
+DashboardScreen.build(BuildContext context,WidgetRef ref) → Widget, authControllerProvider izler. _buildQuickActionCard(String title,String subtitle,IconData icon,String route) → Widget yalnız kartı oluşturur. Ayrı dashboard isteği yapılmaz.
+Oturum hazırken username, xp, streak, preferred_level alanları okunur. Eksik değerler Öğrenci, 0, 0, A1 olur. Kartın tüm yüzeyi dokunulabilir. Sekme hedeflerinde go, rapor ve lider tablosunda push kullan. Geri dönüşte oturum özeti yeniden çizilir.
+Test örneği: viewer için keşif ve lider kartı görünür; üretim kartı bulunmaz. learner için rapor kartı /activity açar, geri dönüşte beş kart kalır.
+
+### Durum sahibi ve veri örneği
+
+DashboardScreen authControllerProvider izler. Ayrı dashboard provider oluşturma. Oturum değişince kartlar yeniden hesaplanır.
+
+Oturum özeti örneği için kısaltılmış örnek yanıt
+
+```json
+{
+  "username": "deniz",
+  "xp": 100,
+  "streak": 1,
+  "preferred_level": "A1",
+  "roles": [
+    "learner"
+  ]
+}
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

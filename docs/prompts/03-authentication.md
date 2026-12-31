@@ -79,6 +79,33 @@ Form boş → yerel doğrulama → gönderiliyor → başarı veya hata. Hata ha
 
 AuthRepository.login(username, password) başarılı girişten sonra SessionUser döndürür. AuthController.restoreSession() okumadan önce loading durumuna geçer ve /auth/me tamamlanınca signedIn olur. Bağlantı hatasında Tekrar dene aynı oturumu yeniden kontrol eder. Form tek istek gönderir.
 
+### Sınıf ve durum sözleşmesi
+SessionUser alanları id:int, username:String, email:String?, roles:List<String>, xp:int, streak:int, preferredLevel:String. AuthState alanları status:AuthStatus, user:SessionUser?, error:String?. authControllerProvider tek oturum sahibidir. AuthRepository.login(String username,String password) → Future<SessionUser>, register(String username,String email,String password) → Future<void>, restoreSession() → Future<SessionUser?>, logout() → Future<void>.
+AuthController.restoreSession() önce loading yayınlar. Yerel oturum yoksa signedOut, /auth/me başarılıysa signedIn. Bağlantı hatasında yeniden deneme görünür, oturum kontrolü tamamlanmadan dashboard açılmaz. LoginScreen.initiallyRegistering:bool form türünü belirler.
+_formKey ve metin denetleyicileri ekran yaşam süresine aittir. _submitForm() → Future<void> doğrular, busy durumunu açar, tek istek gönderir. Başarıda kayıt /login açar, giriş oturum durumunu günceller. Hata formu korur. dispose tüm denetleyicileri kapatır.
+Test örneği: geçerli kayıt bir POST üretir, giriş formu açılır. Başarısız girişte girilen kullanıcı adı kalır, dashboard açılmaz. Yeniden başlatmada /auth/me tamamlanınca dashboard görünür.
+
+### Durum sahibi ve veri örneği
+
+authControllerProvider: AuthState ortak oturumu tutar. LoginScreen busy ve form alanlarını yerel tutar. Başarılı girişte controller user değerini yayınlar.
+
+GET /api/auth/me için kısaltılmış örnek yanıt
+
+```json
+{
+  "id": 7,
+  "username": "deniz",
+  "email": "deniz@example.com",
+  "roles": [
+    "learner"
+  ],
+  "xp": 0,
+  "streak": 0
+}
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

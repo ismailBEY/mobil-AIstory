@@ -93,6 +93,49 @@ Form hazır → üretim bekliyor → okuyucu veya hata. Okuyucuda konum yükleni
 
 Story.fromJson alanları source_text ve translated_text değerlerini ayrı okur. structured_content nesne veya JSON metniyse ayrıştır. Geçersiz eski içerikte düz metni göster, info kartını gizle. Soruların id ve seçenek id değerleri sunucudan gelir. Üretim modeli için 12–15 source/target çifti ve 5 soru, her soruda 4 farklı seçenek ile correctIndex 0–3 gerekir. Modelin geçersiz çıktısı en çok bir kez yeniden denenir; süre aşımını biçim hatasından ayrı kaydet.
 
+### Okuyucu ve üretim durum sözleşmesi
+Story.fromJson(Map<String,dynamic> json) → Story, id:int, topic:String, level:String, sourceText:String, translatedText:String, structuredContent:Map<String,dynamic>? alanlarını doldurur. İki metin ayrı alanlardan okunur. Eksik metin boş gösterilir ve eksik çeviri açıklanır. structured_content bozuksa düz metin korunur ve bilgi kartı gizlenir.
+StoryReaderScreen id:int alır. loadStory(int id) → Future<Story>, loadReadingProgress(int id) → Future<int>, saveReadingProgress(int id,int position,bool completed) → Future<void>. Hikâye yüklenemezse tekrar dene göster. Konum yüklenemezse okuyucu açılır, konum başlangıçta 0 olur ve uyarı gösterilir. Yerleşim sonrası konumu 0 ile maxScrollExtent arasına kırp.
+Üretim formu level, topic, sourceLanguage, targetLanguage değerlerini bekleme ekranına extra ile aktarır. Tek POST başlatılır. Ekran kapanmışsa geç yanıt yönlendirme yapmaz. Başarıda /stories/:id/read kimlikle açılır. Tekrar dene yeni bir istek başlatır.
+Quiz seçimi Map<int,int> içinde soru kimliği → seçenek kimliği olarak tutulur. submitQuiz(int id,Map<int,int> answers) → Future<QuizResult>. Sonuç extra ile aktarılır. Sonuç verisi yoksa tekrar quiz veya ana sayfa bağlantısı göster, puan uydurma. Tekrar dene seçimleri temizler.
+Test örneği: konum 120 iken sınır 80 ise 80 uygula. Konum GET hatasında metin okunabilir kalır. 4/5 cevapta POST yoktur, 5/5 cevapta tek POST vardır. Geç gelen üretim yanıtı kapatılmış ekranda rota açmaz.
+
+### Durum sahibi ve veri örneği
+
+StoryGeneratorScreen form taslağını yerel tutar. StoryGeneratingScreen tek Future başlatır. StoryReaderScreen hikâye ve konumu ayrı yükler. StoryQuizScreen answers Map<int,int> tutar. Sonuç ekranına QuizResult aktarılır.
+
+GET /api/stories/12/questions için kısaltılmış örnek yanıt
+
+```json
+[
+  {
+    "id": 31,
+    "question": "Kedi neredeydi?",
+    "language": "Turkish",
+    "options": [
+      {
+        "id": 41,
+        "label": "Parkta"
+      },
+      {
+        "id": 42,
+        "label": "Evde"
+      },
+      {
+        "id": 43,
+        "label": "Okulda"
+      },
+      {
+        "id": 44,
+        "label": "Bahçede"
+      }
+    ]
+  }
+]
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

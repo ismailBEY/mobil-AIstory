@@ -6,7 +6,7 @@ Kaynak olarak yalnızca docs/ altındaki ortak belgeleri, modülleri ve görev p
 
 ## Öncelik ve çelişki
 
-Görevdeki açık kabul koşulları ilgili modülün ayrıntılarını tamamlar. Alan ve rota adlarında docs/06-api-contracts.md ve docs/04-screen-inventory.md esas alınır. Bir çelişki sonucu değiştiriyorsa sessizce seçim yapma, çelişkiyi ve seçimi kaydet. Yeni özellik ekleme. Aynı davranış için eski tekrarlı açıklamalar varsa bu sözleşme ve görevdeki son kabul koşullarını uygula.
+Görevdeki açık kabul koşulları ilgili modülün ayrıntılarını tamamlar. Yeni görevlerde docs/12-prompt-standard.md ve docs/15-coding-standards.md uygulanır. Alan ve rota adlarında docs/06-api-contracts.md ve docs/04-screen-inventory.md esas alınır. Bir çelişki sonucu değiştiriyorsa sessizce seçim yapma, çelişkiyi ve seçimi kaydet. Yeni özellik ekleme. Aynı davranış için eski tekrarlı açıklamalar varsa bu sözleşme ve görevdeki son kabul koşullarını uygula.
 
 ## Ekran karşılaştırması
 

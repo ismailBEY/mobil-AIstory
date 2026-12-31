@@ -78,6 +78,33 @@ Liste yükleniyor → kaynak liste hazır. Arama veya seviye değişimi → yere
 
 applyStoryFilters önce query.trim().toLowerCase ile topic üzerinde arar, sonra level Tümü değilse seviye eşitliği uygular. Arama alanını yeniden çizimde koru. Kart başlığı structured_content.title yoksa topic olur. Ayrıntı extra olmadan GET ile açılır.
 
+### Liste ve ayrıntı durum sözleşmesi
+Story alanları id:int, topic:String, level:String, sourceText:String, createdAt:DateTime?, isShared:bool. LibrarySearchScreen yerel query:String ve selectedLevel:String tutar. applyStoryFilters(List<Story> stories,String query,String level) → List<Story> saf filtre uygular.
+İlk GET sonrası kaynak liste saklanır. Metin ve seviye değişince yeniden filtrelenir, yeni GET gönderilmez. Yenilemede aynı filtreler yeni listeye uygulanır. Boş kaynakta Hikâye oluştur, eşleşme yoksa Eşleşen hikâye yok göster.
+StoryDetailScreen id:int ile GET yapar. Paylaşım düğmesi isShared değerine göre etiketlenir. Başarı sonrası ayrıntı ve liste yenilenir. Silme iletişim kutusunda Vazgeç istek göndermez, Sil tek DELETE yapar. Hata halinde kayıt görünür kalır.
+Test örneği: cat A2, cat B1 ve train A2 içinden cat + A2 yalnız ilkini gösterir. Tümü seçilince iki cat görünür. Silme iptalinde DELETE sayısı 0 olur.
+
+### Durum sahibi ve veri örneği
+
+LibrarySearchScreen query ve selectedLevel yerel durumunu tutar. Kaynak liste ayrı saklanır. Filtre değişimi ağ çağrısı oluşturmaz. Ayrıntı kimlikten yüklenir.
+
+GET /api/stories için kısaltılmış örnek yanıt
+
+```json
+[
+  {
+    "id": 12,
+    "topic": "A lost cat",
+    "level": "A2",
+    "source_text": "The cat ran.",
+    "is_shared": 0,
+    "created_at": "2026-12-31T10:00:00Z"
+  }
+]
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

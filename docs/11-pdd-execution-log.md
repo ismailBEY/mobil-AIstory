@@ -101,3 +101,9 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 
 - Prompt standardı ve şablonu güncellendi. 13 görev promptu tekrarlar azaltılarak dosya/yöntem, ekran ağacı, veri, durum ve test sözleşmeleriyle yeniden yazıldı.
 - Bu belge değişikliğinden sonra sıfırdan üretim veya cihaz testi çalıştırılmadı.
+
+## Prompt durum ve kabul sözleşmeleri
+
+- 13 görev için sınıf alanları, durum geçişleri, doğrudan rota davranışı ve kabul örnekleri ayrıntılandırıldı.
+- Prompt standardına asenkron yaşam süresi, veri örnekleri ve istek sayısı kontrolleri eklendi.
+- Bu çalışma belge güncellemesidir. Yeni uygulama üretimi veya cihaz testi çalıştırılmadı.

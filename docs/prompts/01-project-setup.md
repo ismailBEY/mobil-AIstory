@@ -80,6 +80,25 @@ Başlangıç görevi. 02 veri temelini, 03 oturumu, 04–09 ve 12–13 özellikl
 
 Ortak bileşenleri kur, özellik ekranlarının iş mantığını ilgili görevlere bırak. Henüz uygulanmayan rota için görev adını gösteren geçici ekran kullan ve ilgili görevde değiştir. Rota kimliğini String olarak oku ve isteğe geçmeden önce doğrula.
 
+### Uygulama durumu ve rota aktarımı
+AuthState başlangıçta loading olur. Router tek oturum kaynağını izler. loading sırasında splash, signedOut durumunda login, signedIn durumunda dashboard açılır. Sekme değişiminde URI kullanılır. Ayrıntı rotası kimliği String olarak alır, pozitif int değerine dönüştürür. Eksik veya geçersiz kimlikte bulunamadı gösterilir. Ayrıntı, önceki ekranın extra verisine ihtiyaç duymadan açılır.
+NavigationBar seçimi yol sınırına göre yapılır. /library/search ve /library/12 Kitaplık seçimini korur. /explore/12 Keşfet seçimini korur. Ek sayfalar push ile açılır ve pop önceki listeyi korur.
+Test örneği: learner ile /library/12 açıldığında Kitaplık seçili olur, geri dönünce liste görünür. /library/abc açıldığında ayrıntı isteği yapılmaz.
+
+### Durum sahibi ve veri örneği
+
+appRouterProvider: GoRouter ortak oturum değişimini izler. HomeShell yalnız seçili rota durumunu tutar.
+
+GET /api/health için kısaltılmış örnek yanıt
+
+```json
+{
+  "status": "ok"
+}
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

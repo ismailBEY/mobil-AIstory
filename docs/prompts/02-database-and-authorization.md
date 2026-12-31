@@ -66,6 +66,25 @@ Başlatma bekliyor → şema hazır → servis hazır. Geçiş hata verirse haz�
 
 schema_migrations sürüm, ad ve tarih tutar. run lastID ve changes, get tek satır veya undefined, all dizi döndürür. Testte ayrı DB_PATH kullan. Mevcut veriyi silme.
 
+### Başlangıç sözleşmesi
+initializeDatabase() Promise<void> tamamlanmadan HTTP dinleme başlamaz. run(sql, params) Promise<{lastID:number,changes:number}>, get(sql, params) Promise<Row|undefined>, all(sql, params) Promise<Row[]> döndürür. Başarısız işlem çağırana hata iletir.
+Boş DB → şema → indeksler → rol ve izin başlangıç kayıtları → migration kaydı sırasını tanımla. İkinci açılışta aynı kayıtlar korunur. reading_progress ve bookmarks için user_id,story_id çifti tekildir.
+Geçici DB testinde iki açılış sonrası rol sayısı 4 kalır. Aynı kullanıcı ve hikâye için iki ilerleme kaydı tek satır üretir. Başlangıç hatasında health hazır yanıtı verilmez.
+
+### Durum sahibi ve veri örneği
+
+Database hazır durumu initializeDatabase sonucuna bağlıdır. Başlatma hatası servis başlangıcına iletilir.
+
+GET /api/health için kısaltılmış örnek yanıt
+
+```json
+{
+  "status": "ok"
+}
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

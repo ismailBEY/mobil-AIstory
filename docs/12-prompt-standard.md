@@ -29,3 +29,13 @@ Her görev, bağımsız uygulanabilir bir teknik sözleşme olmalıdır. Ortak k
 
 ## Şablon
 Yeni görevlerde docs/prompts/_template.md kullanılır. Modül belgeleri kapsamı ve bağımlılıkları taşır. Görev promptu uygulama sözleşmesini taşır. Çelişkilerde docs/13-independent-reproduction.md içindeki öncelik kuralı uygulanır.
+
+## Durum ve akış sözleşmesi
+
+- Her sınıf için alanları, nullable durumunu, constructor girdilerini ve yöntem dönüş türlerini belirt.
+- Ortak durumun sahibi, ilk değer, yükleme tetikleyicisi, başarı ve hata geçişleri yazılır. Yerel form taslağı ile ortak oturum durumu ayrılır.
+- Her rotada kimlik, geçici veri, doğrudan açılış ve geri dönüş davranışı belirtilir. Ekran kapanınca geç yanıtın etkisi açıklanır.
+- Ekran ağacı bileşen sırası, ölçü, metin ve etkileşimleri içerir. Farklı ekran boyutunda kaydırma ve klavye davranışı belirtilir.
+- API örneklerinde gerçek alan adları, liste veya nesne biçimi, eksik alanlar ve başarısız yanıtlar belirtilir. Örnekler kısaltılmışsa bunu yaz.
+- Kabul senaryolarında başlangıç verisi, eylem, görünen sonuç, istek sayısı ve yeniden açılış sonucu yer alır. Canlı ve örnek testleri ayır.
+- Modül ile görev promptu çelişirse ilgili belgeleri birlikte düzelt. Görev sırası ve ortak bağımlılıkları açıkça belirt.

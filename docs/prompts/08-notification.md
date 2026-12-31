@@ -65,6 +65,26 @@ Liste yükleniyor → dolu, boş veya hata. Okundu → bekliyor → yeniden yük
 
 parseNotificationMessage önce payload_json nesnesini veya JSON metnini okur. message boşsa type varsayılanına döner. PATCH yanıtında read=false ise başarı gösterme. Tekrar GET ile read_at değerini doğrula.
 
+### Bildirim durum sözleşmesi
+NotificationItem alanları id:int, type:String, payload:dynamic, readAt:DateTime?, createdAt:DateTime?. loadNotifications() → Future<List<NotificationItem>>, markNotificationRead(int id) → Future<void>, parseNotificationMessage(dynamic payload,String type) → String.
+Liste ilk açılışta loading, sonra data veya empty olur. Okundu sırasında yalnız ilgili satırın düğmesini kilitle. PATCH read=true sonrası GET ile yenile. read=false veya hata halinde satırı okunmamış bırak ve mesaj göster. Bozuk JSON tür varsayılanına düşer.
+Test örneği: id=2 okunmamış satırda bir PATCH ve ardından bir GET yapılır. read_at dolu dönünce Okundu düğmesi kaybolur. PATCH başarısızsa GET ve başarı bildirimi oluşmaz.
+
+### Durum sahibi ve veri örneği
+
+NotificationsScreen satır kimliğiyle bekleme durumunu tutar. Yeniden yükleme bitmeden aynı satır ikinci kez gönderilmez.
+
+PATCH /api/user/notifications/2/read için kısaltılmış örnek yanıt
+
+```json
+{
+  "id": 2,
+  "read": true
+}
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

@@ -79,6 +79,32 @@ Keşif yükleniyor → liste veya boş. Ayrıntı → yorum listesi. Gönderim b
 
 Yorum isteği body alanını trim edilmiş metinle gönderir. Gönderim bitene kadar düğmeyi kilitle. Moderasyon yalnız editor/admin için görünür. Yorum gizlenince GET listesini yenile. Lider tablosu sunucunun sırasını korur.
 
+### Keşif ve yorum durum sözleşmesi
+Comment alanları id:int, username:String, body:String, status:String, createdAt:DateTime?. LeaderboardEntry alanları username:String, rank:int, xp:int. CommunityStoryScreen id:int alır. loadExplore() → Future<List<Story>>, loadComments(int id) → Future<List<Comment>>, submitComment(int id,String body) → Future<void>, moderateComment(int id,String status) → Future<void>.
+Ayrıntı önce hikâyeyi, ardından yorumları yükler. Yorum yükleme hatası hikâye metnini kaldırmaz, yorum bölümünde tekrar dene gösterilir. Form yerel taslağı tutar. Trim sonrası 1–2000 karakter. Gönderimde düğme kapalıdır. Başarıda taslak temizlenir ve yorumlar yenilenir, hatada taslak korunur.
+editor/admin gizleme sonrası liste yenilenir. viewer yorum alanı görmez. Lider tablosu sunucu sırasını korur ve en çok 10 satır gösterir.
+Test örneği: boş yorumda POST yoktur. Geçerli yorumda bir POST ve bir yorum GET yapılır. Gizleme başarısızsa satır korunur. Doğrudan /explore/12 açılışında extra olmadan hikâye ve yorumlar yüklenir.
+
+### Durum sahibi ve veri örneği
+
+CommunityStoryScreen hikâye, yorum yükleme ve yorum gönderme durumlarını ayrı tutar. Yorum hatası hikâye görünümünü kaldırmaz.
+
+GET /api/stories/12/comments için kısaltılmış örnek yanıt
+
+```json
+[
+  {
+    "id": 31,
+    "username": "deniz",
+    "body": "Güzel",
+    "status": "visible",
+    "created_at": "2026-12-31T10:00:00Z"
+  }
+]
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

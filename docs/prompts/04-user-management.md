@@ -77,6 +77,28 @@ Ayarlar yükleniyor → form hazır → değiştirildi → kaydediliyor. Başar�
 
 SettingsScreen ilk GET tamamlanana kadar kontrolleri açmaz. Dropdown initialValue sunucudan gelir. Kaydet düğmesi yalnız PATCH sırasında kilitlenir. Yeniden açılışta GET sonucu esas alınır. Profilde geri dönüş iptal ise PATCH gönderilmez.
 
+### Profil ve ayar durum sözleşmesi
+Settings alanları preferredLevel:String, nativeLanguage:String, theme:String, notificationsEnabled:bool. GET yanıtı snake_case alanlarından dönüştürülür. SettingsScreen.loadSettings() → Future<Settings>, saveSettings(Settings settings) → Future<void>. EditProfileScreen.saveProfile(String username) → Future<void>. Oturum yenilemesi authControllerProvider üzerinden yapılır.
+İlk yüklemede form kapalıdır. Başarılı yüklemede seçiciler sunucu değerleriyle doldurulur. Kullanıcı değişikliği yalnız yerel taslağı günceller. Kaydet sırasında düğme kapanır. Başarıda ayarlar tekrar GET ile okunur. Hata halinde taslak ve seçimler korunur.
+Profilde kaydetme başarılıysa /auth/me ile kullanıcı yenilenir ve önceki ekrana dönülür. Geri tuşuyla iptal PATCH üretmez. B1, dark ve kapalı bildirim seçimiyle yeniden açılışta üç değer de korunmalıdır.
+
+### Durum sahibi ve veri örneği
+
+SettingsScreen yerel Settings taslağı tutar. Profil güncellemesi authControllerProvider üzerinden oturum özetini yeniler. GET tamamlanmadan varsayılan seçimleri kaydetme.
+
+GET /api/user/settings için kısaltılmış örnek yanıt
+
+```json
+{
+  "preferred_level": "B1",
+  "native_language": "Turkish",
+  "theme": "dark",
+  "notifications_enabled": 1
+}
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

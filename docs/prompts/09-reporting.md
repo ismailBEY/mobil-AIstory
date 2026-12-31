@@ -65,6 +65,30 @@ learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullan�
 
 formatLocalDate UTC zamanını yerel tarihe dönüştürür. Örnek 2026-12-31T10:00:00Z için cihaz saat dilimi kullanılır. Rapor ve geçmiş Future.wait ile yüklenebilir. Başarısızlıkta önceki veri varsa hata bildirimiyle koru.
 
+### Rapor durum sözleşmesi
+ReportSummary alanları storiesThisWeek:int, quizzesThisWeek:int, xp:int, streak:int, level:int. QuizAttempt alanları topic:String?, score:int, totalQuestions:int, completedAt:DateTime?. loadReport() → Future<ReportData> iki GET sonucunu birleştirir.
+İlk açılışta iki istek tamamlanana kadar gösterge göster. Bir istek başarısızsa hata ve tekrar dene sun. Yenilemede eski veri varsa koru. Son 10 denemeyi sunucu sırasıyla göster. Tarih cihazın yerel saat diliminde dd.MM.yyyy olur.
+Test örneği: 2 oluşturma ve 1 test yanıtında 2 ve 1 görünür. Boş test dizisinde özet kalır. Konum güncellemesi hikâye sayısını değiştirmez.
+
+### Durum sahibi ve veri örneği
+
+ActivityReportScreen rapor ve deneme listesini tek yükleme durumunda birleştirir. Yenileme hatasında önceki veri varsa göster ve hata bildir.
+
+GET /api/user/report için kısaltılmış örnek yanıt
+
+```json
+{
+  "storiesThisWeek": 2,
+  "quizzesThisWeek": 1,
+  "xp": 120,
+  "streak": 2,
+  "level": 1,
+  "tips": []
+}
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

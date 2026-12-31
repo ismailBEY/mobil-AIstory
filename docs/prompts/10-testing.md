@@ -68,6 +68,25 @@ Test düzeneği → örnek veya canlı ortam seçimi → çalıştırma → göz
 
 Widget testinde API çağrılarını sayan sahte istemci kullan. Başarılı ve başarısız yanıtları ayrı testlerde döndür. Widget testi, Node geçici DB testi ve Android canlı testinin her biri için komut, çıkış kodu ve ortam kaydet. Test verisi yalnız geçici DB üzerinde tutulur.
 
+### Test düzeneği sözleşmesi
+Sahte istemci her çağrının yöntemini, yolunu ve gövdesini kaydeder. Bekleyen Future ile loading, boş dizi ile empty, hata ile retry durumu oluşturulur. Widget testinde gerçek model çağrılmaz.
+Senaryo başına başlangıç verisi, işlem, beklenen widget, istek sayısı ve kalıcılık kontrolü yazılır. Örnek cat + A2 için bir eşleşen ve iki eşleşmeyen kayıt kullan. Metni temizleyince A2 kayıtları görünür. Başarısız paylaşımda is_shared değişmez.
+Canlı test ayrı geçici DB kullanır. Android, API ve model sonucu ayrı kaydedilir. Zaman aşımı halinde geçen süreyi ve son gözlenen aşamayı yaz. Çalıştırılmayan testi geçti olarak işaretleme.
+
+### Durum sahibi ve veri örneği
+
+Sahte istemci çağrı listesini tutar. Her testte yeni örnek oluşturulur. Test sonunda bekleyen işlemler ve kaynaklar kapatılır.
+
+Başarısız PATCH örneği için kısaltılmış örnek yanıt
+
+```json
+{
+  "error": "Could not update"
+}
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

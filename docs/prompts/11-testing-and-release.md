@@ -66,6 +66,25 @@ Derleme → cihaz kurulumu → uygulama açılışı → API yanıtı. Her aşam
 
 README içinde Windows için flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5000/api örneğini ver. Uzak adres sağlandığında aynı parametreyi HTTPS ile değiştir. Docker volume yeniden başlatma testinde kayıtları ayrı test hesabıyla doğrula.
 
+### Ortam ve sonuç sözleşmesi
+API_BASE_URL derleme sırasında verilir. Android emülatörü için http://10.0.2.2:5000/api, uzak ortam için sağlanan HTTPS adresi kullanılır. Fiziksel cihazda bilgisayarın erişilebilir ağ adresi gerekir.
+Derleme, kurulum, açılış, health, giriş ve hikâye üretimi ayrı kontrol satırlarıdır. Her satırda ortam, komut, çıkış kodu ve gözlenen sonuç yazılır. Uzak adres yoksa uzak bağlantı bekliyor kalır.
+Test örneği: volume ile kaydedilmiş test kaydı servis yeniden açılınca okunur. Release paketinin oluşması tek başına cihazda açıldığını kanıtlamaz.
+
+### Durum sahibi ve veri örneği
+
+Dağıtım görevi uygulama state'i oluşturmaz. Her ortamın sonuç kaydı komut, çıkış kodu ve gözlem alanlarını içerir.
+
+GET /api/health için kısaltılmış örnek yanıt
+
+```json
+{
+  "status": "ok"
+}
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.

@@ -72,6 +72,33 @@ Liste yükleniyor → sonuç veya boş. Rol ekranı hedef ve katalog hazır olma
 
 GET users yanıtındaki users dizisi ve sayfalama bilgisini ayrı oku. Arama değiştirildiğinde Enter ile page=1 gönder. Doğrudan id aramasında sayfaları sırayla yükle ve eşleşmede dur. permissions dizisi kart altında satırlara bölünür.
 
+### Yönetim ekranı durum sözleşmesi
+AdminUser alanları id:int, username:String, email:String, roles:List<String>. Role alanları code:String, name:String, description:String, permissions:List<String>. AdminUserRolesScreen hedef id:int alır. selectedRoleCodes:Set<String> yalnız form durumudur.
+loadUsers(String search,int page) → Future<List<AdminUser>>, loadRoles() → Future<List<Role>>, loadTargetUser(int id) → Future<AdminUser>, saveRoles(int id,Set<String> roleCodes) → Future<void>.
+Arama Enter ile page=1 başlatır. Rol rotası doğrudan açılırsa katalog ve sayfalı kullanıcı listesi yüklenir. İkisi hazır olmadan checkbox ve kaydet etkinleşmez. Hedef bulunamazsa hata ve geri dön gösterilir. Kaydet tüm seçimi tek PUT ile gönderir. Başarıda önceki arama yenilenir; hatada seçim korunur.
+Test örneği: id=12 için learner ve editor seçilip kaydedilirse bir PUT içinde iki kod bulunur. Boş seçimde PUT sayısı 0 olur. Yeniden açılışta seçim sunucudan gelir.
+
+### Durum sahibi ve veri örneği
+
+AdminUserRolesScreen selectedRoleCodes Set<String> tutar. loadRoles ve loadTargetUser tamamlanınca seçim başlatılır. Kayıt hatasında yerel küme korunur.
+
+GET /api/admin/roles için kısaltılmış örnek yanıt
+
+```json
+[
+  {
+    "code": "learner",
+    "name": "Learner",
+    "description": "Öğrenci",
+    "permissions": [
+      "story:create"
+    ]
+  }
+]
+```
+
+Eksik veya null alanları veri modelindeki varsayılanlarla ele al. Zorunlu kimlik veya sonuç yoksa işlemi başlatma.
+
 ## Kabul ölçütleri
 
 Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Başarılı, başarısız ve çalıştırılmamış kontroller ayrı kaydedilir. Örnek API testi canlı servis doğrulaması sayılmaz.
