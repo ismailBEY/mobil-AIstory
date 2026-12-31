@@ -123,3 +123,7 @@ Bildirim tercihi ve aynı olayın tekrarını önleme uygulandı. Bildirim yazma
 ## Canlı Ollama ve gezinme testleri
 
 Yerel model biçim doğrulaması geçti. 14 cümle, 5 soru ve 3 bilgi maddesi alındı. Örnek soruda zayıf seçenek gözlendi. İki gezinme testi eklendi; toplam 24 Flutter testi ve analiz geçti. Android ve uzak ortam doğrulanmadı.
+
+## Android kabul akışı
+
+Docker ve Ollama ile güncel x86_64 debug APK üzerinde kayıt, giriş, üretim, okuyucu, quiz, sonuç ve kitaplık gözlendi. Çeviri ve soru kalitesinde iyileştirme ihtiyacı var. Ayrıntılar docs/08-test-plan.md içindedir.

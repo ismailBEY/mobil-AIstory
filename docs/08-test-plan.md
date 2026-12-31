@@ -115,3 +115,10 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - İlk iki cümle ve iki soru örnek olarak gözlendi. İlk sorudaki Bilmiyorum seçeneği zayıf bulundu. Tüm çevirinin ve soruların anlamsal kalitesi doğrulanmış sayılmaz.
 - Kitaplık → ayrıntı → okuyucu → geri ve quiz → sonuç gezinme testleri eklendi. Flutter analiz ve 24 test geçti.
 - Yerel API ve Docker motoru çalışmadığından Android uçtan uca akışı bu turda çalıştırılmadı.
+
+## Android cihaz kabul denemesi
+
+- Docker API sağlıklıydı. Güncel debug APK oluşturuldu ve emülatöre kuruldu. Evrensel APK depolama yetersizliği nedeniyle kurulamadı; x86_64 APK başarıyla kuruldu. Mevcut uygulama verileri silinmedi.
+- Yeni deneme hesabında kayıt, giriş, A1 English → Turkish üretim, çift dilli okuyucu, bilgi kartı, beş soruluk quiz, sonuç ve kitaplık gözlendi. Sonuç 2/5, %40 ve +8 XP idi.
+- Üretim yaklaşık iki dakika bekletti. Türkçe çeviride anlatım hataları ve bazı soru seçeneklerinde kalite sorunları görüldü. Tek deneme tüm içeriklerin doğruluğunu kanıtlamaz.
+- Paylaşım, yorum, yönetim ve uzak HTTPS bu cihaz denemesinde doğrulanmadı.
