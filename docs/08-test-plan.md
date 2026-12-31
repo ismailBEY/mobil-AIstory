@@ -108,3 +108,10 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - 22 widget testi geçti; flutter analyze temiz.
 - Okuyucuda iki dil ve bilgi kartı, ayarlar kaydı ve hata taslağı, topluluk içeriği, lider tablosu, sonuç, ana sayfa ve profil görünümleri için 11 test eklendi.
 - Kontrollü API yanıtları kullanıldı. 21 rotanın tüm gezinme ve cihaz kabul matrisi henüz tamamlanmadı.
+
+## Canlı model ve gezinme doğrulaması
+
+- Yerel Ollama başlatıldı. llama3.1:latest ile A2, A lost cat, English → Turkish denemesi 57,95 saniyede tamamlandı. 14 cümle çifti, 5 soru, 3 bilgi maddesi üretildi.
+- İlk iki cümle ve iki soru örnek olarak gözlendi. İlk sorudaki Bilmiyorum seçeneği zayıf bulundu. Tüm çevirinin ve soruların anlamsal kalitesi doğrulanmış sayılmaz.
+- Kitaplık → ayrıntı → okuyucu → geri ve quiz → sonuç gezinme testleri eklendi. Flutter analiz ve 24 test geçti.
+- Yerel API ve Docker motoru çalışmadığından Android uçtan uca akışı bu turda çalıştırılmadı.

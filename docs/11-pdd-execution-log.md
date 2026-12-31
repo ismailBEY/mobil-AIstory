@@ -119,3 +119,7 @@ Bildirim tercihi ve aynı olayın tekrarını önleme uygulandı. Bildirim yazma
 ## Mobil görünüm test kapsamı
 
 11 widget testi eklendi. Toplam 22 test ve Flutter analiz başarılı. Gerçek cihaz ve canlı API kontrolü bu turda yapılmadı.
+
+## Canlı Ollama ve gezinme testleri
+
+Yerel model biçim doğrulaması geçti. 14 cümle, 5 soru ve 3 bilgi maddesi alındı. Örnek soruda zayıf seçenek gözlendi. İki gezinme testi eklendi; toplam 24 Flutter testi ve analiz geçti. Android ve uzak ortam doğrulanmadı.
