@@ -115,3 +115,7 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 ## Uygulama eksiklerine dönüş
 
 Bildirim tercihi ve aynı olayın tekrarını önleme uygulandı. Bildirim yazma hatası başarılı öğrenme işlemini etkilemez. Yerel backend ve Flutter testleri geçti. Canlı model ve cihaz kabulü bekliyor.
+
+## Mobil görünüm test kapsamı
+
+11 widget testi eklendi. Toplam 22 test ve Flutter analiz başarılı. Gerçek cihaz ve canlı API kontrolü bu turda yapılmadı.

@@ -246,4 +246,232 @@ void main() {
     expect(find.text('Yeni hikâyen hazır.'), findsOneWidget);
     expect(find.text('Okundu'), findsOneWidget);
   });
+
+  testWidgets('reader shows source, translation and learning information', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      testView(
+        const StoryReaderScreen(
+          storyId: '12',
+          story: {
+            'id': 12,
+            'topic': 'Lost cat',
+            'level': 'A2',
+            'source_language': 'English',
+            'target_language': 'Turkish',
+            'source_text': 'The cat ran home.',
+            'translated_text': 'Kedi eve koştu.',
+            'structured_content': {
+              'info': {
+                'summary': 'Kedi eve döndü.',
+                'keyPoints': ['Ev sözcüğünü öğren.'],
+              },
+            },
+          },
+        ),
+        {},
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('The cat ran home.'), findsOneWidget);
+    expect(find.text('Kedi eve koştu.'), findsOneWidget);
+    expect(find.text('Hikâye hakkında'), findsOneWidget);
+    expect(find.text('Kedi eve döndü.'), findsOneWidget);
+    expect(find.text('• Ev sözcüğünü öğren.'), findsOneWidget);
+  });
+
+  testWidgets('reader loads both languages from the story endpoint', (
+    tester,
+  ) async {
+    final requests = <RequestOptions>[];
+    await tester.pumpWidget(
+      testView(const StoryReaderScreen(storyId: '12'), {
+        'stories/12': {
+          'id': 12,
+          'topic': 'Lost cat',
+          'source_text': 'The cat ran.',
+          'translated_text': 'Kedi koştu.',
+        },
+      }, requests: requests),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('The cat ran.'), findsOneWidget);
+    expect(find.text('Kedi koştu.'), findsOneWidget);
+    expect(find.text('Hikâye hakkında'), findsNothing);
+    expect(requests.first.path, 'stories/12');
+  });
+
+  testWidgets('settings save the selected notification preference', (
+    tester,
+  ) async {
+    final requests = <RequestOptions>[];
+    await tester.pumpWidget(
+      testView(const SettingsScreen(), {
+        'user/settings': {
+          'preferred_level': 'B1',
+          'native_language': 'Turkish',
+          'theme': 'dark',
+          'notifications_enabled': 1,
+        },
+      }, requests: requests),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('B1'), findsOneWidget);
+    await tester.tap(find.text('Bildirimlere izin ver'));
+    await tester.ensureVisible(find.text('Ayarları kaydet'));
+    await tester.tap(find.text('Ayarları kaydet'));
+    await tester.pumpAndSettle();
+    final patch = requests.singleWhere((r) => r.method == 'PATCH');
+    expect(patch.data, {
+      'preferredLevel': 'B1',
+      'nativeLanguage': 'Turkish',
+      'theme': 'dark',
+      'notificationsEnabled': false,
+    });
+    expect(find.text('Ayarlar kaydedildi.'), findsOneWidget);
+  });
+
+  testWidgets('leaderboard shows names and scores', (tester) async {
+    await tester.pumpWidget(
+      testView(const LeaderboardScreen(), {
+        'leaderboard': [
+          {'username': 'deniz', 'rank': 1, 'xp': 120},
+        ],
+      }),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('deniz'), findsOneWidget);
+    expect(find.text('120 XP'), findsOneWidget);
+  });
+
+  testWidgets('leaderboard displays its empty state', (tester) async {
+    await tester.pumpWidget(
+      testView(const LeaderboardScreen(), {'leaderboard': []}),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Sıralama hazır değil'), findsOneWidget);
+  });
+
+  testWidgets('community detail displays comments', (tester) async {
+    await tester.pumpWidget(
+      testView(
+        const CommunityStoryScreen(
+          storyId: '12',
+          story: {
+            'id': 12,
+            'topic': 'Lost cat',
+            'source_text': 'The cat ran.',
+            'translated_text': 'Kedi koştu.',
+          },
+        ),
+        {
+          'stories/12/comments': [
+            {'id': 3, 'username': 'deniz', 'body': 'Güzel hikâye.'},
+          ],
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('The cat ran.'), findsOneWidget);
+    expect(find.text('Kedi koştu.'), findsOneWidget);
+    expect(find.text('deniz'), findsOneWidget);
+    expect(find.text('Güzel hikâye.'), findsOneWidget);
+  });
+
+  testWidgets('quiz result displays server score and XP', (tester) async {
+    await tester.pumpWidget(
+      testView(
+        const QuizResultScreen(
+          storyId: '12',
+          result: {'score': 4, 'total': 5, 'percent': 80, 'xpEarned': 16},
+        ),
+        {},
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('4 / 5'), findsOneWidget);
+    expect(find.textContaining('%80 doğru'), findsOneWidget);
+    expect(find.textContaining('+16 XP'), findsOneWidget);
+    expect(find.text('Tekrar dene'), findsOneWidget);
+  });
+
+  testWidgets('dashboard offers community navigation for an anonymous view', (
+    tester,
+  ) async {
+    await tester.pumpWidget(testView(const DashboardScreen(), {}));
+    await tester.pumpAndSettle();
+    expect(find.text('Öğrenme ilerlemen'), findsOneWidget);
+    expect(find.text('Topluluğu keşfet'), findsOneWidget);
+    expect(find.text('Lider tablosu'), findsOneWidget);
+  });
+
+  testWidgets('profile displays the loaded learning summary', (tester) async {
+    final requests = <RequestOptions>[];
+    await tester.pumpWidget(
+      testView(const ProfileScreen(), {
+        'auth/me': {
+          'username': 'deniz',
+          'email': 'deniz@example.com',
+          'xp': 120,
+          'preferred_level': 'B1',
+          'streak': 3,
+          'roles': ['learner'],
+        },
+      }, requests: requests),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('deniz'), findsOneWidget);
+    expect(find.text('deniz@example.com'), findsOneWidget);
+    expect(find.text('120'), findsOneWidget);
+    expect(find.text('3 gün'), findsOneWidget);
+    expect(requests.single.path, 'auth/me');
+  });
+
+  testWidgets('profile edit rejects a short name without saving', (
+    tester,
+  ) async {
+    final requests = <RequestOptions>[];
+    await tester.pumpWidget(
+      testView(const EditProfileScreen(), {
+        'auth/me': {'username': 'deniz'},
+      }, requests: requests),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'ab');
+    await tester.ensureVisible(find.text('Değişiklikleri kaydet'));
+    await tester.tap(find.text('Değişiklikleri kaydet'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kullanıcı adı 3–32 karakter olmalı.'), findsOneWidget);
+    expect(requests.where((r) => r.method == 'PATCH'), isEmpty);
+  });
+
+  testWidgets('settings retain the draft after a failed save', (tester) async {
+    final responses = <String, dynamic>{
+      'user/settings': {
+        'preferred_level': 'A2',
+        'native_language': 'Turkish',
+        'theme': 'system',
+        'notifications_enabled': 1,
+      },
+    };
+    final requests = <RequestOptions>[];
+    await tester.pumpWidget(
+      testView(const SettingsScreen(), responses, requests: requests),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bildirimlere izin ver'));
+    // Make the next request fail while preserving the already loaded form.
+    responses.remove('user/settings');
+    await tester.ensureVisible(find.text('Ayarları kaydet'));
+    await tester.tap(find.text('Ayarları kaydet'));
+    await tester.pumpAndSettle();
+    expect(requests.last.method, 'PATCH');
+    expect(requests.last.data['notificationsEnabled'], false);
+    expect(
+      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+      false,
+    );
+    expect(find.textContaining('Sunucuya ulaşılamadı'), findsOneWidget);
+  });
 }

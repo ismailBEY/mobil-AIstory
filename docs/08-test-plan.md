@@ -102,3 +102,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Flutter analiz ve 11 widget testi geçti. Unicode yolundaki analiz sunucusu hatası geçici ASCII sürücü yolu ile aşıldı.
 - Backend entegrasyon testi, üç Ollama biçim testi ve bildirim tercih/tekrar testi geçti.
 - Bildirimler kapalıyken yeni kayıt oluşturulması düzeltildi. Canlı model, Android cihazı ve uzak ortam bu turda çalıştırılmadı.
+
+## Genişletilen mobil görünüm testleri
+
+- 22 widget testi geçti; flutter analyze temiz.
+- Okuyucuda iki dil ve bilgi kartı, ayarlar kaydı ve hata taslağı, topluluk içeriği, lider tablosu, sonuç, ana sayfa ve profil görünümleri için 11 test eklendi.
+- Kontrollü API yanıtları kullanıldı. 21 rotanın tüm gezinme ve cihaz kabul matrisi henüz tamamlanmadı.
