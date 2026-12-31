@@ -10,6 +10,8 @@ docs/modules/user-management.md, docs/04-screen-inventory.md. Başlamadan önce 
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
+
 ## Veri modelleri ve ilişkiler
 
 Profil id, username, email, roles, xp, preferred_level, streak alanlarını okur. user_settings preferred_level, native_language, theme, notifications_enabled alanlarını taşır. İsteklerde camelCase preferredLevel, nativeLanguage, notificationsEnabled kullanılır; theme system/light/dark değeridir.
@@ -88,6 +90,16 @@ Profil sırası, düzenleme ve ayar alanları tanımla eşleşir; kaydedilen ter
 - Profil düzenleme mevcut kullanıcı adıyla açılır. 3–32 karakter doğrula. Başarıda PATCH /user/profile sonrası /auth/me ile yenile ve geri dön. Hata halinde taslağı koru.
 - Ayarlar yanıtındaki preferred_level, native_language, theme, notifications_enabled alanlarını kontrollere aktar. B1 ve dark seçimi PATCH içinde preferredLevel ve theme olarak gider. Ekranı yeniden açıp seçimi doğrula.
 - Tema tercihini saklama ve görünümü değiştirme ayrı davranışlardır. Mevcut uygulama yalnızca tercihi saklıyorsa otomatik tema değişimi iddia etme. Profilde boş kullanıcı adı için güvenli avatar metni kullan.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** account_screens.dart içinde ProfileScreen, EditProfileScreen, SettingsScreen. Oturum bilgisi authControllerProvider üzerinden izlenir.
+**Yöntemler:** loadSettings, saveSettings, saveProfile ve reloadSession işlemlerini ayır. Başarılı profil kaydından sonra güncel kullanıcıyı yükle.
+**Görünüm:** Profilde ortalı 36 dp avatar, ad ve e-posta, XP/seviye/seri/rol kartı, bağlantı kartları ve çıkış düğmesi. Ayarlarda seviye, ana dil, tema ve bildirim anahtarı sıralanır.
+**Veri:** GET settings snake_case alanlarını kontrollere aktar. PATCH preferredLevel, nativeLanguage, theme, notificationsEnabled gönder. Profil PATCH username alır.
+**Kabul:** B1 ve dark kaydet, ekranı yeniden aç ve seçimi doğrula. Hata halinde taslak kalır. Tema tercihini kaydetmek tek başına temanın uygulandığı anlamına gelmez.
 
 ## İzlenebilirlik kaydı
 

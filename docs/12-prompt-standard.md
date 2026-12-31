@@ -66,3 +66,7 @@ Tüm promptlar aşağıdaki başlıkları aynı sırada kullanır. Bir bölüm i
 ## Bağımsız üretim
 
 Her görevde [bağımsız üretim sözleşmesini](13-independent-reproduction.md) ve ilgili modülü sağla. Referanslar özgün uygulama kodunun okunmasını gerektirmemelidir. Kod konumları uygulama hedefi olarak belirtilebilir. Deneme raporunda kaynak erişimini, canlı ve örnek testleri, görsel karşılaştırma kapsamını ayrı kaydet.
+
+## Kod standardı ve görev sınırları
+
+Her görevde [kod standardını](15-coding-standards.md) ve [UI/UX kurallarını](10-ui-ux-guidelines.md) uygula. Sınıf, yöntem, dosya sorumluluğu, görünür durum, API alanları ve kabul senaryolarını göreve özgü yaz. Önerilen yöntem adlarını mevcut eşdeğerlerle ilişkilendir. Modülün sahip olduğu davranışı ve diğer modüllere bıraktığı işleri ayır.

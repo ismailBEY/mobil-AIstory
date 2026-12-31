@@ -6,7 +6,7 @@ Seviye ve dil seçimiyle hikâye üret, çift dilli okuyucuyu, okuma konumu kayd
 
 ## Referanslar ve bağlam
 
-docs/modules/story-learning.md, docs/03-database-design.md, docs/06-api-contracts.md, lib/src/screens/learning_screens.dart, server/storyService.js, server/server.js. Görev promptu ilgili numaralı dosyadadır.
+Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inventory.md ve API sözleşmesi docs/06-api-contracts.md içindedir. İlgili görev promptunu, docs/10-ui-ux-guidelines.md ve docs/15-coding-standards.md belgelerini kullan. Bağımsız üretimde docs/13-independent-reproduction.md kurallarını uygula.
 
 ## Veri modelleri ve ilişkiler
 
@@ -82,6 +82,17 @@ Bu modülün ekran, veri ve işlem kabul koşulları [görev 07](../prompts/07-s
 ## Bağımsız üretim
 
 Ortak görünüm, kaynak sınırı ve doğrulama kuralları için [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) uygula. Eşleşen görev promptundaki kabul koşullarını modülün davranışlarıyla birlikte kullan.
+
+## Modüle özgü uygulama sözleşmesi
+
+Bu modülün görevi [görev promptu](../prompts/07-story-learning-module.md) ile yürütülür. [Kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) ortaktır.
+
+**Sorumluluk:** learning_screens.dart içinde StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen. Sunucu üretimi ollamaStoryService.js içinde yürür.
+**Yöntemler:** generateStory, loadStory, loadReadingProgress, saveReadingProgress, submitQuiz. Bekleme ekranı bir kez POST yapar. Ekran kapandıysa geç yanıt yönlendirme yapmaz.
+**Görünüm:** Formda seviye, konu, kaynak ve hedef dil, Hikâye oluştur sırası. A1/English/Turkish varsayılan. Okuyucuda başlık, seviye ve dil çipleri, 18 sp kaynak, ayırıcı, 17 sp çeviri, bilgi kartı ve eylemler sıralanır. Quizde beş ayrı soru kartı, her birinde dört tek seçim bulunur.
+**Veri:** POST /stories/generate level, topic, sourceLanguage, targetLanguage alır. structured_content title, sentences, quiz ve info içerir. 12–15 source/target çifti, 5 farklı soru, 4 farklı seçenek ve tek doğru cevap, summary ve üç keyPoints beklenir.
+**Akış:** GET progress sonrası last_position yerleşim bitince uygulanır. PUT progress lastPosition/completed gönderir. Quiz açılmadan completed=true kaydedilir. POST quiz-attempts answers dizisini alır. Sonuç score, total, percent, xpEarned gösterir.
+**Kabul:** Boş konu, aynı dil, eksik cevap, başarısız üretim, eski kayıtta bilgi eksikliği ve yeniden açılan okuyucuyu ayrı doğrula. Canlı model süresini ve doğrulama sonucunu kaydet.
 
 ## İzlenebilirlik kaydı
 

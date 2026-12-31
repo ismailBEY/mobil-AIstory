@@ -6,9 +6,11 @@ SQLite üzerinde hikâye öğrenme ürününün kalıcı veri yapısını kur. K
 
 ## Referanslar ve bağlam
 
-docs/03-database-design.md, docs/05-authentication-authorization.md, docs/06-api-contracts.md,  Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/03-database-design.md, docs/05-authentication-authorization.md, docs/06-api-contracts.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
+
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
@@ -83,6 +85,15 @@ Boş geçici DB → 18 uygulama tablosu ve migration kaydı. Aynı açılışı 
 - docs/03-database-design.md tablosunu esas al. Boş geçici veritabanında uygulama tabloları ve migration kaydı oluşur. İkinci açılış aynı rol ve ayar satırlarını çoğaltmaz.
 - Kullanıcı 7 ve hikâye 12 için iki ilerleme kaydı yazıldığında tek kullanıcı-hikâye satırı kalır. Yer iminde de aynı çift tekildir.
 - Eski örnek veriyle önce/sonra kullanıcı ve hikâye sayılarını karşılaştır. Başlatma başarısızsa uygulamayı hazır gösterme. Gerçek kullanıcı verisi üzerinde deneme yapma.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** server/db.js şema ve başlangıç verisini, server/server.js mevcut veri işlemlerini yürütür. Şema docs/03-database-design.md ile eşleşir.
+**Yöntemler:** initializeDatabase, ensureColumn ve mevcut run/get/all yardımcılarının sorumluluklarını ayır. Migration tekrar çalıştığında kayıt çoğaltma.
+**Veri örneği:** reading_progress için user_id=7, story_id=12 çifti ikinci kayıtta güncellenir. bookmarks aynı çift için tek kayıt tutar.
+**Kabul:** Boş ve eski örnek veritabanlarını ayrı geçici dosyalarda aç. Tablo ilişkilerini, rol başlangıç kayıtlarını ve önce/sonra satır sayılarını doğrula.
 
 ## İzlenebilirlik kaydı
 

@@ -6,7 +6,7 @@
 
 ## Referanslar ve bağlam
 
-[İlgili belge ve kod yollarını, mevcut davranışı yazın.]
+[İlgili modülü, docs/15-coding-standards.md, docs/10-ui-ux-guidelines.md ve ortak sözleşmeleri yazın. Bağımsız üretimde özgün kodu kaynak olarak kullanmayın.]
 
 ## Veri modelleri ve ilişkiler
 
@@ -14,7 +14,7 @@
 
 ## Ekranlar ve kullanıcı akışları
 
-[Rotaları, eylemleri, gezinmeyi ve ekran durumlarını tanımlayın.]
+[Her ekranın bileşen sırasını, ölçülerini, metinlerini, varsayılanlarını, eylemlerini, geri dönüşünü ve yükleme/boş/hata/başarı durumlarını tanımlayın.]
 
 ## İş kuralları
 

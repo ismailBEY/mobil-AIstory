@@ -12,6 +12,8 @@ docs/modules/story-learning.md, docs/03-database-design.md, docs/06-api-contract
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
+
 ## Veri modelleri ve ilişkiler
 
 stories kaydı id,user_id,level,topic,source_language,target_language,source_text,translated_text,structured_content,is_shared,created_at taşır. structured_content title ve sentences kaynak/hedef çiftlerini içerir. comprehension_questions id,story_id,prompt; seçenekler id,question_id,label taşır. reading_progress last_position,completed_at; quiz_attempts score,total_questions,completed_at; quiz_answers question_id,option_id; xp_transactions amount alanını tutar.
@@ -98,6 +100,17 @@ Form seçenekleri ve varsayılanlar eşleşir; üretim tek istekle başlar; okuy
 - Bekleme ekranı tek POST yapar. Geri dönülürse geç yanıt yönlendirme yapmaz. Başarıda id ile okuyucuyu aç. Kaynak 18 sp, çeviri 17 sp, 1.65 satır yüksekliği, arada ayırıcı. info yoksa kartı gizle.
 - GET progress sonrası ilk yerleşim tamamlandığında last_position değerini kaydırma sınırına kırpıp uygula. PUT {lastPosition,completed} başarılı olmadan quiz açma. Sorular GET ile yüklenir, beş yanıt POST answers dizisinde gider. Sonuç score,total,percent,xpEarned alanlarından gösterilir.
 - Canlı kabulde ayrı test hesabıyla üretim, iki dil, cümle sayısı, beş soru, quiz sonucu ve yeniden açılan konumu kontrol et. Model yavaşsa süreyi kaydet. Örnek yanıtla geçen testi canlı başarı sayma.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** learning_screens.dart içinde StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen. Sunucu üretimi ollamaStoryService.js içinde yürür.
+**Yöntemler:** generateStory, loadStory, loadReadingProgress, saveReadingProgress, submitQuiz. Bekleme ekranı bir kez POST yapar. Ekran kapandıysa geç yanıt yönlendirme yapmaz.
+**Görünüm:** Formda seviye, konu, kaynak ve hedef dil, Hikâye oluştur sırası. A1/English/Turkish varsayılan. Okuyucuda başlık, seviye ve dil çipleri, 18 sp kaynak, ayırıcı, 17 sp çeviri, bilgi kartı ve eylemler sıralanır. Quizde beş ayrı soru kartı, her birinde dört tek seçim bulunur.
+**Veri:** POST /stories/generate level, topic, sourceLanguage, targetLanguage alır. structured_content title, sentences, quiz ve info içerir. 12–15 source/target çifti, 5 farklı soru, 4 farklı seçenek ve tek doğru cevap, summary ve üç keyPoints beklenir.
+**Akış:** GET progress sonrası last_position yerleşim bitince uygulanır. PUT progress lastPosition/completed gönderir. Quiz açılmadan completed=true kaydedilir. POST quiz-attempts answers dizisini alır. Sonuç score, total, percent, xpEarned gösterir.
+**Kabul:** Boş konu, aynı dil, eksik cevap, başarısız üretim, eski kayıtta bilgi eksikliği ve yeniden açılan okuyucuyu ayrı doğrula. Canlı model süresini ve doğrulama sonucunu kaydet.
 
 ## İzlenebilirlik kaydı
 

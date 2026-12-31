@@ -6,7 +6,7 @@ Paylaşılan hikâyeleri, yorumları, yorum gizleme işlemini ve XP lider tablos
 
 ## Referanslar ve bağlam
 
-docs/modules/community-discovery.md, lib/src/screens/learning_screens.dart, docs/06-api-contracts.md, server/server.js. Görev promptu ilgili numaralı dosyadadır.
+Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inventory.md ve API sözleşmesi docs/06-api-contracts.md içindedir. İlgili görev promptunu, docs/10-ui-ux-guidelines.md ve docs/15-coding-standards.md belgelerini kullan. Bağımsız üretimde docs/13-independent-reproduction.md kurallarını uygula.
 
 ## Veri modelleri ve ilişkiler
 
@@ -79,6 +79,16 @@ Bu modülün ekran, veri ve işlem kabul koşulları [görev 13](../prompts/13-c
 ## Bağımsız üretim
 
 Ortak görünüm, kaynak sınırı ve doğrulama kuralları için [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) uygula. Eşleşen görev promptundaki kabul koşullarını modülün davranışlarıyla birlikte kullan.
+
+## Modüle özgü uygulama sözleşmesi
+
+Bu modülün görevi [görev promptu](../prompts/13-community-discovery.md) ile yürütülür. [Kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) ortaktır.
+
+**Sorumluluk:** ExploreScreen, CommunityStoryScreen ve LeaderboardScreen learning_screens.dart içinde.
+**Yöntemler:** loadExplore, loadComments, submitComment, moderateComment, loadLeaderboard. Doğrudan ayrıntıda id ile yükle.
+**Görünüm:** Keşfet başlığında kupa düğmesi, kartta konu, iki satır kaynak, seviye ve yazar. Ayrıntıda kaynak, ayırıcı, çeviri, Yorumlar ve yorum satırları. Lider tablosu sıra, ad ve XP gösterir.
+**Veri:** GET /stories/explore, GET/POST /stories/:id/comments, PATCH /comments/:id/moderation {status:hidden}, GET /leaderboard.
+**Kabul:** learner/admin 1–2000 karakter yorum gönderir. Başarıda taslağı temizle, hata halinde koru. editor/admin gizleme sonrası listeyi yeniler. viewer yorum alanı görmez.
 
 ## İzlenebilirlik kaydı
 

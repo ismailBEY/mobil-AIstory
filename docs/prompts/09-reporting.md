@@ -6,9 +6,11 @@
 
 ## Referanslar ve bağlam
 
-docs/modules/reporting.md, docs/06-api-contracts.md,  Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/reporting.md, docs/06-api-contracts.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
+
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
@@ -90,6 +92,16 @@ Etiket sayımın gerçek anlamını açıklar; haftalık değerler ve son 10 tes
 - /activity açıldığında /user/report ve /user/quiz-attempts yüklenir. İkisi de başarılıysa özet ve son 10 deneme gösterilir. Birisi başarısızsa yeniden deneme sun.
 - storiesThisWeek son 7 günde oluşturulan hikâyeleri sayar, etiket Bu hafta oluşturulan hikâye olur. quizzesThisWeek tamamlanan testleri sayar. XP ve seri sunucu değeridir.
 - Deneme satırı konu, dd.MM.yyyy tarih ve score/total_questions gösterir. Boş geçmişte özet görünür kalır. Oluşturulmuş fakat okunmamış hikâye ile sayım anlamını test et.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** ActivityReportScreen account_screens.dart içinde rapor ve son testleri birleştirir.
+**Yöntemler:** loadReport, formatLocalDate. GET /user/report ve GET /user/quiz-attempts yanıtlarını birlikte bekle.
+**Görünüm:** Özet kartı Bu hafta oluşturulan hikâye, Tamamlanan test, Toplam XP, Günlük seri sırasındadır. Altında Son testler, konu, tarih ve doğru/toplam bulunur. En çok 10 satır.
+**Veri:** storiesThisWeek son 7 günde oluşturulan hikâyeler, quizzesThisWeek tamamlanan testlerdir. xp ve streak sunucudan alınır.
+**Kabul:** Okuma konumu değişince oluşturma sayısı değişmez. Boş geçmişte özet kalır. İsteklerden biri başarısızsa tekrar dene göster.
 
 ## İzlenebilirlik kaydı
 

@@ -6,9 +6,11 @@ Yerel Android çalıştırma, Docker backend ve yayın hazırlığını belgele.
 
 ## Referanslar ve bağlam
 
-docs/02-technical-architecture.md, docs/08-test-plan.md, README.md, android/. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/02-technical-architecture.md, docs/08-test-plan.md, README.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
+
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
@@ -82,6 +84,15 @@ Yerel çalıştırma adımları tekrar uygulanabilir; derleme sonucu ve platform
 - Debug Android emülatöründe yerel API ile giriş ve hikâye akışını doğrula. Release APK derlemesi ile cihazda çalıştırmayı ayrı kaydet.
 - Uzak ortam adresi yoksa HTTPS kontrolünü bekliyor olarak yaz. iOS derlemesi macOS gerektirir. Web ve Android için API adresini ayrı yapılandır.
 - Docker sağlık yanıtı yalnız servisin açıldığını gösterir. Model erişimi ve hikâye üretimini ayrıca doğrula. Geçici test verisi kullan. Çalıştırılan komut ve ortamı rapora ekle.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** README, Android derleme ayarları, Docker dosyaları ve çalışma ortamı belgeleri.
+**Akış:** Yerel emülatörde API_BASE_URL ile API adresi seçilir. Android debug derlemesi ve cihaz açılışı ayrı doğrulanır. Uzak ortam adresi yapılandırılabilir kalır.
+**Görünüm:** Küçük ekranda alt menü ve klavye davranışını kontrol et. Dağıtım sırasında kullanıcı ekranı ekleme.
+**Kabul:** Derleme çıktısını, hedef platformu ve ortamı kaydet. Uzak ortam veya iOS testi yapılmadıysa bekliyor yaz. Yayın veya dış gönderim başlatma.
 
 ## İzlenebilirlik kaydı
 

@@ -6,9 +6,11 @@ Uygulama içi öğrenme bildirimlerini listele ve okundu işaretle. Cihaz push b
 
 ## Referanslar ve bağlam
 
-docs/modules/notification.md, docs/06-api-contracts.md,  Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/notification.md, docs/06-api-contracts.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
+
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
@@ -83,6 +85,16 @@ Mesaj seçimi ve simgeler doğru; okundu durumu başarılı yanıttan sonra değ
 - payload_json nesne, JSON metni, null veya bozuk metin olabilir. message dolu metinse göster. Yoksa story_generated için Yeni hikâyen hazır., quiz_completed için Anlama testi tamamlandı., diğerleri için genel öğrenme mesajı göster.
 - created_at tarihini dd.MM.yyyy biçimlendir. read_at null iken aktif zil ve Okundu düğmesi görünür. PATCH sonrası listeyi yeniden oku. Hata halinde düğme kalır.
 - Nesne ve metin örnekleriyle widget testi yap. Gerçek API testinde işlemden sonra ekranı kapatıp aç ve okundu durumunu yeniden doğrula.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** NotificationsScreen account_screens.dart içinde liste ve okundu durumunu yönetir.
+**Yöntemler:** loadNotifications, markNotificationRead ve parseNotificationMessage.
+**Görünüm:** Bildirimler başlığında zil, mesaj, dd.MM.yyyy tarih ve yalnız okunmamış satırda Okundu düğmesi. Boşta Yeni bildirimin yok.
+**Veri:** GET /user/notifications. payload_json nesne veya JSON metni olabilir. message yoksa type üzerinden story_generated, quiz_completed veya genel mesaj seç. PATCH /user/notifications/:id/read sonrası listeyi yenile.
+**Kabul:** Bozuk JSON listeyi bozmaz. Başarısız PATCH düğmeyi kaldırmaz. Başarı sonrası yeniden açılışta satır okunmuş görünür.
 
 ## İzlenebilirlik kaydı
 

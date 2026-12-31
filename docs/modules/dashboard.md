@@ -6,7 +6,7 @@ Oturum sahibine kişiselleştirilmiş başlangıç ekranı ve ana özelliklere k
 
 ## Referanslar ve bağlam
 
-docs/modules/dashboard.md, lib/src/screens/learning_screens.dart, lib/src/home/home_shell.dart, lib/src/app_router.dart. Görev promptu ilgili numaralı dosyadadır.
+Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inventory.md ve API sözleşmesi docs/06-api-contracts.md içindedir. İlgili görev promptunu, docs/10-ui-ux-guidelines.md ve docs/15-coding-standards.md belgelerini kullan. Bağımsız üretimde docs/13-independent-reproduction.md kurallarını uygula.
 
 ## Veri modelleri ve ilişkiler
 
@@ -78,6 +78,16 @@ Bu modülün ekran, veri ve işlem kabul koşulları [görev 06](../prompts/06-d
 ## Bağımsız üretim
 
 Ortak görünüm, kaynak sınırı ve doğrulama kuralları için [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) uygula. Eşleşen görev promptundaki kabul koşullarını modülün davranışlarıyla birlikte kullan.
+
+## Modüle özgü uygulama sözleşmesi
+
+Bu modülün görevi [görev promptu](../prompts/06-dashboard.md) ile yürütülür. [Kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) ortaktır.
+
+**Sorumluluk:** DashboardScreen kullanıcı özetini oturum durumundan alır. Kartlar yalnız navigasyon başlatır.
+**Yöntemler:** build ve _buildQuickActionCard. Kullanıcı verisi yenilendiğinde görünüm yeniden çizilir.
+**Görünüm:** English Stories başlığı, 20 dp boşluk, Merhaba, {username} 👋, açıklama, açık yeşil ilerleme kartı. Kartta 34 dp ateş, XP ve günlük seri, sağda kalın seviye.
+**Akış:** learner/admin için Yeni hikâye üret, Kitaplığım, Topluluğu keşfet, Etkinlik raporu, Lider tablosu sırası. viewer/editor yalnız Keşif ve Lider tablosu kartlarını görür. Hedefler sırasıyla /stories/generate, /library, /explore, /activity, /leaderboard.
+**Kabul:** Eksik ad Öğrenci, XP/seri 0, seviye A1 olur. Her kartın hedefini ve geri dönüşünü doğrula.
 
 ## İzlenebilirlik kaydı
 

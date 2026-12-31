@@ -6,9 +6,11 @@ Paylaşılan hikâyeleri, yorumları, yorum gizleme işlemini ve XP lider tablos
 
 ## Referanslar ve bağlam
 
-docs/modules/community-discovery.md, docs/06-api-contracts.md,  Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/community-discovery.md, docs/06-api-contracts.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
+
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
@@ -90,6 +92,16 @@ Keşif, yorum, moderasyon ve sıralama tanımlanan görünümü izler; başarıs
 - Yorum alanı learner/admin için 1–2000 karakterdir. Başarıda taslağı temizle ve yorumları yeniden yükle. Hata halinde taslağı koru. viewer/editor için yorum alanını gösterme.
 - editor/admin görünür yorumda gizleme işlemi görür. PATCH moderation {status:"hidden"} sonrası listeyi yenile. Başarısızlıkta eski satırı koru. Lider tablosunda sunucunun rank,username,xp değerlerini sırayla göster.
 - Kabulde ayrı test hesaplarıyla paylaşılmış hikâye, yorum oluşturma ve moderasyonu doğrula. Ekranın açılması işlemin tamamlandığını göstermez.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** ExploreScreen, CommunityStoryScreen ve LeaderboardScreen learning_screens.dart içinde.
+**Yöntemler:** loadExplore, loadComments, submitComment, moderateComment, loadLeaderboard. Doğrudan ayrıntıda id ile yükle.
+**Görünüm:** Keşfet başlığında kupa düğmesi, kartta konu, iki satır kaynak, seviye ve yazar. Ayrıntıda kaynak, ayırıcı, çeviri, Yorumlar ve yorum satırları. Lider tablosu sıra, ad ve XP gösterir.
+**Veri:** GET /stories/explore, GET/POST /stories/:id/comments, PATCH /comments/:id/moderation {status:hidden}, GET /leaderboard.
+**Kabul:** learner/admin 1–2000 karakter yorum gönderir. Başarıda taslağı temizle, hata halinde koru. editor/admin gizleme sonrası listeyi yeniler. viewer yorum alanı görmez.
 
 ## İzlenebilirlik kaydı
 

@@ -6,7 +6,7 @@ Yönetici için kullanıcı arama ve rol atama ekranlarını oluştur. Rol katal
 
 ## Referanslar ve bağlam
 
-docs/modules/role-management.md, docs/05-authentication-authorization.md, lib/src/screens/admin_screens.dart, server/server.js. Görev promptu ilgili numaralı dosyadadır.
+Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inventory.md ve API sözleşmesi docs/06-api-contracts.md içindedir. İlgili görev promptunu, docs/10-ui-ux-guidelines.md ve docs/15-coding-standards.md belgelerini kullan. Bağımsız üretimde docs/13-independent-reproduction.md kurallarını uygula.
 
 ## Veri modelleri ve ilişkiler
 
@@ -78,6 +78,16 @@ Bu modülün ekran, veri ve işlem kabul koşulları [görev 05](../prompts/05-r
 ## Bağımsız üretim
 
 Ortak görünüm, kaynak sınırı ve doğrulama kuralları için [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) uygula. Eşleşen görev promptundaki kabul koşullarını modülün davranışlarıyla birlikte kullan.
+
+## Modüle özgü uygulama sözleşmesi
+
+Bu modülün görevi [görev promptu](../prompts/05-role-management.md) ile yürütülür. [Kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) ortaktır.
+
+**Sorumluluk:** admin_screens.dart içinde AdminUsersScreen ve AdminUserRolesScreen. Kullanıcı listesi ve rol seçimi ayrı durum tutar.
+**Yöntemler:** loadUsers, loadRoles, loadTargetUser, saveRoles. Arama Enter veya ileri düğmesiyle uygulanır. Rol ekranında extra yoksa sayfalı listeden id eşleşmesini bul.
+**Görünüm:** Arama alanı ve ileri düğmesi üstte. Satırda avatar, ad, e-posta, roller ve ok. Rol kartında CheckboxListTile, ad, açıklama ve izinler bulunur.
+**Akış:** GET /admin/roles ve /admin/users sonrası mevcut rolleri seç. Kaydet tüm roleCodes dizisini PUT /admin/users/:id/roles yoluna gönderir. Boş seçim gönderilmez.
+**Kabul:** Doğrudan id açılışı, değişiklik sonrası yeniden yükleme ve başarısız kayıtta seçimin korunması doğrulanır.
 
 ## İzlenebilirlik kaydı
 

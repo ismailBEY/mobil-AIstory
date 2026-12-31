@@ -10,6 +10,8 @@ docs/modules/dashboard.md. Başlamadan önce belirtilen kaynakları oku. İlgili
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
+
 ## Veri modelleri ve ilişkiler
 
 Oturum kullanıcı haritasından username, xp, streak, preferred_level, roles oku. Eksik ad için Öğrenci, XP ve seri için 0, seviye için A1 göster.
@@ -88,6 +90,16 @@ Kart sırası, metinler, varsayılanlar ve rol görünürlüğü eşleşir; tüm
 - 20 dp gövde boşluğunda karşılama, açıklama, açık yeşil ilerleme kartı ve kısa yollar sıralanır. Kartta 20 dp iç boşluk, 34 dp ateş simgesi, 14 dp ara, ortada XP ve seri, sağda kalın seviye yer alır.
 - learner/admin kart sırası üretim, kitaplık, keşif, rapor, lider tablosudur. viewer/editor yalnız keşif ve lider kartlarını görür. Her kartta solda ikon, ortada başlık ve açıklama, sağda ok bulunur.
 - Kart hedefini açıp geri dön. Eksik kullanıcı adı Öğrenci, XP ve seri 0, seviye A1 olur. Üretim veya quiz sonrası güncel kullanıcı verisini yeniden yükle.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** DashboardScreen kullanıcı özetini oturum durumundan alır. Kartlar yalnız navigasyon başlatır.
+**Yöntemler:** build ve _buildQuickActionCard. Kullanıcı verisi yenilendiğinde görünüm yeniden çizilir.
+**Görünüm:** English Stories başlığı, 20 dp boşluk, Merhaba, {username} 👋, açıklama, açık yeşil ilerleme kartı. Kartta 34 dp ateş, XP ve günlük seri, sağda kalın seviye.
+**Akış:** learner/admin için Yeni hikâye üret, Kitaplığım, Topluluğu keşfet, Etkinlik raporu, Lider tablosu sırası. viewer/editor yalnız Keşif ve Lider tablosu kartlarını görür. Hedefler sırasıyla /stories/generate, /library, /explore, /activity, /leaderboard.
+**Kabul:** Eksik ad Öğrenci, XP/seri 0, seviye A1 olur. Her kartın hedefini ve geri dönüşünü doğrula.
 
 ## İzlenebilirlik kaydı
 

@@ -6,9 +6,11 @@ Flutter ve backend için tekrarlanabilir doğrulama senaryoları oluştur. Mevcu
 
 ## Referanslar ve bağlam
 
-docs/08-test-plan.md, docs/04-screen-inventory.md, docs/06-api-contracts.md, test/,  Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/08-test-plan.md, docs/04-screen-inventory.md, docs/06-api-contracts.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
+
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
 
 ## Veri modelleri ve ilişkiler
 
@@ -98,6 +100,15 @@ Boş kayıt → alan hatası. Geçerli giriş → dashboard. Üretim hatası →
 - Android testinde kayıt → giriş → ana sayfa → üretim → okuyucu → quiz → sonuç akışını ayrı senaryo olarak çalıştır. Gerçek model yoksa üretim testini bekliyor işaretle. Zaman aşımını başarı sayma.
 - Filtrede cat + A2 yalnız iki koşulu sağlayan kaydı gösterir. Metni değiştir, filtreyi temizle, boş sonucu kontrol et. Bildirim, profil, rol, paylaşım ve moderasyon işlemlerinde yeniden açıp kalıcılığı doğrula.
 - Görsel karşılaştırmada aynı cihaz, çözünürlük, tema, yazı ölçeği ve veri kullan. Her ekran için özgün ve yeni görüntü ile fark listesini kaydet. Çalıştırılmayan senaryolara geçti yazma.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** test/ widget ve birim testleri, server testleri ve cihaz kabul senaryoları ayrı tutulur.
+**Yöntemler:** Test adları başlangıç durumunu, eylemi ve beklenen sonucu belirtir. Örnek API ile gerçek API sonuçlarını ayrı kaydet.
+**Senaryolar:** cat + A2 filtre, boş sonuç, kayıt doğrulama, oturum yeniden açılışı, profil değişikliği, rol kaydı, bildirim okundu, paylaşım ve yorum moderasyonu.
+**Kabul:** flutter analyze, flutter test ve backend test sonuçlarını kaydet. Cihazda üretim → okuyucu → quiz akışını ayrıca çalıştır. Her başarısız veya çalıştırılmayan kontrolü açık yaz.
 
 ## İzlenebilirlik kaydı
 

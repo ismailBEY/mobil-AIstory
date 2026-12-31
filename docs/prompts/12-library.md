@@ -10,6 +10,8 @@ docs/modules/library.md, docs/03-database-design.md, docs/06-api-contracts.md. B
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
+
 ## Veri modelleri ve ilişkiler
 
 stories id,user_id,topic,level,source_text,translated_text,is_shared,created_at alanlarını taşır. is_shared SQLite 0/1 veya boolean olarak okunabilir. bookmarks kullanıcı-hikâye ilişkisi, story_shares paylaşım geçmişidir. Liste için başlık topic, iki satır kaynak önizleme, seviye ve tarih kullanılır.
@@ -89,6 +91,16 @@ Liste, arama ve ayrıntı aynı kayıtları gösterir; paylaşım ve silme yaln�
 - /library ve /library/search GET /stories yanıtını kullanır. Kartta konu tek satır, kaynak önizleme iki satır, seviye ve tarih alt satırda görünür.
 - Arama konu alanında trim ve büyük/küçük harf duyarsız çalışır. Seviye Tümü veya A1–C1 olur. Her iki değer değişince liste yeniden çizilir. cat + A2 yalnız iki koşulu sağlayan kayıtları gösterir.
 - Boş kitaplık ile eşleşmeyen filtreyi ayrı göster. Geri dönüp yenileyince filtreyi koru. Ayrıntıda okuma, paylaşımı aç/kapat ve silme onayı bulunur. Vazgeç istek göndermez, başarılı işlemde listeyi yeniden yükle.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** LibraryScreen, LibrarySearchScreen, StoryDetailScreen learning_screens.dart içinde. Liste ve ayrıntı aynı kaydı gösterir.
+**Yöntemler:** loadStories, applyStoryFilters, loadStory, shareStory, deleteStory. Filtre ekranında metin ve seviye değişince görünür listeyi yeniden hesapla.
+**Görünüm:** Kartta tek satır konu, iki satır kaynak, seviye ve tarih. Ayrıntıda başlık, dört satır önizleme, Hikâyeyi oku, paylaşım ve silme düğmeleri.
+**Veri:** GET /stories, GET /stories/:id, PATCH /stories/:id/share {isShared:boolean}, DELETE /stories/:id.
+**Kabul:** cat + A2 yalnız eşleşenleri gösterir. Boş liste ve eşleşmeme ayrıdır. Vazgeç silme isteği göndermez. Başarılı işlemden sonra listeyi yenile.
 
 ## İzlenebilirlik kaydı
 

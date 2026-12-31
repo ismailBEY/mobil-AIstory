@@ -13,3 +13,7 @@
 ## Ekran doğrulama listesi
 
 21 rota [`04-screen-inventory.md`](04-screen-inventory.md) içinde listelenmiştir. Üretim formu, reader, quiz, kütüphane, topluluk, profil ve rol ekranları gerçek API'ye bağlıdır. Hata/boş/yükleniyor durumları `lib/src/screens/shared.dart` bileşenleriyle sunulur.
+
+## Modül bazında görünüm
+
+Her modülün ekran sırası ve etkileşimleri ilgili docs/modules/ belgesinde, uygulama adımları eşleşen docs/prompts/ dosyasındadır. Ölçüler dp, yazı boyutları sp olarak belirtilir. Uzun metinlerde sarılma, klavye ve büyük yazı ölçeği kontrol edilir. Görsel karşılaştırmada aynı cihaz ve veri kullanılır.

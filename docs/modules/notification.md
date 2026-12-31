@@ -6,7 +6,7 @@ Uygulama içi öğrenme bildirimlerini listele ve okundu işaretle. Cihaz push b
 
 ## Referanslar ve bağlam
 
-docs/modules/notification.md, lib/src/screens/account_screens.dart, docs/06-api-contracts.md, server/server.js. Görev promptu ilgili numaralı dosyadadır.
+Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inventory.md ve API sözleşmesi docs/06-api-contracts.md içindedir. İlgili görev promptunu, docs/10-ui-ux-guidelines.md ve docs/15-coding-standards.md belgelerini kullan. Bağımsız üretimde docs/13-independent-reproduction.md kurallarını uygula.
 
 ## Veri modelleri ve ilişkiler
 
@@ -73,6 +73,16 @@ Bu modülün ekran, veri ve işlem kabul koşulları [görev 08](../prompts/08-n
 ## Bağımsız üretim
 
 Ortak görünüm, kaynak sınırı ve doğrulama kuralları için [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) uygula. Eşleşen görev promptundaki kabul koşullarını modülün davranışlarıyla birlikte kullan.
+
+## Modüle özgü uygulama sözleşmesi
+
+Bu modülün görevi [görev promptu](../prompts/08-notification.md) ile yürütülür. [Kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) ortaktır.
+
+**Sorumluluk:** NotificationsScreen account_screens.dart içinde liste ve okundu durumunu yönetir.
+**Yöntemler:** loadNotifications, markNotificationRead ve parseNotificationMessage.
+**Görünüm:** Bildirimler başlığında zil, mesaj, dd.MM.yyyy tarih ve yalnız okunmamış satırda Okundu düğmesi. Boşta Yeni bildirimin yok.
+**Veri:** GET /user/notifications. payload_json nesne veya JSON metni olabilir. message yoksa type üzerinden story_generated, quiz_completed veya genel mesaj seç. PATCH /user/notifications/:id/read sonrası listeyi yenile.
+**Kabul:** Bozuk JSON listeyi bozmaz. Başarısız PATCH düğmeyi kaldırmaz. Başarı sonrası yeniden açılışta satır okunmuş görünür.
 
 ## İzlenebilirlik kaydı
 

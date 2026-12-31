@@ -10,6 +10,8 @@ docs/01-project-overview.md, docs/02-technical-architecture.md, docs/04-screen-i
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
+
 ## Veri modelleri ve ilişkiler
 
 Mobil oturum durumu loading/signedOut/signedIn, kullanıcı haritası id, username, roles, xp, streak ve preferred_level alanlarını taşır. Hikâye kimliği rotalarda metin, API kayıtlarında sayısaldır. API yanıtlarını ortak asMap/asMapList yardımcılarıyla dönüştür.
@@ -82,6 +84,15 @@ Tema renkleri ve menü sırası tanıma uyar; giriş yönlendirmesi ve rol bazl�
 - /splash yüklenirken özel ekran gösterme. Oturum yoksa /login, varsa /dashboard aç. learner/admin için beş sekme, viewer/editor için Ana Sayfa, Keşfet, Profil göster.
 - /library/search ve /library/12 açıldığında Kitaplık seçili kalır. Alt sayfa geri düğmesi önceki listeye döner. Sekmeler arası geçişte seçili hedefi gerçek rotadan türet.
 - Android emülatörü için 10.0.2.2, web için localhost kullan; API_BASE_URL ile değiştirilebilir. Ekran envanterindeki 21 rotayı parametreleriyle ayrı açılış senaryolarına bağla.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** main.dart → ProviderScope → EnglishStoriesApp → appRouterProvider. Tema app.dart içinde, sekme HomeShell içinde, ortak çerçeve ScreenFrame içinde kalır.
+**Yöntemler:** build, buildRouter ve seçili sekmeyi yol ön ekiyle belirleyen yardımcı kullan. Oturum değişince yönlendirme yeniden değerlendirilir.
+**Görünüm:** Material 3, #F7F7F2 zemin, #236B4A vurgu, 900 dp azami gövde. Alt menü Ana Sayfa, Hikâye Üret, Kitaplık, Keşfet, Profil sırasındadır. viewer/editor için Ana Sayfa, Keşfet, Profil kalır.
+**Kabul:** /library/12 ve /explore/12 ilgili sekmeyi seçer. /splash yüklenirken bekler; oturumsuz /login açılır. Bilinmeyen rota anlaşılır hata gösterir.
 
 ## İzlenebilirlik kaydı
 

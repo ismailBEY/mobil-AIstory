@@ -6,7 +6,7 @@ Kayıt, giriş, oturumu geri yükleme ve çıkış akışlarını oluştur. Baş
 
 ## Referanslar ve bağlam
 
-docs/05-authentication-authorization.md, docs/modules/authentication.md, lib/src/auth/, lib/src/core/api_client.dart, lib/src/app_router.dart, server/server.js. Görev promptu ilgili numaralı dosyadadır.
+Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inventory.md ve API sözleşmesi docs/06-api-contracts.md içindedir. İlgili görev promptunu, docs/10-ui-ux-guidelines.md ve docs/15-coding-standards.md belgelerini kullan. Bağımsız üretimde docs/13-independent-reproduction.md kurallarını uygula.
 
 ## Veri modelleri ve ilişkiler
 
@@ -80,6 +80,16 @@ Bu modülün ekran, veri ve işlem kabul koşulları [görev 03](../prompts/03-a
 ## Bağımsız üretim
 
 Ortak görünüm, kaynak sınırı ve doğrulama kuralları için [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) uygula. Eşleşen görev promptundaki kabul koşullarını modülün davranışlarıyla birlikte kullan.
+
+## Modüle özgü uygulama sözleşmesi
+
+Bu modülün görevi [görev promptu](../prompts/03-authentication.md) ile yürütülür. [Kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) ortaktır.
+
+**Sorumluluk:** auth_repository.dart istek ve yerel oturum işlemlerini, auth_controller.dart durumu, login_screen.dart formu yönetir.
+**Yöntemler:** restoreSession, login, register, logout ve özel _submitForm adlarını kullan veya mevcut eşdeğerlerini koru. Durum loading/signedOut/signedIn olarak ayrılır.
+**Görünüm:** 440 dp azami form, tam genişlikte 68 dp kitap şeridi, 34 dp ortalı ikon, 22 dp köşe. Başlık 34 sp, 1.08 satır yüksekliği, -1.1 harf aralığı. Giriş açıklaması 15 sp, 1.45 satır yüksekliği ve blueGrey 600. Alanlar 14 dp aralıklı, düğme 54 dp.
+**Akış:** Kayıtta kullanıcı adı, e-posta, şifre; girişte kullanıcı adı veya e-posta ve şifre. Başarılı kayıt /login açar. Yeniden açılışta /auth/me sonucu beklenir. Bağlantı hatasında yeniden deneme sun. Çıkışta /login açılır.
+**Kabul:** Boş form, yinelenen e-posta, başarılı giriş ve uygulama yeniden açılışını ayrı doğrula.
 
 ## İzlenebilirlik kaydı
 

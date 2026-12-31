@@ -91,3 +91,8 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 - 31 Aralık denemesinde Android derleme ve kayıt/giriş geçti. Filtre, ayarlar, okuyucu ve bildirim örnek veri testleri geçti. Canlı üretim testi zaman aşımına uğradı. Giriş görsellerinde fark görüldü.
 - 13 prompt ve 9 modül bağımsız üretim sözleşmesine bağlandı. Kaynak sınırı, ekran ölçüleri, canlı üretim ve doğrulama ayrımları açıklandı.
 - Bu değişiklik sonrası yeni üretim veya cihaz testi çalıştırılmadı. Önceki sonuçlar yeni promptların başarı kanıtı değildir.
+
+## Kod standardı ve modül sözleşmeleri
+
+- docs/15-coding-standards.md eklendi. 13 görev promptu, 9 modül ve prompt şablonu yöntem adları, dosya sorumlulukları, görünüm ve kabul senaryolarıyla güncellendi.
+- Belge değişikliğidir. Yeni üretim ve cihaz testi bu aşamada çalıştırılmadı.

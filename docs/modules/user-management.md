@@ -6,7 +6,7 @@ Profil, profil düzenleme ve öğrenme tercihleri ekranlarını oluştur. Oturum
 
 ## Referanslar ve bağlam
 
-docs/modules/user-management.md, docs/04-screen-inventory.md, lib/src/screens/account_screens.dart, lib/src/auth/auth_controller.dart. Görev promptu ilgili numaralı dosyadadır.
+Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inventory.md ve API sözleşmesi docs/06-api-contracts.md içindedir. İlgili görev promptunu, docs/10-ui-ux-guidelines.md ve docs/15-coding-standards.md belgelerini kullan. Bağımsız üretimde docs/13-independent-reproduction.md kurallarını uygula.
 
 ## Veri modelleri ve ilişkiler
 
@@ -78,6 +78,16 @@ Bu modülün ekran, veri ve işlem kabul koşulları [görev 04](../prompts/04-u
 ## Bağımsız üretim
 
 Ortak görünüm, kaynak sınırı ve doğrulama kuralları için [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) uygula. Eşleşen görev promptundaki kabul koşullarını modülün davranışlarıyla birlikte kullan.
+
+## Modüle özgü uygulama sözleşmesi
+
+Bu modülün görevi [görev promptu](../prompts/04-user-management.md) ile yürütülür. [Kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) ortaktır.
+
+**Sorumluluk:** account_screens.dart içinde ProfileScreen, EditProfileScreen, SettingsScreen. Oturum bilgisi authControllerProvider üzerinden izlenir.
+**Yöntemler:** loadSettings, saveSettings, saveProfile ve reloadSession işlemlerini ayır. Başarılı profil kaydından sonra güncel kullanıcıyı yükle.
+**Görünüm:** Profilde ortalı 36 dp avatar, ad ve e-posta, XP/seviye/seri/rol kartı, bağlantı kartları ve çıkış düğmesi. Ayarlarda seviye, ana dil, tema ve bildirim anahtarı sıralanır.
+**Veri:** GET settings snake_case alanlarını kontrollere aktar. PATCH preferredLevel, nativeLanguage, theme, notificationsEnabled gönder. Profil PATCH username alır.
+**Kabul:** B1 ve dark kaydet, ekranı yeniden aç ve seçimi doğrula. Hata halinde taslak kalır. Tema tercihini kaydetmek tek başına temanın uygulandığı anlamına gelmez.
 
 ## İzlenebilirlik kaydı
 

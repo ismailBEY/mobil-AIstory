@@ -6,7 +6,7 @@ Kişisel hikâyeleri listele, konu ve seviye ile ara, ayrıntı aç, paylaşım�
 
 ## Referanslar ve bağlam
 
-docs/modules/library.md, lib/src/screens/learning_screens.dart, docs/03-database-design.md, docs/06-api-contracts.md. Görev promptu ilgili numaralı dosyadadır.
+Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inventory.md ve API sözleşmesi docs/06-api-contracts.md içindedir. İlgili görev promptunu, docs/10-ui-ux-guidelines.md ve docs/15-coding-standards.md belgelerini kullan. Bağımsız üretimde docs/13-independent-reproduction.md kurallarını uygula.
 
 ## Veri modelleri ve ilişkiler
 
@@ -79,6 +79,16 @@ Bu modülün ekran, veri ve işlem kabul koşulları [görev 12](../prompts/12-l
 ## Bağımsız üretim
 
 Ortak görünüm, kaynak sınırı ve doğrulama kuralları için [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) uygula. Eşleşen görev promptundaki kabul koşullarını modülün davranışlarıyla birlikte kullan.
+
+## Modüle özgü uygulama sözleşmesi
+
+Bu modülün görevi [görev promptu](../prompts/12-library.md) ile yürütülür. [Kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) ortaktır.
+
+**Sorumluluk:** LibraryScreen, LibrarySearchScreen, StoryDetailScreen learning_screens.dart içinde. Liste ve ayrıntı aynı kaydı gösterir.
+**Yöntemler:** loadStories, applyStoryFilters, loadStory, shareStory, deleteStory. Filtre ekranında metin ve seviye değişince görünür listeyi yeniden hesapla.
+**Görünüm:** Kartta tek satır konu, iki satır kaynak, seviye ve tarih. Ayrıntıda başlık, dört satır önizleme, Hikâyeyi oku, paylaşım ve silme düğmeleri.
+**Veri:** GET /stories, GET /stories/:id, PATCH /stories/:id/share {isShared:boolean}, DELETE /stories/:id.
+**Kabul:** cat + A2 yalnız eşleşenleri gösterir. Boş liste ve eşleşmeme ayrıdır. Vazgeç silme isteği göndermez. Başarılı işlemden sonra listeyi yenile.
 
 ## İzlenebilirlik kaydı
 

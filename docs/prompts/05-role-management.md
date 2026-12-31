@@ -10,6 +10,8 @@ docs/modules/role-management.md, docs/05-authentication-authorization.md. Başla
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
+
 ## Veri modelleri ve ilişkiler
 
 Kullanıcı id,username,email,roles; rol code,name,description,permissions alanlarını taşır. Rol kodları admin,editor,learner,viewer. user_roles çoktan çoğa ilişkiyi temsil eder. Seçim kümesi tekrar eden rol kodu içermez.
@@ -88,6 +90,16 @@ Arama, seçim ve kayıt akışı çalışır; rol açıklamaları görünür; ba
 - /admin/users/12/roles açılışında önceki ekran verisi yoksa mevcut sayfalı kullanıcı listesinden id=12 kaydını bul. Son sayfaya kadar ilerle, bulunamazsa hata ve geri dönüş göster. Rol kataloğu yüklenmeden kaydetmeyi açma.
 - Katalogdaki code, name, description ve permissions alanlarını göster. Kullanıcı roles değerlerini seçili kümeye aktar. Checkbox değişimi istek göndermez. Kaydet tüm roleCodes dizisini gönderir.
 - Başarıda listeye dön ve önceki aramayı koruyarak yenile. Başarısızlıkta seçimleri koru. Ayrı test hesabıyla rol değişikliğini yeniden açarak doğrula.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** admin_screens.dart içinde AdminUsersScreen ve AdminUserRolesScreen. Kullanıcı listesi ve rol seçimi ayrı durum tutar.
+**Yöntemler:** loadUsers, loadRoles, loadTargetUser, saveRoles. Arama Enter veya ileri düğmesiyle uygulanır. Rol ekranında extra yoksa sayfalı listeden id eşleşmesini bul.
+**Görünüm:** Arama alanı ve ileri düğmesi üstte. Satırda avatar, ad, e-posta, roller ve ok. Rol kartında CheckboxListTile, ad, açıklama ve izinler bulunur.
+**Akış:** GET /admin/roles ve /admin/users sonrası mevcut rolleri seç. Kaydet tüm roleCodes dizisini PUT /admin/users/:id/roles yoluna gönderir. Boş seçim gönderilmez.
+**Kabul:** Doğrudan id açılışı, değişiklik sonrası yeniden yükleme ve başarısız kayıtta seçimin korunması doğrulanır.
 
 ## İzlenebilirlik kaydı
 

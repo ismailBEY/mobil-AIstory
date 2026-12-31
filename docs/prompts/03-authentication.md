@@ -10,6 +10,8 @@ docs/05-authentication-authorization.md, docs/modules/authentication.md. Başlam
 
 Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
+Kod standardı docs/15-coding-standards.md, görünüm docs/10-ui-ux-guidelines.md içindedir.
+
 ## Veri modelleri ve ilişkiler
 
 AuthState status loading/signedOut/signedIn, nullable user ve error taşır. Kullanıcı haritasında id, username, email, roles, xp ve streak bulunur. Oturum değeri mobil depoda auth_token anahtarıyla tutulur. Kayıt isteği username,email,password,nativeLanguage; giriş username,password alanlarını kullanır.
@@ -91,6 +93,16 @@ Kayıt ve giriş metinleri, alan sırası ve görünürlük düğmesi eşleşir;
 - Başlık iki satır İngilizceyi / hikâyelerle keşfet. şeklindedir. 34 sp, 800 ağırlık, 1.08 satır yüksekliği ve -1.1 harf aralığı kullan. İkon sonrası 28 dp, başlık sonrası 12 dp, açıklama sonrası 30 dp boşluk bırak. Açıklama 15 sp, 1.45 satır yüksekliği ve blueGrey 600 tonundadır.
 - Alanlar arasında 14 dp, düğmeden önce 22 dp, alttaki geçişten önce 12 dp bırak. Alan köşesi 16 dp, normal kenarlık #E8EBE6, düğme en az 54 dp. Kayıt ve giriş metinlerini ayrı uygula.
 - Başarılı kayıt girişe döner, parola temizlenir. Başarılı giriş kullanıcıyı ana sayfaya taşır. Yeniden açılışta oturum kontrolü tamamlanana kadar splash göster. Bağlantı hatasında yeniden deneme sun; geçersiz oturumda girişe dön. Çıkıştan sonra geri düğmesi özel ekranı açmaz.
+
+## Modüle özgü uygulama sözleşmesi
+
+[Ortak kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) uygulanır. Aşağıdaki yöntem adları yeni kod için önerilir. Eşdeğer mevcut yöntemleri koru.
+
+**Sorumluluk:** auth_repository.dart istek ve yerel oturum işlemlerini, auth_controller.dart durumu, login_screen.dart formu yönetir.
+**Yöntemler:** restoreSession, login, register, logout ve özel _submitForm adlarını kullan veya mevcut eşdeğerlerini koru. Durum loading/signedOut/signedIn olarak ayrılır.
+**Görünüm:** 440 dp azami form, tam genişlikte 68 dp kitap şeridi, 34 dp ortalı ikon, 22 dp köşe. Başlık 34 sp, 1.08 satır yüksekliği, -1.1 harf aralığı. Giriş açıklaması 15 sp, 1.45 satır yüksekliği ve blueGrey 600. Alanlar 14 dp aralıklı, düğme 54 dp.
+**Akış:** Kayıtta kullanıcı adı, e-posta, şifre; girişte kullanıcı adı veya e-posta ve şifre. Başarılı kayıt /login açar. Yeniden açılışta /auth/me sonucu beklenir. Bağlantı hatasında yeniden deneme sun. Çıkışta /login açılır.
+**Kabul:** Boş form, yinelenen e-posta, başarılı giriş ve uygulama yeniden açılışını ayrı doğrula.
 
 ## İzlenebilirlik kaydı
 
