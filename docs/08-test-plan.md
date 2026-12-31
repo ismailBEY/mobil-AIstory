@@ -134,3 +134,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Ollama yönergeleri doğal çeviri ve anlamlı seçenekler için güncellendi. Tekrarlanan cümleler ve bazı dolgu seçenekleri doğrulamada reddedilir.
 - Canlı llama3.1 denemesinde biçim geçse de Türkçe çeviride ve bazı sorularda anlam hataları görüldü. Ayrı çeviri turu yaklaşık 109 saniye sürdü ve hataları gidermediği için kaldırıldı.
 - Anlamsal doğruluk henüz otomatik olarak garanti edilmiyor. İçerik gözle kontrol edilmelidir.
+
+## Soru dayanağı denemesi
+
+- Geçici deneyde modelden her soru için kaynak cümle indeksi istendi. A2 canlı denemesinde 196,5 saniye ve bir doğrulama tekrarı görüldü. İndeksler geçerli olsa da bazı yanıtlar ilgili cümleyle uyuşmadı.
+- Deney zorunlu üretim koşuluna alınmadı. Soru ve çevirilerin anlamsal doğruluğu için insan değerlendirmesi veya ayrıca doğrulanmış bir yöntem gerekiyor.

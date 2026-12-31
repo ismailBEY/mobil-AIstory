@@ -135,3 +135,7 @@ Paylaşım, keşifte görünme, yorumun yeniden açılışta korunması, öğren
 ## İçerik kalitesi iyileştirmesi
 
 Çeviri ve soru yönergeleri güncellendi, tekrar ve dolgu seçeneği kontrolleri eklendi. Canlı denemede anlamsal hatalar sürdü. Ek çeviri turu yarar sağlamadığı için kaldırıldı. Son tek aşamalı sürümün testleri yerelde çalıştırıldı.
+
+## Soru dayanağı denemesi
+
+Kaynak cümle indeksi denendi. Canlı örnekte anlam uyuşmazlıkları ve uzun yeniden üretim görüldü. Deney kaldırıldı, sonuç docs/08-test-plan.md içine kaydedildi.
