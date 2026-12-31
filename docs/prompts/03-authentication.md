@@ -6,6 +6,8 @@ Kayıt, giriş, oturum geri yükleme ve çıkış akışlarını oluştur. Profi
 
 ## Referanslar ve bağlam
 
+Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözleşmeleri](../17-screen-contracts.md), [durum sözleşmeleri](../18-state-contracts.md) ve [üretim sırası](../19-production-sequence.md) belgelerini kullan. Göreve ait rota, veri ve durum ayrıntılarını bu belgedeki kapsamla sınırla.
+
 Önce [gereksinim belgesi](../modules/authentication.md), [kod standardı](../15-coding-standards.md), [UI/UX](../10-ui-ux-guidelines.md), [API](../06-api-contracts.md), [rota envanteri](../04-screen-inventory.md) ve [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) oku.
 
 01 ortak kabuk ve 02 veri temeli hazır olmalı. Özgün uygulama kodunu üretim kaynağı olarak okuma.

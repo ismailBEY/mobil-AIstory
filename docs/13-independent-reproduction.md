@@ -19,3 +19,7 @@ Material 3, açık arka plan #F7F7F2, vurgu #236B4A, ana metin #16251F, giriş d
 ## Doğrulama kaydı
 
 Her senaryoda başlangıç verisi, eylem, beklenen ve gözlenen sonuç, ortam, süre ve durum kaydedilir. Geçti, başarısız, çalıştırılmadı ayrıdır. Örnek API ile geçen test canlı API başarısı sayılmaz. Zaman aşımı modelin geçersiz çıktığını tek başına kanıtlamaz. Görsel benzerlik için ölçüm yapılmadan yüzde verme. Üretim sırasında incelenen kaynakları ve sonradan yapılan düzeltmeleri kaydet.
+
+## Ortak sözleşmelerin kullanımı
+
+API örneklerini docs/16-api-examples.md, yerleşimi docs/17-screen-contracts.md, durum geçişlerini docs/18-state-contracts.md üzerinden uygula. Görevleri docs/19-production-sequence.md sırasıyla tamamla. Yardımcı rota ve geçici form durumlarını özellik sayısına ekleme.

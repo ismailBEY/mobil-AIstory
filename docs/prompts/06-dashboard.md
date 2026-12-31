@@ -6,6 +6,8 @@ Kullanıcıya kişisel özet ve özelliklere kısa yollar sun. Hikâye üretimi 
 
 ## Referanslar ve bağlam
 
+Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözleşmeleri](../17-screen-contracts.md), [durum sözleşmeleri](../18-state-contracts.md) ve [üretim sırası](../19-production-sequence.md) belgelerini kullan. Göreve ait rota, veri ve durum ayrıntılarını bu belgedeki kapsamla sınırla.
+
 Önce [gereksinim belgesi](../modules/dashboard.md), [kod standardı](../15-coding-standards.md), [UI/UX](../10-ui-ux-guidelines.md), [API](../06-api-contracts.md), [rota envanteri](../04-screen-inventory.md) ve [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) oku.
 
 01 kabuk ve 03 oturum gerekir. Hedefler 07, 12, 13 ve 09 tarafından sağlanır. Özgün uygulama kodunu üretim kaynağı olarak okuma.

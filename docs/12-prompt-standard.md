@@ -39,3 +39,7 @@ Yeni görevlerde docs/prompts/_template.md kullanılır. Modül belgeleri kapsam
 - API örneklerinde gerçek alan adları, liste veya nesne biçimi, eksik alanlar ve başarısız yanıtlar belirtilir. Örnekler kısaltılmışsa bunu yaz.
 - Kabul senaryolarında başlangıç verisi, eylem, görünen sonuç, istek sayısı ve yeniden açılış sonucu yer alır. Canlı ve örnek testleri ayır.
 - Modül ile görev promptu çelişirse ilgili belgeleri birlikte düzelt. Görev sırası ve ortak bağımlılıkları açıkça belirt.
+
+## Ortak sözleşme bağlantıları
+
+Her görev ve modül docs/16-api-examples.md, docs/17-screen-contracts.md, docs/18-state-contracts.md ve docs/19-production-sequence.md belgelerine bağlanır. Örnek JSON alanları, ekran ağacı, durum sahibi ve görev ön koşulları birbiriyle uyumlu tutulur. Yeni bir davranış eklendiğinde ilgili görev ve modül birlikte güncellenir.
