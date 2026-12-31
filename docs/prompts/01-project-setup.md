@@ -8,6 +8,8 @@ English Stories adlı Flutter mobil istemcisini ve Node.js REST servisini kur. �
 
 docs/01-project-overview.md, docs/02-technical-architecture.md, docs/04-screen-inventory.md, docs/10-ui-ux-guidelines.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
 
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
+
 ## Veri modelleri ve ilişkiler
 
 Mobil oturum durumu loading/signedOut/signedIn, kullanıcı haritası id, username, roles, xp, streak ve preferred_level alanlarını taşır. Hikâye kimliği rotalarda metin, API kayıtlarında sayısaldır. API yanıtlarını ortak asMap/asMapList yardımcılarıyla dönüştür.
@@ -73,6 +75,13 @@ Tema renkleri ve menü sırası tanıma uyar; giriş yönlendirmesi ve rol bazl�
 - Android, iOS ve web hedeflerinin başlangıç yapılandırmasını ve mevcut rota envanterini kullan. Yerel Android emülatöründe API adresini 10.0.2.2 üzerinden ayarlanabilir tut. Fiziksel cihaz ve uzak ortam için adresi yapılandırmadan al.
 - Beş ana sekmenin seçili durumunu alt rotalarda koru. Doğrudan ayrıntı bağlantısında extra yoksa kimlikle yükle. Bilinmeyen rota ve eksik kimlik için anlaşılır hata göster.
 - Kabulde soğuk açılış, sekmeler arası dönüş ve doğrudan ayrıntı açılışını ayrı doğrula. Ekran görüntülerini aynı cihaz boyutu ve yazı ölçeğiyle karşılaştır.
+
+## Bağımsız üretim için kabul sözleşmesi
+
+### Başlangıç ve gezinme kabulü
+- /splash yüklenirken özel ekran gösterme. Oturum yoksa /login, varsa /dashboard aç. learner/admin için beş sekme, viewer/editor için Ana Sayfa, Keşfet, Profil göster.
+- /library/search ve /library/12 açıldığında Kitaplık seçili kalır. Alt sayfa geri düğmesi önceki listeye döner. Sekmeler arası geçişte seçili hedefi gerçek rotadan türet.
+- Android emülatörü için 10.0.2.2, web için localhost kullan; API_BASE_URL ile değiştirilebilir. Ekran envanterindeki 21 rotayı parametreleriyle ayrı açılış senaryolarına bağla.
 
 ## İzlenebilirlik kaydı
 

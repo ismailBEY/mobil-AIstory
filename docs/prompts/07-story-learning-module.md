@@ -8,7 +8,9 @@ Seviye ve dil seçimiyle hikâye üret, çift dilli okuyucuyu, okuma konumu kayd
 
 ## Referanslar ve bağlam
 
-docs/modules/story-learning.md, docs/03-database-design.md, docs/06-api-contracts.md, lib/src/screens/learning_screens.dart, server/ollamaStoryService.js, server/server.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/story-learning.md, docs/03-database-design.md, docs/06-api-contracts.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
@@ -16,7 +18,7 @@ stories kaydı id,user_id,level,topic,source_language,target_language,source_tex
 
 ## Ekranlar ve kullanıcı akışları
 
-/stories/generate başlığı Hikâye üret. 20 padding ile açıklama, İngilizce seviyesi A1/A2/B1/B2/C1, Hikâye konusu (160 sınırı, Örn. İstanbul’da kaybolan bir kedi), Hikâye dili ve Çeviri dili seçimleri yer alır. Varsayılanlar A1, English, Turkish. Kaynak seçenekleri English,Spanish,French,German,Italian; hedef Turkish,English,Spanish,French,German. Hikâye oluştur düğmesi /stories/generating ekranını açar. Bekleme metni Yapay zekâ hikâyeni hazırlıyor… olsun. Başarıda /stories/:id/read açılır.
+/stories/generate başlığı Hikâye üret. 20 padding ile açıklama, Seviye A1/A2/B1/B2/C1, Hikâye konusu (160 sınırı, Örn. İstanbul’da kaybolan bir kedi), Hikâye dili ve Çeviri dili seçimleri yer alır. Varsayılanlar A1, English, Turkish. Kaynak seçenekleri English,Spanish,French,German,Italian; hedef Turkish,English,Spanish,French,German. Hikâye oluştur düğmesi /stories/generating ekranını açar. Bekleme metni Yapay zekâ hikâyeni hazırlıyor… olsun. Başarıda /stories/:id/read açılır.
 
 Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
 
@@ -86,6 +88,16 @@ Form seçenekleri ve varsayılanlar eşleşir; üretim tek istekle başlar; okuy
 - Beş soru hikâyedeki olay, neden veya çıkarımla ilişkili olsun. Her soruda dört farklı seçenek ve tek doğru cevap bulunsun. Genel bilgi ya da birbirinin tekrarı sorular kabul edilmesin. Özet ve üç öğrenme maddesini ayrı kartta göster.
 - Üretimi ekran açılışında bir kez başlat. Geçersiz çıktı veya bağlantı hatasında anlaşılır tekrar deneme sun. Test puanını sunucudan al. Kabulde gerçek üretimde iki dilin dolu olduğunu, cümle sayısını ve beş sorunun hikâyeyle ilişkisini kontrol et.
 - Okuma konumunu kaydet ve yeniden açılışta sınırlar içine kırp. Teste geçerken tamamlandı durumunu kaydet. Doğrudan kimlikle açılan hikâyeyi yeniden yükle.
+
+## Bağımsız üretim için kabul sözleşmesi
+
+### Canlı üretim ve okuyucu sözleşmesi
+- POST /stories/generate gövdesi {"level":"A1","topic":"A lost cat","sourceLanguage":"English","targetLanguage":"Turkish"} biçimindedir. Başarı yanıtındaki id, source_text, translated_text ve structured_content ayrı alanlardır. structured_content nesne veya eski kayıtta JSON metni olabilir.
+- Sunucuda Ollama çıktısı title, sentences (12–15 adet source/target çifti), quiz (5 adet question/options/correctIndex), info (summary ve 3 keyPoints) içerir. İngilizce kaynak seçildiyse kaynak İngilizce olmalı. Dört seçenek farklı, correctIndex 0–3 olmalı. Sorular ayrıntı, sıra, neden, çıkarım ve ana fikri kapsar.
+- Geçersiz çıktıda mevcut iki denemelik üretim davranışını tanımla. Hangi doğrulama koşulunun başarısız olduğunu içerik veya gizli değer yazmadan kaydet. İki deneme de başarısızsa 503 ve kullanıcıya tekrar dene göster. Süre aşımı ile biçim hatasını raporda ayır.
+- Bekleme ekranı tek POST yapar. Geri dönülürse geç yanıt yönlendirme yapmaz. Başarıda id ile okuyucuyu aç. Kaynak 18 sp, çeviri 17 sp, 1.65 satır yüksekliği, arada ayırıcı. info yoksa kartı gizle.
+- GET progress sonrası ilk yerleşim tamamlandığında last_position değerini kaydırma sınırına kırpıp uygula. PUT {lastPosition,completed} başarılı olmadan quiz açma. Sorular GET ile yüklenir, beş yanıt POST answers dizisinde gider. Sonuç score,total,percent,xpEarned alanlarından gösterilir.
+- Canlı kabulde ayrı test hesabıyla üretim, iki dil, cümle sayısı, beş soru, quiz sonucu ve yeniden açılan konumu kontrol et. Model yavaşsa süreyi kaydet. Örnek yanıtla geçen testi canlı başarı sayma.
 
 ## İzlenebilirlik kaydı
 

@@ -6,7 +6,9 @@ Oturum sahibine kişiselleştirilmiş başlangıç ekranı ve ana özelliklere k
 
 ## Referanslar ve bağlam
 
-docs/modules/dashboard.md, lib/src/screens/learning_screens.dart, lib/src/home/home_shell.dart, lib/src/app_router.dart. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/dashboard.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
@@ -79,6 +81,13 @@ Kart sırası, metinler, varsayılanlar ve rol görünürlüğü eşleşir; tüm
 - Ana sayfadaki istatistikleri sunucudan yükle. Üret, Kitaplık, Keşfet ve Profil geçişleri ilgili sekmeyi seçsin. Haftalık hikâye sayısını “Bu hafta oluşturulan hikâye” olarak adlandır.
 - Yükleniyor, hata, boş ve dolu durumları ayrı göster. Yenilemede önceki veriyi mümkünse koru. Başarılı üretim ve testten sonra istatistikleri yeniden yükle.
 - Kabulde yeni kullanıcı ve hikâye üreten kullanıcı verileriyle sayaçları karşılaştır. Ana sayfadan açılan bağlantıların geri dönüşünü doğrula.
+
+## Bağımsız üretim için kabul sözleşmesi
+
+### Görünüm ve geçiş kabulü
+- 20 dp gövde boşluğunda karşılama, açıklama, açık yeşil ilerleme kartı ve kısa yollar sıralanır. Kartta 20 dp iç boşluk, 34 dp ateş simgesi, 14 dp ara, ortada XP ve seri, sağda kalın seviye yer alır.
+- learner/admin kart sırası üretim, kitaplık, keşif, rapor, lider tablosudur. viewer/editor yalnız keşif ve lider kartlarını görür. Her kartta solda ikon, ortada başlık ve açıklama, sağda ok bulunur.
+- Kart hedefini açıp geri dön. Eksik kullanıcı adı Öğrenci, XP ve seri 0, seviye A1 olur. Üretim veya quiz sonrası güncel kullanıcı verisini yeniden yükle.
 
 ## İzlenebilirlik kaydı
 

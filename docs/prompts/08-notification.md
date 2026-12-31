@@ -6,7 +6,9 @@ Uygulama içi öğrenme bildirimlerini listele ve okundu işaretle. Cihaz push b
 
 ## Referanslar ve bağlam
 
-docs/modules/notification.md, lib/src/screens/account_screens.dart, docs/06-api-contracts.md, server/server.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/notification.md, docs/06-api-contracts.md,  Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
@@ -74,6 +76,13 @@ Mesaj seçimi ve simgeler doğru; okundu durumu başarılı yanıttan sonra değ
 - payload_json nesneyse doğrudan, metinse JSON olarak oku. Bozuk veya boş veride type tabanlı Türkçe mesaj kullan. story_generated için “Yeni hikâyen hazır.” göster.
 - read_at boşsa Okundu düğmesini göster. PATCH /api/user/notifications/:id/read başarılı olduktan sonra satırı yenile ve düğmeyi kaldır. Hata durumunda okunmamış görünümü koru.
 - Kabulde nesne, JSON metni ve bozuk metin örneklerini; ardından okundu işleminden sonra listeyi yeniden açmayı doğrula. Tarihleri dd.MM.yyyy biçiminde göster.
+
+## Bağımsız üretim için kabul sözleşmesi
+
+### Bildirim durum örnekleri
+- payload_json nesne, JSON metni, null veya bozuk metin olabilir. message dolu metinse göster. Yoksa story_generated için Yeni hikâyen hazır., quiz_completed için Anlama testi tamamlandı., diğerleri için genel öğrenme mesajı göster.
+- created_at tarihini dd.MM.yyyy biçimlendir. read_at null iken aktif zil ve Okundu düğmesi görünür. PATCH sonrası listeyi yeniden oku. Hata halinde düğme kalır.
+- Nesne ve metin örnekleriyle widget testi yap. Gerçek API testinde işlemden sonra ekranı kapatıp aç ve okundu durumunu yeniden doğrula.
 
 ## İzlenebilirlik kaydı
 

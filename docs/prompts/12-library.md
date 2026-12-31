@@ -6,7 +6,9 @@ Kişisel hikâyeleri listele, konu ve seviye ile ara, ayrıntı aç, paylaşım�
 
 ## Referanslar ve bağlam
 
-docs/modules/library.md, lib/src/screens/learning_screens.dart, docs/03-database-design.md, docs/06-api-contracts.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/library.md, docs/03-database-design.md, docs/06-api-contracts.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
@@ -80,6 +82,13 @@ Liste, arama ve ayrıntı aynı kayıtları gösterir; paylaşım ve silme yaln�
 - Arama metnini trim et ve büyük/küçük harf duyarsız uygula. Seviye ile birlikte filtrele. Her metin veya seviye değişiminde görünür listeyi yeniden oluştur.
 - Boş kitaplıkta üretim bağlantısı, eşleşmeyen aramada “Eşleşen hikâye yok” göster. Yenileme sonrası etkin filtreleri koru.
 - Kabulde cat + A2, eşleşmeyen metin ve filtre temizleme adımlarını doğrula. Paylaşım ve silme sonrası listeyi yeniden yükle. Silme onayında Vazgeç işlem yapmasın.
+
+## Bağımsız üretim için kabul sözleşmesi
+
+### Liste ve filtre kabulü
+- /library ve /library/search GET /stories yanıtını kullanır. Kartta konu tek satır, kaynak önizleme iki satır, seviye ve tarih alt satırda görünür.
+- Arama konu alanında trim ve büyük/küçük harf duyarsız çalışır. Seviye Tümü veya A1–C1 olur. Her iki değer değişince liste yeniden çizilir. cat + A2 yalnız iki koşulu sağlayan kayıtları gösterir.
+- Boş kitaplık ile eşleşmeyen filtreyi ayrı göster. Geri dönüp yenileyince filtreyi koru. Ayrıntıda okuma, paylaşımı aç/kapat ve silme onayı bulunur. Vazgeç istek göndermez, başarılı işlemde listeyi yeniden yükle.
 
 ## İzlenebilirlik kaydı
 

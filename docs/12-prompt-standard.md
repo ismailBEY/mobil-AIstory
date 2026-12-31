@@ -62,3 +62,7 @@ Tüm promptlar aşağıdaki başlıkları aynı sırada kullanır. Bir bölüm i
 - Kayıt, rol, yorum, bildirim ve ayar işlemlerinde başarı sonrası yeniden okuma ve hata sonrası korunacak durumu belirt.
 - API alanlarının anlamını koru. Eski ve eksik veriyi örnekle. Çalıştırılan test ile planlanan testi ayrı kaydet.
 - Yerel ve uzak ortam doğrulamalarını ayrı raporla. Eksik görsel veya cihaz doğrulamasını başarı olarak işaretleme.
+
+## Bağımsız üretim
+
+Her görevde [bağımsız üretim sözleşmesini](13-independent-reproduction.md) ve ilgili modülü sağla. Referanslar özgün uygulama kodunun okunmasını gerektirmemelidir. Kod konumları uygulama hedefi olarak belirtilebilir. Deneme raporunda kaynak erişimini, canlı ve örnek testleri, görsel karşılaştırma kapsamını ayrı kaydet.

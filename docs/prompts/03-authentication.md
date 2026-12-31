@@ -6,7 +6,9 @@ Kayıt, giriş, oturumu geri yükleme ve çıkış akışlarını oluştur. Baş
 
 ## Referanslar ve bağlam
 
-docs/05-authentication-authorization.md, docs/modules/authentication.md, lib/src/auth/, lib/src/core/api_client.dart, lib/src/app_router.dart, server/server.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/05-authentication-authorization.md, docs/modules/authentication.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
@@ -25,7 +27,7 @@ Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. Sc
 
 ### Ekran sözleşmesi
 - /register ve /login aynı LoginScreen bileşenini kullanır. SafeArea → Center → SingleChildScrollView → ConstrainedBox (440) → Form → Column sırasını izle.
-- Üstte 68×68 açık yeşil, 22 köşe yarıçaplı kitap alanı ve 34 boyutunda kitap simgesi bulunur. Başlıktan önce 28, açıklamadan sonra 30 boşluk bırak.
+- Üstte kullanılabilir genişlikte 68 dp yüksekliğinde açık yeşil, 22 köşe yarıçaplı kitap alanı ve 34 boyutunda kitap simgesi bulunur. Başlıktan önce 28, açıklamadan sonra 30 boşluk bırak.
 - Başlık 34 boyut, 800 ağırlık, 1.08 satır yüksekliği; açıklama 15 boyut ve 1.45 satır yüksekliğindedir. Alanlar arasında 14 boşluk bulunur.
 - Kayıtta sırasıyla Kullanıcı adı, E-posta, Şifre; girişte Kullanıcı adı veya e-posta, Şifre alanlarını göster. Şifre ilk açılışta gizlidir.
 - Ana düğmeden önce 22 boşluk, altında 12 boşluk ve diğer forma geçiş bağlantısı bulunur. Form doğrulanmadan istek gönderme.
@@ -82,6 +84,14 @@ Kayıt ve giriş metinleri, alan sırası ve görünürlük düğmesi eşleşir;
 - Kayıt alanları kullanıcı adı, e-posta, şifre sırasındadır. Başarılı kayıt girişe döner, şifre temizlenir. Hatalı girişte form korunur. Şifre görünürlüğü göz düğmesiyle değişir.
 - Oturum geri yüklenirken yükleme görünümü göster. Kullanıcı bilgisi alınamıyorsa bağlantı hatası ile geçersiz oturumu ayrı ele al. Uygulamayı kapatıp açarak ve çıkış yaparak doğrula.
 
+## Bağımsız üretim için kabul sözleşmesi
+
+### Ekran ve oturum kabulü
+- Giriş formu SafeArea içinde kaydırılır, yatay 24 dp boşluk ve en çok 440 dp genişlik kullanır. Kitap alanı sütunun kullanılabilir genişliğini doldurur, 68 dp yüksekliği, 22 dp köşesi ve ortalı 34 dp simgesi vardır. Renk #E5F0E8 ve #236B4A.
+- Başlık iki satır İngilizceyi / hikâyelerle keşfet. şeklindedir. 34 sp, 800 ağırlık, 1.08 satır yüksekliği ve -1.1 harf aralığı kullan. İkon sonrası 28 dp, başlık sonrası 12 dp, açıklama sonrası 30 dp boşluk bırak. Açıklama 15 sp, 1.45 satır yüksekliği ve blueGrey 600 tonundadır.
+- Alanlar arasında 14 dp, düğmeden önce 22 dp, alttaki geçişten önce 12 dp bırak. Alan köşesi 16 dp, normal kenarlık #E8EBE6, düğme en az 54 dp. Kayıt ve giriş metinlerini ayrı uygula.
+- Başarılı kayıt girişe döner, parola temizlenir. Başarılı giriş kullanıcıyı ana sayfaya taşır. Yeniden açılışta oturum kontrolü tamamlanana kadar splash göster. Bağlantı hatasında yeniden deneme sun; geçersiz oturumda girişe dön. Çıkıştan sonra geri düğmesi özel ekranı açmaz.
+
 ## İzlenebilirlik kaydı
 
 ### Yeni üretim denemesinden çıkarılan kabul ayrıntıları
@@ -90,7 +100,7 @@ Başarıyla kayıttan girişe geçişte form denetleyicilerini temizle ve başar
 
 ### Uygulama ve kabul sözleşmesi
 
-Giriş formunda 440 dp azami genişlik, 68 dp kitap simgesi, 34 sp başlık ve alanlar arasında 14 dp boşluk kullan. Şifre görünürlüğü yalnızca göz düğmesiyle değişir. Kayıtta username 3–32, password 6–128 karakter olmalı. Başarılı kayıt /login açar ve şifreyi temizler. Giriş yanıtındaki token ve user değerlerini ayır. Yeniden açılışta /auth/me tamamlanana kadar splash göster. Geçersiz oturumda girişe dön. Ağ hatasında form değerlerini koru.
+Giriş formunda 440 dp azami genişlik, 68 dp yüksekliğinde kitap alanı, 34 sp başlık ve alanlar arasında 14 dp boşluk kullan. Şifre görünürlüğü yalnızca göz düğmesiyle değişir. Kayıtta username 3–32, password 6–128 karakter olmalı. Başarılı kayıt /login açar ve şifreyi temizler. Giriş yanıtındaki token ve user değerlerini ayır. Yeniden açılışta /auth/me tamamlanana kadar splash göster. Geçersiz oturumda girişe dön. Ağ hatasında form değerlerini koru.
 
 ### Yeniden üretim için uygulama ve kabul ayrıntıları
 

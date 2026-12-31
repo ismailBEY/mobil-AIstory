@@ -85,3 +85,9 @@ Her görevde önce ilişkili `docs/modules/*.md` ve `docs/prompts/*.md` okunur. 
 - Önceki denemede giriş görünümü farklıydı ve filtre testi başarısızdı. Deneme projesindeki filtre düzeltmesi cihazda yeniden doğrulanamadı.
 - 13 görev promptu, 9 modül bağlantısı ve prompt standardı güncellendi. Oturum, rol, bildirim, moderasyon, görsel karşılaştırma ve uzak ortam için kabul koşulları açıklandı.
 - Bu güncelleme belge değişikliğidir. Yeni bir uygulama üretimi veya cihaz testi bu aşamada çalıştırılmadı.
+
+## Bağımsız üretim sözleşmesi güncellemesi
+
+- 31 Aralık denemesinde Android derleme ve kayıt/giriş geçti. Filtre, ayarlar, okuyucu ve bildirim örnek veri testleri geçti. Canlı üretim testi zaman aşımına uğradı. Giriş görsellerinde fark görüldü.
+- 13 prompt ve 9 modül bağımsız üretim sözleşmesine bağlandı. Kaynak sınırı, ekran ölçüleri, canlı üretim ve doğrulama ayrımları açıklandı.
+- Bu değişiklik sonrası yeni üretim veya cihaz testi çalıştırılmadı. Önceki sonuçlar yeni promptların başarı kanıtı değildir.

@@ -6,7 +6,9 @@ Flutter ve backend için tekrarlanabilir doğrulama senaryoları oluştur. Mevcu
 
 ## Referanslar ve bağlam
 
-docs/08-test-plan.md, docs/04-screen-inventory.md, docs/06-api-contracts.md, test/, server/server.test.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/08-test-plan.md, docs/04-screen-inventory.md, docs/06-api-contracts.md, test/,  Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
@@ -88,6 +90,14 @@ Boş kayıt → alan hatası. Geçerli giriş → dashboard. Üretim hatası →
 - Filtre testinde cat ve A2 birlikte yalnızca iki koşula uyan kayıtları göstermeli. Alan değişince görünüm yenilenmeli. Eşleşme yokken boş kitaplık mesajından farklı mesaj göster.
 - Giriş oturumu geri yükleme, profil değer değişikliği, rol atama, bildirim okundu, yorum moderasyonu ve paylaşım işlemlerini ayrı doğrula. Başarı sonrası veriyi yeniden oku.
 - Aynı cihaz ve boyutta özgün ve yeni ekran görüntülerini karşılaştır. Ölçülmeyen ekranlar için benzerlik oranı verme. Çalıştırılmayan kontrolleri açıkça kaydet.
+
+## Bağımsız üretim için kabul sözleşmesi
+
+### Ayrı doğrulama katmanları
+- flutter analyze ve flutter test sonuçlarını ayrı kaydet. Widget testinde API yerine örnek yanıt kullan; istek sayısını ve görünür sonucu doğrula.
+- Android testinde kayıt → giriş → ana sayfa → üretim → okuyucu → quiz → sonuç akışını ayrı senaryo olarak çalıştır. Gerçek model yoksa üretim testini bekliyor işaretle. Zaman aşımını başarı sayma.
+- Filtrede cat + A2 yalnız iki koşulu sağlayan kaydı gösterir. Metni değiştir, filtreyi temizle, boş sonucu kontrol et. Bildirim, profil, rol, paylaşım ve moderasyon işlemlerinde yeniden açıp kalıcılığı doğrula.
+- Görsel karşılaştırmada aynı cihaz, çözünürlük, tema, yazı ölçeği ve veri kullan. Her ekran için özgün ve yeni görüntü ile fark listesini kaydet. Çalıştırılmayan senaryolara geçti yazma.
 
 ## İzlenebilirlik kaydı
 

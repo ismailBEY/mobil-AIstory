@@ -6,7 +6,9 @@
 
 ## Referanslar ve bağlam
 
-docs/modules/reporting.md, lib/src/screens/account_screens.dart, docs/06-api-contracts.md, server/server.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/reporting.md, docs/06-api-contracts.md,  Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
@@ -81,6 +83,13 @@ Etiket sayımın gerçek anlamını açıklar; haftalık değerler ve son 10 tes
 - “Bu hafta oluşturulan hikâye” son 7 günde oluşturulan kayıtları ifade eder. Okuma sayısı olarak etiketleme. Tamamlanan testleri tamamlanma tarihine göre göster.
 - Rapor ve test geçmişini yükle. Son 10 testte konu, tarih ve doğru/toplam göster. Sayısal eksiklerde 0, konu eksikse Hikâye kullan. XP ve seriyi sunucudan al.
 - Kabulde oluşturulan fakat okunmayan hikâyenin oluşturma sayısını artırdığını doğrula. Test tamamlandığında raporu yenile ve sunucu sonucuyla karşılaştır.
+
+## Bağımsız üretim için kabul sözleşmesi
+
+### Sayım ve tarih kabulü
+- /activity açıldığında /user/report ve /user/quiz-attempts yüklenir. İkisi de başarılıysa özet ve son 10 deneme gösterilir. Birisi başarısızsa yeniden deneme sun.
+- storiesThisWeek son 7 günde oluşturulan hikâyeleri sayar, etiket Bu hafta oluşturulan hikâye olur. quizzesThisWeek tamamlanan testleri sayar. XP ve seri sunucu değeridir.
+- Deneme satırı konu, dd.MM.yyyy tarih ve score/total_questions gösterir. Boş geçmişte özet görünür kalır. Oluşturulmuş fakat okunmamış hikâye ile sayım anlamını test et.
 
 ## İzlenebilirlik kaydı
 

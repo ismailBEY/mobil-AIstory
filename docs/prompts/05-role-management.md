@@ -6,7 +6,9 @@ Yönetici için kullanıcı arama ve rol atama ekranlarını oluştur. Rol katal
 
 ## Referanslar ve bağlam
 
-docs/modules/role-management.md, docs/05-authentication-authorization.md, lib/src/screens/admin_screens.dart, server/server.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/role-management.md, docs/05-authentication-authorization.md. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
@@ -76,9 +78,16 @@ Arama, seçim ve kayıt akışı çalışır; rol açıklamaları görünür; ba
 
 ## Yeniden üretim için ayrıntılı kabul koşulları
 
-- Kullanıcı aramasını mevcut GET /api/admin/users sözleşmesine bağla. Arama metnini değiştirince listeyi yenile. Rol ekranı doğrudan açıldığında hedef kullanıcıyı mevcut arama yanıtından çöz; bulunamazsa açık hata ve geri dönüş sun.
+- Kullanıcı aramasını mevcut GET /api/admin/users sözleşmesine bağla. Aramayı Enter veya ileri düğmesiyle uygula, listeyi yenile. Rol ekranı doğrudan açıldığında hedef kullanıcıyı mevcut arama yanıtından çöz; bulunamazsa açık hata ve geri dönüş sun.
 - Rol seçeneklerini GET /api/admin/roles ile yükle. Seçili rolleri kullanıcıdan doldur. PUT /api/admin/users/:id/roles için roleCodes dizisini gönder. Başarıdan sonra kullanıcıyı yeniden yükle.
 - Kabulde farklı bir kullanıcıya rol ata, yeniden açıp doğrula. Sunucu işlemi reddederse mevcut seçimi koru ve açıklama göster. Yönetici olmayan görünümde yönetim menüsü bulunmasın.
+
+## Bağımsız üretim için kabul sözleşmesi
+
+### Doğrudan açılış kabulü
+- /admin/users/12/roles açılışında önceki ekran verisi yoksa mevcut sayfalı kullanıcı listesinden id=12 kaydını bul. Son sayfaya kadar ilerle, bulunamazsa hata ve geri dönüş göster. Rol kataloğu yüklenmeden kaydetmeyi açma.
+- Katalogdaki code, name, description ve permissions alanlarını göster. Kullanıcı roles değerlerini seçili kümeye aktar. Checkbox değişimi istek göndermez. Kaydet tüm roleCodes dizisini gönderir.
+- Başarıda listeye dön ve önceki aramayı koruyarak yenile. Başarısızlıkta seçimleri koru. Ayrı test hesabıyla rol değişikliğini yeniden açarak doğrula.
 
 ## İzlenebilirlik kaydı
 

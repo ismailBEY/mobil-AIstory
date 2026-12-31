@@ -6,7 +6,9 @@ Yerel Android çalıştırma, Docker backend ve yayın hazırlığını belgele.
 
 ## Referanslar ve bağlam
 
-docs/02-technical-architecture.md, docs/08-test-plan.md, README.md, server/Dockerfile, server/docker-compose.yml, android/, .github/workflows/. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/02-technical-architecture.md, docs/08-test-plan.md, README.md, android/. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
@@ -73,6 +75,13 @@ Yerel çalıştırma adımları tekrar uygulanabilir; derleme sonucu ve platform
 - Yerel emülatör ve uzak ortam adreslerini ayrı yapılandır. Uzak ortamda HTTPS bağlantısını gerçek cihaz veya emülatör üzerinden doğrula. Uzak ortam yoksa doğrulanmadı olarak kaydet.
 - Flutter analiz, test ve hedef platform derlemelerini ayrı çalıştır. Başarısız derleme çıktısını ve ortamı kaydet. iOS derlemesini uygun macOS ortamında doğrula.
 - Kabulde temiz kurulum, giriş, hikâye üretimi ve tekrar açılışı doğrula. Sürüm ve yapılandırma adımlarını yeniden uygulanabilir biçimde belgele.
+
+## Bağımsız üretim için kabul sözleşmesi
+
+### Ortam ve dağıtım kabulü
+- Debug Android emülatöründe yerel API ile giriş ve hikâye akışını doğrula. Release APK derlemesi ile cihazda çalıştırmayı ayrı kaydet.
+- Uzak ortam adresi yoksa HTTPS kontrolünü bekliyor olarak yaz. iOS derlemesi macOS gerektirir. Web ve Android için API adresini ayrı yapılandır.
+- Docker sağlık yanıtı yalnız servisin açıldığını gösterir. Model erişimi ve hikâye üretimini ayrıca doğrula. Geçici test verisi kullan. Çalıştırılan komut ve ortamı rapora ekle.
 
 ## İzlenebilirlik kaydı
 

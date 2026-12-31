@@ -6,7 +6,9 @@ Paylaşılan hikâyeleri, yorumları, yorum gizleme işlemini ve XP lider tablos
 
 ## Referanslar ve bağlam
 
-docs/modules/community-discovery.md, lib/src/screens/learning_screens.dart, docs/06-api-contracts.md, server/server.js. Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+docs/modules/community-discovery.md, docs/06-api-contracts.md,  Başlamadan önce belirtilen kaynakları oku. İlgili ortak sözleşmeler docs/03-database-design.md, docs/04-screen-inventory.md ve docs/06-api-contracts.md içindedir.
+
+Bağımsız üretimde docs/13-independent-reproduction.md sözleşmesini uygula. Özgün kodu kaynak olarak okuma.
 
 ## Veri modelleri ve ilişkiler
 
@@ -80,6 +82,14 @@ Keşif, yorum, moderasyon ve sıralama tanımlanan görünümü izler; başarıs
 - Keşifte arama ve filtre değişince görünen listeyi yenile. Ayrıntı doğrudan açıldığında hikâyeyi kimlikle yükle. Boş sonuç ve bağlantı hatasını ayır.
 - Yorum gönderiminde boş metni engelle. Başarıdan sonra yorum listesini yeniden yükle. Başarısızlıkta yazılan metni koru. Viewer için gönderme kontrolü gösterme.
 - Editörün moderasyon işlemini mevcut API sözleşmesine göre uygula. Başarılı işlemden sonra listeyi yenile. Kabulde yorum gönderme ve moderasyonu ayrı kullanıcı rolleriyle doğrula.
+
+## Bağımsız üretim için kabul sözleşmesi
+
+### Topluluk işlem kabulü
+- /explore GET /stories/explore yanıtındaki paylaşılan kayıtları gösterir. Kartta konu, iki satır kaynak, seviye ve yazar bulunur. /explore/:id doğrudan açılırsa hikâye ve yorumları kimlikle yükle.
+- Yorum alanı learner/admin için 1–2000 karakterdir. Başarıda taslağı temizle ve yorumları yeniden yükle. Hata halinde taslağı koru. viewer/editor için yorum alanını gösterme.
+- editor/admin görünür yorumda gizleme işlemi görür. PATCH moderation {status:"hidden"} sonrası listeyi yenile. Başarısızlıkta eski satırı koru. Lider tablosunda sunucunun rank,username,xp değerlerini sırayla göster.
+- Kabulde ayrı test hesaplarıyla paylaşılmış hikâye, yorum oluşturma ve moderasyonu doğrula. Ekranın açılması işlemin tamamlandığını göstermez.
 
 ## İzlenebilirlik kaydı
 
