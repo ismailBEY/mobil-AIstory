@@ -101,7 +101,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             _ProfileLink(
               icon: Icons.edit_outlined,
               title: 'Profili düzenle',
-              onTap: () => context.push('/profile/edit'),
+              onTap: () async {
+                await context.push('/profile/edit');
+                if (mounted) _load();
+              },
             ),
             _ProfileLink(
               icon: Icons.settings_outlined,
@@ -228,7 +231,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       await appDio(ref).patch('user/profile', data: {'username': value});
       if (mounted) {
         showMessage(context, 'Profil güncellendi.');
-        context.pop();
+        context.pop(true);
       }
     } catch (error) {
       if (mounted) {

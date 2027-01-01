@@ -250,3 +250,10 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Üç karakterli `abc` kullanıcı adı kaydedildi. Profil düzenleme ekranı yeniden açıldığında değer `abc` olarak API'den yüklendi; 3 karakter alt sınırı geçerli.
 - Test sonunda özgün `iso123` kullanıcı adı geri yüklendi. Ekran yeniden açılarak geri yükleme doğrulandı.
 - Profil adı sınır kontrolleri: iki karakter ve yalnızca boşluk reddedildi; 32 karakter kabul edildi; 33. karakter giriş alanında engellendi; üç karakter kabul edildi.
+
+## Profil adı değişikliğinden sonra ana ekran yenileme
+
+- Emülatörde profil adı `iso123` değerinden `xyz` değerine değiştirildi. Düzenleme ekranı kapanınca profil ana ekranı adı ve avatar baş harfini hemen yeniledi.
+- Test sonrasında `iso123` geri yüklendi ve profil ekranında doğrulandı.
+- Profil ekranının başarılı düzenleme dönüşünde hesabı yeniden yüklemesi eklendi. Bu akış için widget regresyon testi eklendi; `flutter analyze` temiz ve toplam 47 Flutter testi geçti.
+- Yeni x86_64 release APK emülatöre kurularak akış doğrulandı. Paket debug anahtarıyla imzalıdır.

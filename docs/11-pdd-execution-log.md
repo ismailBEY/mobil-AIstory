@@ -221,3 +221,7 @@ Profil düzenlemede üç boşluk girilince kaydetme “Kullanıcı adı 3–32 k
 ## Android profil adı geçerli alt sınırı
 
 Emülatörde üç karakterli `abc` değeri kaydedildi ve düzenleme ekranı yeniden açıldığında aynı değer yüklendi. Sonra test hesabının özgün `iso123` adı geri kaydedilip tekrar yüklenerek doğrulandı. Profil adı sınır turu tamamlandı: 2 karakter/boşluk reddedildi, 32 karakter kabul edildi, 33. karakter `maxLength` ile engellendi ve 3 karakter kabul edildi.
+
+## Profil adı güncelleme sonrası yenileme
+
+Profil düzenlemeden dönünce profil ana ekranının eski adı gösterdiği emülatörde fark edildi. Başarılı kayıt sonrası dönüşte profil verisi yeniden yükleniyor. Yeni release APK’da `iso123` → `xyz` değişikliği ana ekranda ad ve avatar baş harfi olarak anında göründü; `iso123` geri yüklenip doğrulandı. Widget regresyon testi eklendi. Flutter analiz temiz, 47 test geçti.

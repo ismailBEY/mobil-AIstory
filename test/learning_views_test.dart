@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ing_hikaye_flutter/src/core/api_client.dart';
 import 'package:ing_hikaye_flutter/src/screens/account_screens.dart';
 import 'package:ing_hikaye_flutter/src/screens/learning_screens.dart';
@@ -622,6 +623,81 @@ void main() {
     expect(find.text('120'), findsOneWidget);
     expect(find.text('3 gün'), findsOneWidget);
     expect(requests.single.path, 'auth/me');
+  });
+
+  testWidgets('profile refreshes after a successful username edit', (
+    tester,
+  ) async {
+    final requests = <RequestOptions>[];
+    final responses = <String, dynamic>{
+      'auth/me': {
+        'username': 'deniz',
+        'roles': ['learner'],
+      },
+      'user/profile': {'message': 'Profile updated'},
+    };
+    final client = ApiClient(const FlutterSecureStorage());
+    client.dio.interceptors.clear();
+    client.dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          requests.add(options);
+          if (!responses.containsKey(options.path)) {
+            handler.reject(
+              DioException(
+                requestOptions: options,
+                type: DioExceptionType.connectionError,
+              ),
+            );
+            return;
+          }
+          if (options.method == 'PATCH' && options.path == 'user/profile') {
+            responses['auth/me'] = {
+              'username': 'deniz2',
+              'roles': ['learner'],
+            };
+          }
+          handler.resolve(
+            Response<dynamic>(
+              requestOptions: options,
+              statusCode: 200,
+              data: responses[options.path],
+            ),
+          );
+        },
+      ),
+    );
+    final router = GoRouter(
+      routes: [
+        GoRoute(path: '/', builder: (_, _) => const ProfileScreen()),
+        GoRoute(
+          path: '/profile/edit',
+          builder: (_, _) => const EditProfileScreen(),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [apiClientProvider.overrideWithValue(client)],
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('deniz'), findsOneWidget);
+
+    await tester.tap(find.text('Profili düzenle'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'deniz2');
+    await tester.tap(find.text('Değişiklikleri kaydet'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('deniz2'), findsOneWidget);
+    expect(
+      requests.where((request) => request.path == 'auth/me').length,
+      3,
+    );
   });
 
   testWidgets('profile edit rejects a short name without saving', (
