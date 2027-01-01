@@ -209,3 +209,7 @@ Emülatörde release uygulaması beş kayıt ve XP sıralamasını yükledi. En 
 ## Android profil adı doğrulaması
 
 Release uygulamasında profil düzenleme ekranına iki karakterli kullanıcı adı girildi. Kaydetme işlemi “Kullanıcı adı 3–32 karakter olmalı.” uyarısı verdi; ekran açık kaldı ve profil kaydı değişmedi. İstemci doğrulaması API güncelleme çağrısından önce çalıştı.
+
+## Android profil adı üst sınırı
+
+Emülatörde profil adı alanında 32 karakter varken 33. karakter denendi; sayaç 32/32 kaldı. Test sırasında oluşan 32 karakterli kullanıcı adı özgün `iso123` değeriyle geri değiştirildi ve profil ekranında doğrulandı. Alan `maxLength: 32` kullanıyor, kaydetme metodu da 3–32 karakter doğrulaması yapıyor.
