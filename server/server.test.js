@@ -8,6 +8,8 @@ const { test } = require('node:test');
 const sqlite3 = require('sqlite3').verbose();
 
 const serverDirectory = __dirname;
+const testDatabaseDriver = process.env.SERVER_TEST_DB_DRIVER || 'sqlite';
+const testDatabaseUrl = process.env.SERVER_TEST_DATABASE_URL || '';
 
 async function findPort() {
     const server = net.createServer();
@@ -55,6 +57,33 @@ async function createLegacyDatabase(databasePath, user) {
 }
 
 async function seedStoryForUser(databasePath, userId) {
+    if (testDatabaseDriver === 'postgres') {
+        if (!testDatabaseUrl) throw new Error('SERVER_TEST_DATABASE_URL is required for PostgreSQL API tests.');
+        const { Client } = require('pg');
+        const client = new Client({
+            connectionString: testDatabaseUrl,
+            ssl: process.env.PG_SSL === 'disable'
+                ? false
+                : { rejectUnauthorized: process.env.PG_SSL_REJECT_UNAUTHORIZED !== 'false' },
+        });
+        await client.connect();
+        try {
+            const storyId = (await client.query(`INSERT INTO stories
+                (user_id, level, topic, source_language, target_language, source_text, translated_text, is_shared)
+                VALUES ($1, 'A1', 'Test story', 'English', 'Turkish', 'A small test story.', 'Kısa bir test hikâyesi.', 0)
+                RETURNING id`, [userId])).rows[0].id;
+            const questionId = (await client.query(`INSERT INTO comprehension_questions
+                (story_id, language_code, prompt, order_no) VALUES ($1, 'Turkish', 'Hikâyedeki metin nedir?', 0)
+                RETURNING id`, [storyId])).rows[0].id;
+            const correctOptionId = (await client.query(`INSERT INTO question_options
+                (question_id, label, is_correct, order_no) VALUES ($1, 'A small test story.', 1, 0) RETURNING id`, [questionId])).rows[0].id;
+            const otherOptionId = (await client.query(`INSERT INTO question_options
+                (question_id, label, is_correct, order_no) VALUES ($1, 'Başka bir yanıt.', 0, 1) RETURNING id`, [questionId])).rows[0].id;
+            return { storyId, questionId, correctOptionId, otherOptionId };
+        } finally {
+            await client.end();
+        }
+    }
     const db = new sqlite3.Database(databasePath);
     db.configure('busyTimeout', 10000);
     const run = (sql, params) => new Promise((resolve, reject) => db.run(sql, params, function (error) {
@@ -78,6 +107,12 @@ async function seedStoryForUser(databasePath, userId) {
 }
 
 test('auth, role authorization, and admin role assignment', async () => {
+    if (testDatabaseDriver === 'postgres' && !testDatabaseUrl) {
+        throw new Error('SERVER_TEST_DATABASE_URL is required for PostgreSQL API tests. Use a disposable test database.');
+    }
+    if (testDatabaseDriver === 'postgres' && /supabase\.(?:co|com)/i.test(testDatabaseUrl)) {
+        throw new Error('PostgreSQL API tests must use a disposable test database, never the Supabase project database.');
+    }
     const port = await findPort();
     const databasePath = path.join(os.tmpdir(), `english-stories-test-${process.pid}.sqlite`);
     for (const suffix of ['', '-shm', '-wal']) {
@@ -92,13 +127,13 @@ test('auth, role authorization, and admin role assignment', async () => {
     const legacyUser = { username: `legacy_${process.pid}`, email: `legacy_${process.pid}@example.test`, password: 'legacy-password-123' };
 
     try {
-        await createLegacyDatabase(databasePath, legacyUser);
+        if (testDatabaseDriver === 'sqlite') await createLegacyDatabase(databasePath, legacyUser);
         child = spawn(process.execPath, ['--require', path.join(serverDirectory, 'testServiceMocks.js'), 'server.js'], {
             cwd: serverDirectory,
             env: {
                 ...process.env,
-                DB_DRIVER: 'sqlite',
-                DATABASE_URL: '',
+                DB_DRIVER: testDatabaseDriver,
+                DATABASE_URL: testDatabaseDriver === 'postgres' ? testDatabaseUrl : '',
                 PORT: String(port),
                 DB_PATH: databasePath,
                 JWT_SECRET: 'test-only-secret-not-for-production',
@@ -108,12 +143,14 @@ test('auth, role authorization, and admin role assignment', async () => {
         });
         await waitForHealth(`http://127.0.0.1:${port}`, child);
 
-        const legacyLogin = await fetch(`${base}/auth/login`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: legacyUser.username, password: legacyUser.password }),
-        });
-        assert.equal(legacyLogin.status, 200);
-        assert.deepEqual((await legacyLogin.json()).user.roles, ['learner']);
+        if (testDatabaseDriver === 'sqlite') {
+            const legacyLogin = await fetch(`${base}/auth/login`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: legacyUser.username, password: legacyUser.password }),
+            });
+            assert.equal(legacyLogin.status, 200);
+            assert.deepEqual((await legacyLogin.json()).user.roles, ['learner']);
+        }
 
         const registerLearner = await fetch(`${base}/auth/register`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(learner),
@@ -236,8 +273,8 @@ test('auth, role authorization, and admin role assignment', async () => {
             cwd: serverDirectory,
             env: {
                 ...process.env,
-                DB_DRIVER: 'sqlite',
-                DATABASE_URL: '',
+                DB_DRIVER: testDatabaseDriver,
+                DATABASE_URL: testDatabaseDriver === 'postgres' ? testDatabaseUrl : '',
                 DB_PATH: databasePath,
                 JWT_SECRET: 'test-only-secret-not-for-production',
                 NODE_ENV: 'test',
@@ -473,17 +510,20 @@ test('auth, role authorization, and admin role assignment', async () => {
             method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
             body: JSON.stringify({ topic: 'Updated test story' }),
         })).status, 200);
-        assert.equal((await fetch(`${base}/stories/${story.storyId}`, {
+        const deletedStory = await fetch(`${base}/stories/${story.storyId}`, {
             method: 'DELETE', headers: learnerHeaders,
-        })).status, 200);
+        });
+        assert.equal(deletedStory.status, 200, await deletedStory.text());
         assert.equal((await fetch(`${base}/stories/${story.storyId}`, { headers: learnerHeaders })).status, 404);
     } finally {
         if (child) {
             child.kill();
             await new Promise((resolve) => child.once('exit', resolve));
         }
-        for (const suffix of ['', '-shm', '-wal']) {
-            try { fs.rmSync(databasePath + suffix, { force: true }); } catch (_) { /* Cleanup best effort. */ }
+        if (testDatabaseDriver === 'sqlite') {
+            for (const suffix of ['', '-shm', '-wal']) {
+                try { fs.rmSync(databasePath + suffix, { force: true }); } catch (_) { /* Cleanup best effort. */ }
+            }
         }
     }
 });
