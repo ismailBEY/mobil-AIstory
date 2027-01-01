@@ -257,3 +257,10 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Test sonrasında `iso123` geri yüklendi ve profil ekranında doğrulandı.
 - Profil ekranının başarılı düzenleme dönüşünde hesabı yeniden yüklemesi eklendi. Bu akış için widget regresyon testi eklendi; `flutter analyze` temiz ve toplam 47 Flutter testi geçti.
 - Yeni x86_64 release APK emülatöre kurularak akış doğrulandı. Paket debug anahtarıyla imzalıdır.
+
+## Android topluluk yorum alanı boş gönderim
+
+- Paylaşılan hikâyenin yorum alanı ve mevcut yorumlar emülatörde yüklendi.
+- Boş alanla “Yorum ekle” düğmesine basıldı. Ekran aynı kaldı; başarı bildirimi veya yeni yorum oluşmadı.
+- İstemci kodu boş/boşluklu metni API çağrısından önce geri döndürerek durduruyor. Bu kontrol yorum yayımlamaz.
+- Dolu yorum gönderimi bu turda yapılmadı.

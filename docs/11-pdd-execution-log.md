@@ -225,3 +225,7 @@ Emülatörde üç karakterli `abc` değeri kaydedildi ve düzenleme ekranı yeni
 ## Profil adı güncelleme sonrası yenileme
 
 Profil düzenlemeden dönünce profil ana ekranının eski adı gösterdiği emülatörde fark edildi. Başarılı kayıt sonrası dönüşte profil verisi yeniden yükleniyor. Yeni release APK’da `iso123` → `xyz` değişikliği ana ekranda ad ve avatar baş harfi olarak anında göründü; `iso123` geri yüklenip doğrulandı. Widget regresyon testi eklendi. Flutter analiz temiz, 47 test geçti.
+
+## Android topluluk yorum alanı boş gönderim
+
+Keşfet listesindeki paylaşılan “A lost cat” hikâyesinin yorum alanı açıldı. Boş içerikle gönder düğmesine basınca ekranda yorum veya başarı mesajı oluşmadı. Kodda `trim()` sonrası boş metin için POST isteğinden önce dönüş var. Gerçek yorum gönderilmedi.
