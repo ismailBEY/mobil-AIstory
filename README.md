@@ -61,9 +61,9 @@ Kendini yönetici yapma endpoint'i public değildir. Rol ataması backend rol/iz
 
 ## Supabase Postgres geçişi
 
-Supabase şeması dashboard'da çalıştırıldı ve doğrulama sorgusu 22 tablo, 4 rol, 21 izin, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık sonucu verdi. Yerel Docker API'si Supabase PostgreSQL'e bağlandı; `/api/health`, yeni hesap/giriş ve hikâye üretimi denendi. Oluşturulan hikâye Supabase `stories` tablosunda doğrulandı. SQLite geliştirme/test varsayılanı olarak desteklenmeye devam eder.
+Supabase şeması dashboard'da çalıştırıldı ve doğrulama sorgusu 22 tablo, 4 rol, 21 izin, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık sonucu verdi. Yerel Docker API'si Supabase PostgreSQL'e bağlandı; `/api/health`, yeni hesap/giriş ve hikâye üretimi denendi. Oluşturulan hikâye Supabase `stories` tablosunda doğrulandı. Eski SQLite'taki 4 kullanıcı hesabı ve 7 hikâye, kimlik ilişkileri yeniden eşlenerek Supabase'e taşındı; quiz, okuma, yorum, paylaşım, bildirim ve XP kayıtları da aktarıldı. SQLite geliştirme/test varsayılanı olarak desteklenmeye devam eder.
 
-Yerel bağlantı ayarları `server/.env` içindedir ve Git tarafından izlenmez. Docker API, Supabase'e `DATABASE_URL` ile; bilgisayardaki Ollama'ya `http://host.docker.internal:11434` ile bağlanır. API uygulama trafiğinde arada kalır; Flutter doğrudan veritabanına bağlanmaz. Eski SQLite kullanıcı/hikâye verileri Supabase'e aktarılmadı.
+Yerel bağlantı ayarları `server/.env` içindedir ve Git tarafından izlenmez. Docker API, Supabase'e `DATABASE_URL` ile; bilgisayardaki Ollama'ya `http://host.docker.internal:11434` ile bağlanır. API uygulama trafiğinde arada kalır; Flutter doğrudan veritabanına bağlanmaz. SQLite aktarım aracı önce yalnızca sayım yapan kuru deneme yürütür; `--apply` ile aktarır ve aynı yedek tekrar içe alınmasın diye kaynak özeti kaydeder. Kullanıcı içerebilen SQLite yedeği Git'e eklenmez.
 
 ## Dokümantasyon
 
