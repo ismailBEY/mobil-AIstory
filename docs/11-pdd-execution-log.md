@@ -304,10 +304,11 @@ Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört 
 - GitHub Actions `a3042d2` koşusunda Android analiz adımı, 14 deprecated `package:flutter/material.dart` info uyarısı yüzünden başarısızdı. Backend ve iOS işleri aynı koşuda geçti.
 - `lib/` ve `test/` içindeki 14 import `package:material_ui/material_ui.dart` olarak değiştirildi; `material_ui` doğrudan `pubspec.yaml` bağımlılığına alındı.
 - `flutter analyze --no-pub` temiz; `flutter test --no-pub` 47/47 geçti; `flutter build apk --debug --dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api` başarılı.
-- Bu değişiklik pushlandıktan sonraki Actions koşusu henüz tamamlanmadı; CI yeşil sonucu bekleniyor.
+- Başlangıçta bu değişiklik pushlandıktan sonraki Actions sonucu bekleniyordu; takip sonucu aşağıdaki Android araç sürümü kaydında güncellendi.
 
 ## Android CI derleme aracı sürüm düzeltmesi — 2027-01-02
 
 - `205d094` koşusunda Flutter analyze ve 47 Flutter testi geçti; Android APK derlemesi AGP 9.1.0 yetersiz olduğu için Flutter 3.50 doğrulamasında durdu. Flutter'ın resmî alt sınırı AGP 9.1.1, Gradle 9.3.1 ve uygulanan KGP için 2.4.10 olarak kontrol edildi.
 - `android/settings.gradle.kts` AGP 9.1.1 ve KGP 2.4.10'a yükseltildi. Gradle wrapper 9.3.1 zaten Flutter'ın minimumunu karşılıyor; 9.5.0 altındaki uyarı build hatası değil.
-- Yerel APK derlemesi yeni sürüm ilk yapılandırmasında uzun süre çıktı vermedi; doğrulama tamamlanmadan durduruldu. CI build sonucu bekleniyor.
+- Yerel APK derlemesi yeni sürüm ilk yapılandırmasında uzun süre çıktı vermedi; doğrulama tamamlanmadan durduruldu.
+- `c8e96a9` commit'indeki GitHub Actions koşusu tamamlandı: `flutter-android`, `backend`, `ios` üçü de başarılı. Android analiz, 47 Flutter testi ve CI debug APK derlemesi geçti.
