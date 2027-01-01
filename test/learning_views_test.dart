@@ -379,6 +379,34 @@ void main() {
     expect(find.text('Güzel hikâye.'), findsOneWidget);
   });
 
+  testWidgets('community detail retries loading comments after a failure', (
+    tester,
+  ) async {
+    final responses = <String, dynamic>{};
+    final requests = <RequestOptions>[];
+    await tester.pumpWidget(
+      testView(
+        const CommunityStoryScreen(
+          storyId: '12',
+          story: {'id': 12, 'topic': 'Lost cat', 'source_text': 'The cat ran.'},
+        ),
+        responses,
+        requests: requests,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Tekrar dene'), findsOneWidget);
+    responses['stories/12/comments'] = [];
+    await tester.tap(find.text('Tekrar dene'));
+    await tester.pumpAndSettle();
+    expect(find.text('The cat ran.'), findsOneWidget);
+    expect(find.text('Henüz yorum yok.'), findsOneWidget);
+    expect(requests.map((request) => request.path), [
+      'stories/12/comments',
+      'stories/12/comments',
+    ]);
+  });
+
   testWidgets('quiz result displays server score and XP', (tester) async {
     await tester.pumpWidget(
       testView(

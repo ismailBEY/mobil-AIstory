@@ -1196,6 +1196,7 @@ class _CommunityStoryScreenState extends ConsumerState<CommunityStoryScreen> {
         setState(() {
           _story ??= asMap(storyResponse?.data);
           _comments = asMapList(comments.data);
+          _error = null;
           _loading = false;
         });
       }

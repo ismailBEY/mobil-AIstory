@@ -143,3 +143,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 ## Farklı ekran boyutları
 
 320×640 ve 800×1000 mantıksal pikselde 1,5 kat metin ölçeğiyle kayıt, hikâye formu ve ayarlar kontrolleri geçti. Form düğmelerine kaydırarak erişildi. Flutter analiz temiz ve toplam 26 test geçti. Bu kontrol seçili formları kapsar. Tüm 21 rotanın farklı boyutlarda cihaz testi henüz tamamlanmadı.
+
+## Topluluk yorumlarını yeniden yükleme
+
+- Örnek API yanıtlarıyla ilk yorum yüklemesi başarısız olduğunda tekrar deneme ve boş yorum durumunun gösterilmesi doğrulandı. Önceki hata mesajının başarılı yükleme sonrasında ekranda kalması düzeltildi.
+- Flutter analiz ve 27 test geçti. Bu kontrol canlı sunucu veya emülatör doğrulaması içermez.

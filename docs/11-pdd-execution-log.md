@@ -143,3 +143,7 @@ Kaynak cümle indeksi denendi. Canlı örnekte anlam uyuşmazlıkları ve uzun y
 ## Ekran boyutu kontrolleri
 
 İki ekran boyutunda büyük metinle kayıt, hikâye formu ve ayarlar testleri eklendi. Flutter analiz ve 26 test geçti. Tüm rotalar için kapsam henüz tamamlanmadı.
+
+## Topluluk yorumlarını yeniden yükleme
+
+Yorum yüklemesi tekrar denendiğinde eski hata durumu temizlenir. Örnek yanıtlarla regresyon testi eklendi. Flutter analiz ve 27 test geçti. Canlı yönetim akışı bu turda doğrulanmadı.
