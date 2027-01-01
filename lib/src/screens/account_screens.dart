@@ -304,7 +304,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (mounted) {
         setState(() {
           _level = data['preferred_level']?.toString() ?? 'A1';
-          _language = data['native_language']?.toString() ?? 'Turkish';
+          _language = _normalizeLanguage(data['native_language']);
           _theme = data['theme']?.toString() ?? 'system';
           _notifications =
               data['notifications_enabled'] == 1 ||
@@ -321,6 +321,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         });
       }
     }
+  }
+
+  String _normalizeLanguage(dynamic value) {
+    const supported = {
+      'Turkish': 'Turkish',
+      'Türkçe': 'Turkish',
+      'English': 'English',
+      'İngilizce': 'English',
+      'Spanish': 'Spanish',
+      'İspanyolca': 'Spanish',
+      'French': 'French',
+      'Fransızca': 'French',
+      'German': 'German',
+      'Almanca': 'German',
+    };
+    return supported[value?.toString()] ?? 'Turkish';
   }
 
   Future<void> _save() async {

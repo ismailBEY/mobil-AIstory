@@ -181,3 +181,7 @@ Emülatörde Keşfet listesinden paylaşılan hikâyeye geçildi. İki dilde met
 ## Android profil ve rapor
 
 Profil bilgileri ve öğrenme raporu emülatörde açıldı. Hikâye/test sayıları, XP, seri ve son test sonuçları göründü. Son test 0/5 olarak kaydedildi.
+
+## Ayarlar ekranı hata düzeltmesi
+
+Emülatörde Türkçe dil etiketiyle dropdown çökmesi gözlendi. Desteklenen dillerin backend etiketlerine eşlemesi eklendi. Flutter analiz ve 46 test geçti, APK derlendi. Emulator alanı dolu olduğundan güncel APK kurulamadı ve düzeltme cihazda teyit edilemedi.

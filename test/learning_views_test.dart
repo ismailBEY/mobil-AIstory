@@ -449,6 +449,27 @@ void main() {
     expect(requests.first.path, 'stories/12');
   });
 
+  testWidgets('settings normalize the stored Turkish language label', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      testView(const SettingsScreen(), {
+        'user/settings': {
+          'preferred_level': 'A2',
+          'native_language': 'Türkçe',
+          'theme': 'system',
+          'notifications_enabled': 1,
+        },
+      }),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    final languageField = tester.widget<DropdownButtonFormField<String>>(
+      find.byType(DropdownButtonFormField<String>).at(1),
+    );
+    expect(languageField.initialValue, 'Turkish');
+  });
+
   testWidgets('settings save the selected notification preference', (
     tester,
   ) async {

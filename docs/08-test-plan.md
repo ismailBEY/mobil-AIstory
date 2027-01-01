@@ -196,3 +196,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Emülatörde profil ekranı açıldı. Kullanıcı adı, XP, seviye, günlük seri ve profil bağlantıları göründü.
 - Öğrenme raporunda oluşturulan hikâye ve tamamlanan test sayısı, XP, seri ve son test sonuçları yüklendi. Son gönderilen test raporda 0/5 olarak listelendi.
+
+## Ayarlar dil seçeneği düzeltmesi
+
+- Emülatörde açılan ayarlar ekranı, veritabanından gelen Türkçe etiketi nedeniyle Flutter dropdown tekil değer denetiminde çöktü.
+- Ekran veritabanı etiketlerini desteklenen dil değerlerine eşleyecek şekilde düzeltildi. 46 Flutter testi ve analiz geçti.
+- Güncel APK derlendi, ancak emülatör depolaması yetersiz olduğu için mevcut uygulama verisini koruyarak kurulum yapılamadı. Düzeltilmiş ekran emülatörde yeniden gözlenemedi.
