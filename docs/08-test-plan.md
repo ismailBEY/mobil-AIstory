@@ -202,3 +202,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Emülatörde açılan ayarlar ekranı, veritabanından gelen Türkçe etiketi nedeniyle Flutter dropdown tekil değer denetiminde çöktü.
 - Ekran veritabanı etiketlerini desteklenen dil değerlerine eşleyecek şekilde düzeltildi. 46 Flutter testi ve analiz geçti.
 - Güncel APK derlendi, ancak emülatör depolaması yetersiz olduğu için mevcut uygulama verisini koruyarak kurulum yapılamadı. Düzeltilmiş ekran emülatörde yeniden gözlenemedi.
+
+## Android bildirim listesi
+
+- Emülatörde test tamamlandı ve hikâye hazır bildirimleri listelendi. Yeni test sonucunun 0/5 metni de bildirimde göründü.
+- Bu ekranda okundu durumunu değiştirmedim.

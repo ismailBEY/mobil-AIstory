@@ -185,3 +185,7 @@ Profil bilgileri ve öğrenme raporu emülatörde açıldı. Hikâye/test sayıl
 ## Ayarlar ekranı hata düzeltmesi
 
 Emülatörde Türkçe dil etiketiyle dropdown çökmesi gözlendi. Desteklenen dillerin backend etiketlerine eşlemesi eklendi. Flutter analiz ve 46 test geçti, APK derlendi. Emulator alanı dolu olduğundan güncel APK kurulamadı ve düzeltme cihazda teyit edilemedi.
+
+## Android bildirim görünümü
+
+Bildirim listesinde hikâye ve quiz olayları emülatörde görüntülendi. Son quiz sonucu 0/5 olarak listelendi. Bu turda bildirim durumu değiştirilmedi.
