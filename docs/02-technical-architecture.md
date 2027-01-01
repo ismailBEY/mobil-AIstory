@@ -6,9 +6,9 @@ Flutter istemcisi yapılandırılabilir `API_BASE_URL` üzerinden Node.js/Expres
 
 ## Supabase Postgres
 
-Kullanıcının oluşturduğu `ing-hikaye` Supabase projesinde `supabase/migrations/20270101190000_initial_schema.sql` çalıştırıldı. Doğrulama sorgusu 22 tablo, dört rol, 21 izin, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık sonucunu verdi. API `DB_DRIVER=postgres` ve `DATABASE_URL` ile Postgres kipine geçer; ayar verilmezse geliştirme/test için SQLite varsayılan kalır. `server/postgresDb.js` mevcut `.run/.get/.all` arayüzünü, parametreleri, identity değerlerini ve işlemleri Postgres üzerinde yürütür. Canlı Supabase bağlantı parolası henüz çalışma alanına eklenmedi; yerel Docker Postgres üzerinde API kayıt/giriş/profil/istatistik/ayar akışları doğrulandı. Gizli bağlantı bilgileri repoya veya Flutter istemcisine eklenmemelidir.
+Kullanıcının oluşturduğu `ing-hikaye` Supabase projesinde `supabase/migrations/20270101190000_initial_schema.sql` çalıştırıldı. Doğrulama sorgusu 22 tablo, dört rol, 21 izin, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık sonucunu verdi. API `DB_DRIVER=postgres` ve `DATABASE_URL` ile Postgres kipine geçer; ayar verilmezse geliştirme/test için SQLite varsayılan kalır. `server/postgresDb.js` mevcut `.run/.get/.all` arayüzünü, parametreleri, identity değerlerini ve işlemleri Postgres üzerinde yürütür. Yerel Docker API'si artık Supabase PostgreSQL'e bağlıdır. API health, kullanıcı girişi ve hikâye üretimi denendi; hikâye Supabase `stories` tablosunda doğrulandı. Yerel `.env` içindeki DB parolası repoya veya Flutter istemcisine eklenmemelidir. Önceki SQLite verileri henüz taşınmadı.
 
-2026-12-29 yerel kontrolde API sağlık yanıtı ve konteynerden Ollama model erişimi doğrulandı. Yayınlanmış HTTPS adresi bulunmadığı için uzak ortam doğrulaması bekliyor. Sonuç ayrıntıları `08-test-plan.md` içindedir.
+Docker API konteyneri bilgisayardaki Ollama servisine `host.docker.internal:11434` üzerinden bağlanır. Supabase veritabanı uzakta olsa da Node API ve Ollama hâlâ geliştirici bilgisayarında çalışır. Yayınlanmış HTTPS API adresi bulunmadığı için internet üzerinden uzak istemci doğrulaması bekliyor. Sonuç ayrıntıları `08-test-plan.md` içindedir.
 
 ## Mobil katmanlar
 

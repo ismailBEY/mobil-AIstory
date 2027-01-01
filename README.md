@@ -61,9 +61,9 @@ Kendini yönetici yapma endpoint'i public değildir. Rol ataması backend rol/iz
 
 ## Supabase Postgres geçişi
 
-Supabase şeması dashboard'da çalıştırıldı ve doğrulama sorgusu 22 tablo, 4 rol, 21 izin, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık sonucu verdi. Node API artık yerel SQLite ve PostgreSQL kiplerini destekler. Mevcut geliştirme ve test varsayılanı SQLite'tır.
+Supabase şeması dashboard'da çalıştırıldı ve doğrulama sorgusu 22 tablo, 4 rol, 21 izin, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık sonucu verdi. Yerel Docker API'si Supabase PostgreSQL'e bağlandı; `/api/health`, yeni hesap/giriş ve hikâye üretimi denendi. Oluşturulan hikâye Supabase `stories` tablosunda doğrulandı. SQLite geliştirme/test varsayılanı olarak desteklenmeye devam eder.
 
-PostgreSQL bağlantısını yerelde açmak için `server/.env.example` dosyasını `server/.env` olarak kopyalayın; `DB_DRIVER=postgres`, `DATABASE_URL` ve `PG_SSL` değerlerini doldurun. Bağlantı bilgisini Supabase Dashboard'daki **Connect** bölümünden alın. Parolayı kaynak dosyalara, Flutter uygulamasına veya Git'e eklemeyin. Supabase bağlantı parolası bu çalışma alanında bulunmadığından canlı Supabase'e bağlanma doğrulaması henüz yapılmadı. API uygulama trafiğinde arada kalır; Flutter doğrudan veritabanına bağlanmaz.
+Yerel bağlantı ayarları `server/.env` içindedir ve Git tarafından izlenmez. Docker API, Supabase'e `DATABASE_URL` ile; bilgisayardaki Ollama'ya `http://host.docker.internal:11434` ile bağlanır. API uygulama trafiğinde arada kalır; Flutter doğrudan veritabanına bağlanmaz. Eski SQLite kullanıcı/hikâye verileri Supabase'e aktarılmadı.
 
 ## Dokümantasyon
 
@@ -74,4 +74,4 @@ PostgreSQL bağlantısını yerelde açmak için `server/.env.example` dosyasın
 
 ## Yayın durumu
 
-Android debug APK derlenmiştir. Release imzası, gerçek cihaz kabul testi, bulut HTTPS dağıtımı ve GitHub Actions'ın çalıştırılması (kaynağın bir GitHub deposuna gönderilmesi) teslim öncesi kalan dış adımlardır. iOS build CI'da macOS runner üzerinde denenir.
+Android debug APK derlenmiştir. Bulut HTTPS API dağıtımı, gerçek cihaz kabul testi, release imzası ve son GitHub Actions sonucunun yeşil olduğunun kontrolü teslim öncesi kalan adımlardır. iOS build CI'da macOS runner üzerinde denenir.

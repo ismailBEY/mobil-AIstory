@@ -302,7 +302,7 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 ## Backend otomatik test paketi — 2027-01-01
 
-`server/` dizininde `npm test` çalıştırıldı. Dört test dosyasındaki 14 testin tamamı geçti; başarısız, atlanan veya iptal edilen test yok. Kapsam auth/rol yetkisi, Ollama hikâye biçimi doğrulaması, öğrenme bildirimleri ve quiz puanlamasını içeriyor. Bu sonuç tanımlı otomatik paketin başarılı olduğunu gösterir; belgelenen tüm 21 rota matrisi, migration senaryoları, rate limit ve uzak HTTPS doğrulamasının tamamlandığı anlamına gelmez. Supabase entegrasyonu yapılmadı.
+`server/` dizininde `npm test` çalıştırıldı. Dört test dosyasındaki 14 testin tamamı geçti; başarısız, atlanan veya iptal edilen test yok. Kapsam auth/rol yetkisi, Ollama hikâye biçimi doğrulaması, öğrenme bildirimleri ve quiz puanlamasını içeriyor. Bu sonuç tanımlı otomatik paketin başarılı olduğunu gösterir; belgelenen tüm 21 rota matrisi, PostgreSQL üzerindeki tam API matrisi, rate limit ve uzak HTTPS doğrulamasının tamamlandığı anlamına gelmez.
 
 
 ## Responsive ekran kontrolü — 2027-01-01
@@ -335,4 +335,4 @@ Kullanıcının Supabase `ing-hikaye` projesinde migration ve doğrulama sorgusu
 
 Node API, `DB_DRIVER=postgres` ile `pg` havuzunu kullanır; varsayılan `DB_DRIVER=sqlite` mevcut SQLite davranışını korur. Geçici PostgreSQL 16 üzerinde şema migration'ı çalıştırıldı ve API uçtan uca açıldı. Yeni hesap kaydı, giriş/JWT, `/api/auth/me`, istatistik okuma, ayar güncelleme ve güncellenen ayarı yeniden okuma başarılı oldu. SQL placeholder/identity, callback sonucu, rol-izin toplama sorguları ve callback tarih tipi uyumluluğu gözden geçirildi. `npm test`: 14/14 geçti; ilgili JS dosyalarının `node --check` kontrolü başarılı. Test veritabanı ve geçici süreç kapatıldı.
 
-Gerçek Supabase Postgres bağlantı dizesi henüz uygulamanın yerel ortamına eklenmedi; bu yüzden canlı Supabase üzerinden API kaydı/girişi doğrulanmış sayılmaz. HTTPS API dağıtımı ve mobil cihazdan uzak API testi de bekliyor.
+Supabase Postgres bağlantısı `server/.env` üzerinden yerel Docker API'sine eklendi. `docker compose logs` ile API'nin hazır durumu, `/api/health` ile HTTP sağlık yanıtı, uygulamada yeni hesapla giriş ve hikâye üretimi doğrulandı. Üretilen hikâye Supabase `stories` tablosunda bulundu. Docker konteynerinden bilgisayardaki Ollama'ya bağlantı ve `llama3.1:latest` model görünürlüğü de kontrol edildi. Bu, uygulamanın temel canlı akışını doğrular; tüm API rotalarının Postgres entegrasyon testi, eski SQLite verilerinin aktarımı, HTTPS API dağıtımı, gerçek cihaz testi ve güncel GitHub Actions sonucu hâlâ bekliyor.
