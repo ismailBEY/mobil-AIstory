@@ -305,6 +305,7 @@ class _StoryReaderScreenState extends ConsumerState<StoryReaderScreen> {
       if (mounted) {
         setState(() {
           _story = asMap(response.data);
+          _error = null;
           _loading = false;
         });
         if (hasAnyRole(ref.read(authControllerProvider).user, {
@@ -584,6 +585,7 @@ class _StoryQuizScreenState extends ConsumerState<StoryQuizScreen> {
       if (mounted) {
         setState(() {
           _questions = asMapList(response.data);
+          _error = null;
           _loading = false;
         });
       }

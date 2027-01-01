@@ -153,3 +153,11 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - 320×640 ve 800×1000 mantıksal pikselde 1,5 kat metin ölçeği kullanıldı. Kitaplık, arama, okuyucu, topluluk ayrıntısı, quiz, keşif, liderlik, bildirim, rapor, ana sayfa, profil, profil düzenleme, hikâye ayrıntısı ve quiz sonucu örnek yanıtlarla açıldı.
 - Beklenen metinler ve Flutter yerleşim hataları kontrol edildi. Flutter analiz temiz ve 29 test başarılı. Kaydırma, tüm etkileşimler, yönetim ekranları ve gerçek cihaz görünümü bu açılış testiyle doğrulanmadı.
+
+## Küçük ekranda test ve yeniden yükleme
+
+- 320×640 boyutunda 1,5 kat metinle beş sorunun seçeneklerine ve tamamlama düğmesine kaydırarak erişildi.
+- Okuyucu ve quiz ilk yüklemede hata verdikten sonra başarılı yeniden yüklemede eski hata mesajını temizler. Örnek API yanıtlarıyla test edildi.
+- Flutter analiz temiz ve 31 test geçti. Gerçek cihazda bu turda kontrol yapılmadı.
+
+- Ek olarak 15 hikâyelik kitaplığın son öğesine küçük ekranda kaydırılarak erişildi. Toplam 32 Flutter testi geçti.

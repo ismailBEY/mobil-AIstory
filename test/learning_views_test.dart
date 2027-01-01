@@ -170,6 +170,45 @@ void main() {
     );
   });
 
+  testWidgets('reader and quiz recover after a failed load', (tester) async {
+    final responses = <String, dynamic>{};
+    await tester.pumpWidget(
+      testView(const StoryReaderScreen(storyId: '12'), responses),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Tekrar dene'), findsOneWidget);
+    responses['stories/12'] = {
+      'id': 12,
+      'topic': 'Lost cat',
+      'source_text': 'The cat ran.',
+    };
+    await tester.tap(find.text('Tekrar dene'));
+    await tester.pumpAndSettle();
+    expect(find.text('The cat ran.'), findsOneWidget);
+
+    await tester.pumpWidget(
+      KeyedSubtree(
+        key: UniqueKey(),
+        child: testView(const StoryQuizScreen(storyId: '12'), responses),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Tekrar dene'), findsOneWidget);
+    responses['stories/12/questions'] = [
+      {
+        'id': 31,
+        'question': 'Kedi ne yaptı?',
+        'options': [
+          {'id': 41, 'label': 'Koştu'},
+        ],
+      },
+    ];
+    await tester.tap(find.text('Tekrar dene'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kedi ne yaptı?'), findsOneWidget);
+    expect(find.text('Koştu'), findsOneWidget);
+  });
+
   testWidgets('quiz requires an answer before submission', (tester) async {
     final requests = <RequestOptions>[];
     await tester.pumpWidget(

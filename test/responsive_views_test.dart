@@ -9,6 +9,116 @@ import 'package:ing_hikaye_flutter/src/screens/account_screens.dart';
 import 'package:ing_hikaye_flutter/src/screens/learning_screens.dart';
 
 void main() {
+  testWidgets('library items remain reachable by scrolling on a small screen', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 640);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final client = ApiClient(const FlutterSecureStorage());
+    client.dio.interceptors.clear();
+    client.dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) => handler.resolve(
+          Response<dynamic>(
+            requestOptions: options,
+            statusCode: 200,
+            data: [
+              for (var i = 1; i <= 15; i++)
+                {
+                  'id': i,
+                  'topic': 'Hikâye $i',
+                  'level': 'A2',
+                  'source_text': 'A story.',
+                },
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [apiClientProvider.overrideWithValue(client)],
+        child: MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(1.5)),
+            child: child!,
+          ),
+          home: const LibraryScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Hikâye 15'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Hikâye 15'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('quiz options and submit remain reachable on a small screen', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 640);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final client = ApiClient(const FlutterSecureStorage());
+    client.dio.interceptors.clear();
+    client.dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) => handler.resolve(
+          Response<dynamic>(
+            requestOptions: options,
+            statusCode: 200,
+            data: [
+              for (var i = 1; i <= 5; i++)
+                {
+                  'id': i,
+                  'question': 'Hikâyede $i numaralı sorunun yanıtı nedir?',
+                  'options': [
+                    {'id': i * 10, 'label': 'Birinci seçenek $i'},
+                    {'id': i * 10 + 1, 'label': 'İkinci seçenek $i'},
+                  ],
+                },
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [apiClientProvider.overrideWithValue(client)],
+        child: MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(1.5)),
+            child: child!,
+          ),
+          home: const StoryQuizScreen(storyId: '12'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (var i = 1; i <= 5; i++) {
+      final option = find.text('Birinci seçenek $i');
+      await tester.scrollUntilVisible(
+        option,
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(option);
+      await tester.pumpAndSettle();
+    }
+    await tester.ensureVisible(find.text('Testi tamamla'));
+    expect(find.text('Testi tamamla'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final size in [const Size(320, 640), const Size(800, 1000)]) {
     testWidgets(
       'learning screens render at ${size.width} width with large text',

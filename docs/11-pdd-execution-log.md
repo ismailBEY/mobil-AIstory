@@ -151,3 +151,9 @@ Yorum yüklemesi tekrar denendiğinde eski hata durumu temizlenir. Örnek yanıt
 ## Kullanıcı ekranlarının boyut kontrolü
 
 14 kullanıcı ekranı iki boyutta ve büyük metinle örnek veriler üzerinden açıldı. Flutter analiz ve 29 test geçti. Kontrol açılış ve yerleşim hatalarıyla sınırlıdır. Gerçek cihaz ve tüm etkileşimler doğrulanmadı.
+
+## Küçük ekranda quiz ve yeniden yükleme
+
+Beş sorunun küçük ekranda kaydırılarak kullanılabilirliği test edildi. Okuyucu ve quiz ekranlarında başarılı yeniden yükleme sonrası eski hata durumunun kalması düzeltildi. Flutter analiz ve 31 test geçti. Gerçek cihaz doğrulaması yapılmadı.
+
+15 hikâyelik kitaplıkta son öğeye kaydırma testi eklendi. Son doğrulamada 32 Flutter testi geçti.
