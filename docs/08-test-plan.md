@@ -308,3 +308,11 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 ## Responsive ekran kontrolü — 2027-01-01
 
 `flutter test test/responsive_views_test.dart --no-pub --reporter expanded` başarılı oldu: 320×640 ve 800×1000 test boyutlarında altı test geçti. Testler büyük metinle öğrenme ekranlarını ve formları, küçük ekranda kitaplık kaydırmasını ve quiz seçenek/gönderim erişimini kapsıyor. Android emülatörü 800×1600 fiziksel piksel / 320 dpi (400×800 dp) ayarına alındı; ana sayfa ve profil ekranları açıldı ve görsel taşma görülmedi. Emülatör 1080×2400 / 420 dpi ayarına geri döndürüldü. Bu kontrol diğer bütün rotaların ve iOS cihazlarının responsive kabulünü kanıtlamaz.
+
+## Backend rota kapsamı incelemesi — 2027-01-01
+
+`server/server.js` içinde 41 HTTP rota tanımı bulundu. `npm test` kapsamındaki mevcut testler auth kayıt/giriş, ayar okuma-yazma, rapor ve istatistik, hikâye liste/detay/düzenleme/silme/paylaşma, quiz/soru/ilerleme, kitaplık yer imleri, topluluk yorum/moderasyon, bildirimler ve yönetim rol akışlarının bir bölümünü çalıştırıyor. Ollama, bildirim ve quiz puanlama yardımcıları ayrı birim testleriyle kapsanıyor.
+
+Otomatik testlerde doğrudan çağrısı görülmeyen rota/akışlar: `/api/auth/me`, `/api/user/profile-picture` (PATCH/DELETE), `/api/user/change-password`, `/api/partners`, `/api/messages/:partnerId`, `/api/messages`, `/api/messages/bot`, `/api/translate`, `/api/user/profile` (PATCH), `/api/leaderboard` ve `/api/stories/generate` başarılı üretim/sağlayıcı hata akışı. Hikâye üretme rotası yalnızca viewer rolü için reddedilme durumu ile yoklanıyor. Geçersiz JWT, geniş auth doğrulaması ve API hata yanıtları da ayrı ayrı tüm rotalar için kapsanmıyor.
+
+Bu liste rota kapsamı incelemesidir; ek test eklenmedi. Üretim rotasının başarılı uçtan uca testi model sağlayıcısı erişimi gerektirir. Kalan rotaları dış servise bağlı olmayan hesap/profil akışlarından başlayarak küçük gruplar halinde test etmek gerekir.

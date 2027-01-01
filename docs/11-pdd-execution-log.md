@@ -261,3 +261,7 @@ Ayarlar ekranında öğrenme seviyesi A2 ve ana dil English olarak değiştirild
 ## Responsive ekran kontrolü — 2027-01-01
 
 Responsive Flutter testi 320×640 ve 800×1000 boyutlarında çalıştırıldı; altı test geçti. Büyük metin ile öğrenme ekranları ve formlar, ayrıca küçük ekranda kitaplık listesi ve quiz etkileşimi doğrulandı. Android emülatörünün ölçüsü 400×800 dp olacak şekilde değiştirildi; ana sayfa ve profil ekranında görsel taşma görülmedi. Sonrasında emülatörün özgün 1080×2400 / 420 dpi ayarı geri yüklendi. Diğer tüm rotalar/platformlar bu canlı kontrolde kapsanmadı.
+
+## Backend rota kapsamı incelemesi — 2027-01-01
+
+`server/server.js` içindeki 41 HTTP rota tanımı test dosyalarıyla karşılaştırıldı. Otomatik paket auth kayıt/giriş, ayar/rapor, hikâye ve quiz, ilerleme, yer imleri, yorum/moderasyon, bildirim ve bazı rol akışlarını kapsıyor; Ollama doğrulama, bildirim üretimi ve quiz puanlaması yardımcı testleri de var. `/api/auth/me`, profil fotoğrafı, parola değiştirme, partner/mesaj/çeviri, profil güncelleme, lider tablosu ve başarılı hikâye üretimi akışlarında doğrudan otomatik çağrı bulunmuyor. AI üretim rotası yalnızca yetkisiz rol reddiyle test ediliyor. Eksik rotalar ve tüm hata biçimleri henüz otomatik kabul kapsamına alınmadı; bu turda yeni test yazılmadı.
