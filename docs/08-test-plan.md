@@ -244,3 +244,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Profil adı alanına üç boşluk girilip kaydetme denendi. Metin `trim()` sonrası boş kaldığı için “Kullanıcı adı 3–32 karakter olmalı.” uyarısı gösterildi.
 - Profil adı API üzerinden değiştirilmedi. Test hesabının özgün `iso123` adı geri girilip kaydedildi ve profil ekranında doğrulandı.
+
+## Android profil adı geçerli alt sınırı
+
+- Üç karakterli `abc` kullanıcı adı kaydedildi. Profil düzenleme ekranı yeniden açıldığında değer `abc` olarak API'den yüklendi; 3 karakter alt sınırı geçerli.
+- Test sonunda özgün `iso123` kullanıcı adı geri yüklendi. Ekran yeniden açılarak geri yükleme doğrulandı.
+- Profil adı sınır kontrolleri: iki karakter ve yalnızca boşluk reddedildi; 32 karakter kabul edildi; 33. karakter giriş alanında engellendi; üç karakter kabul edildi.

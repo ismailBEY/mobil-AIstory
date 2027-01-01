@@ -217,3 +217,7 @@ Emülatörde profil adı alanında 32 karakter varken 33. karakter denendi; saya
 ## Android boşluklu profil adı doğrulaması
 
 Profil düzenlemede üç boşluk girilince kaydetme “Kullanıcı adı 3–32 karakter olmalı.” uyarısını verdi; `trim()` sonrası değer boş kaldı. Profil adı değişmedi. Özgün `iso123` değeri geri kaydedilip profil ekranında doğrulandı.
+
+## Android profil adı geçerli alt sınırı
+
+Emülatörde üç karakterli `abc` değeri kaydedildi ve düzenleme ekranı yeniden açıldığında aynı değer yüklendi. Sonra test hesabının özgün `iso123` adı geri kaydedilip tekrar yüklenerek doğrulandı. Profil adı sınır turu tamamlandı: 2 karakter/boşluk reddedildi, 32 karakter kabul edildi, 33. karakter `maxLength` ile engellendi ve 3 karakter kabul edildi.
