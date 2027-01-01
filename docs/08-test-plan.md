@@ -239,3 +239,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Profil düzenleme alanında 32 karakter varken bir karakter daha yazma denendi. Alan 32 karakteri aşmadı ve sayaç 32/32 kaldı.
 - Kontrol sırasında test hesabının adı 32 karaktere kaydedilmişti; özgün `iso123` değeri geri yüklendi ve profil ekranında doğrulandı.
 - `TextField(maxLength: 32)` giriş sınırını uygular; kaydetme metodu ayrıca 3–32 karakter aralığını denetler.
+
+## Android boşluklu profil adı doğrulaması
+
+- Profil adı alanına üç boşluk girilip kaydetme denendi. Metin `trim()` sonrası boş kaldığı için “Kullanıcı adı 3–32 karakter olmalı.” uyarısı gösterildi.
+- Profil adı API üzerinden değiştirilmedi. Test hesabının özgün `iso123` adı geri girilip kaydedildi ve profil ekranında doğrulandı.
