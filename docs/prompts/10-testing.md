@@ -51,7 +51,7 @@ Test düzeneği → örnek veya canlı ortam seçimi → çalıştırma → göz
 |---|---|---|
 | `test/` | `testWidgets ve test` | Form, durum, filtre ve gezinme davranışlarını örnek API ile sınar. |
 | `server/server.test.js` | `Node test senaryoları` | Geçici DB ile CRUD, rol ve puan sonuçlarını doğrular. |
-| `server/ollamaStoryService.test.js` | `validateStory testleri` | Cümle sayısı, seçenek ve bilgi biçimini sınar. |
+| `server/ollamaStoryService.test.js`, `server/storyService.test.js` | `validateStory ve sağlayıcı testleri` | Ortak cümle/soru/bilgi biçimini, Ollama doğrulamasını ve Gemini yanıt biçimi/yeniden deneme davranışını sınar. Canlı model erişimini kanıtlamaz. |
 | `docs/08-test-plan.md` | `Test kaydı` | Ortam, komut, beklenen ve gözlenen sonucu kaydeder. |
 
 İmzalar yeni üretim için hedef sözleşmedir. Aynı sorumluluktaki yöntemleri ilgili sınıfta tut; ayrı bir global durum oluşturma. Widget geçici form durumunu, Riverpod ortak oturum durumunu yönetir. Asenkron işlem tamamlandığında widget hâlâ bağlıysa görünümü güncelle. Controller kaynaklarını dispose et.

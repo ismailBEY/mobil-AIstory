@@ -27,8 +27,9 @@ Yerel Docker API konteyneri bilgisayardaki Ollama servisine `host.docker.interna
 - `server/authMiddleware.js`: JWT doğrulama ve `requirePermission(code)`
 - `server/db.js`: idempotent schema migration, foreign key ve indeksler
 - `server/ollamaStoryService.js`: Ollama üzerinden yerel hikâye, çeviri, beş soru ve öğrenme bilgisi üretir. `OLLAMA_BASE_URL`, `OLLAMA_MODEL` ve `OLLAMA_TIMEOUT_MS` ile yapılandırılır. Docker varsayılan adresi `host.docker.internal:11434` olur.
-- `server/storyService.js`: Gemini hikâye üreticisi ile mevcut sohbet/çeviri işlevlerini içerir. `STORY_PROVIDER` varsayılanı `ollama`dır; `gemini` seçildiğinde Gemini SDK kullanılır. Her iki hikâye sağlayıcısı da aynı çıktı doğrulamasından geçer: 12–15 kaynak cümlesi, doğal çeviri, beş soru, soru başına dört seçenek ve öğrenme bilgileri. Geçersiz model çıktısı bir kez yeniden istenir.
-- `render.yaml`: Render Free Docker Blueprint'i tanımlar. Uzak ortamda `STORY_PROVIDER=gemini` seçilir; `DATABASE_URL` ve `GEMINI_API_KEY` Render'da gizli ortam değişkenleri olarak sağlanmalıdır. Bu dosya servis yaratmaz; yayın henüz tamamlanmadı.
+- `server/server.js`: `STORY_PROVIDER` değerine göre hikâye üretimini Ollama veya Gemini sağlayıcısına yönlendirir. Varsayılan `ollama`dır; Render ortamında `gemini` seçilmiştir.
+- `server/ollamaStoryService.js` ve `server/storyService.js`: Yerel Ollama ve Gemini sağlayıcılarını yürütür. Her iki sağlayıcı da ortak `validateStory` doğrulamasını kullanır: 12–15 kaynak/hedef cümle çifti, beş farklı soru, soru başına dört seçenek, tek doğru cevap ve öğrenme bilgileri. Hatalı biçim en çok bir kez yeniden üretilir.
+- `render.yaml`: Render Free Docker Blueprint yapılandırmasıdır. `ing-hikaye-api` servisi `https://ing-hikaye-api.onrender.com` adresinde çalışıyor; health ve emülatör kullanıcı akışı doğrulandı. Render ortamında `STORY_PROVIDER=gemini`, `DB_DRIVER=postgres` seçilir; `DATABASE_URL` ve `GEMINI_API_KEY` gizli ortam ayarlarıdır.
 
 ## Güvenlik Kuralları
 
@@ -39,7 +40,7 @@ Yerel Docker API konteyneri bilgisayardaki Ollama servisine `host.docker.interna
 5. Kullanıcı kendi özel hikâye, yer imi, ilerleme, test ve bildirim kayıtlarını yalnızca kendi kimliğiyle okur/değiştirir.
 6. Admin/editor ekranını gizlemek yeterli değildir; aynı işlem API'de de reddedilir.
 7. İstek alanları ve dosya boyutları doğrulanır; hata cevaplarında sır/stack trace verilmez.
-8. CORS izin listesi ve rate limit dağıtım öncesi ayarlanır.
+8. **Açık dağıtım güvenliği işi:** `server.js` şu anda `cors()` ile izin verilen origin listesini sınırlamıyor; auth ve AI üretim rotalarında rate limiting uygulanmıyor. Genel erişime açık kararlı dağıtım öncesi, web hedefleniyorsa origin allowlist ve tüm istemciler için auth/AI rate limit eklenip doğrulanmalıdır. Mevcut Render akışı çalışıyor olsa da bu maddeler tamamlanmış güvenlik kontrolü sayılmaz.
 
 ## Uygulanan API kuralları
 
@@ -53,7 +54,7 @@ Yerel Docker API konteyneri bilgisayardaki Ollama servisine `host.docker.interna
 ## Ortamlar
 
 - `local`: Android emülatörü `10.0.2.2`; fiziksel Android aynı ağdaki bilgisayar IP'si
-- `staging/production`: Docker Compose, HTTPS reverse proxy, kalıcı volume ve secret manager ile dağıtılmaya hazır; sağlayıcı ayarı gereklidir.
+- `production`: Render HTTPS API, Supabase Postgres ve Gemini sağlayıcısı kullanır. Yerel Docker kurulumu Ollama ile çalışabilir ve `DB_DRIVER` üzerinden SQLite/Postgres seçebilir. Gizli değerler `.env` veya dağıtım sağlayıcısının secret ayarlarında tutulur.
 
 ## Hata ve yükleme durumları
 

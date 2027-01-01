@@ -16,6 +16,8 @@ Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözle
 
 users → stories 1:N; users ↔ roles ve roles ↔ permissions N:N. user_settings kullanıcı başına 1:1. comprehension_questions → question_options 1:N. quiz_attempts → quiz_answers 1:N. reading_progress ve bookmarks kullanıcı/hikâye çifti başına tek satırdır. Tam alan listesi docs/03-database-design.md içindedir.
 
+Veritabanı seçimi ortam değişkeniyle yapılır: yerel geliştirme için SQLite; uzak/production ortamı için Postgres. `DB_DRIVER=postgres` olduğunda `DATABASE_URL` sunucuda kullanılır. Flutter istemcisine DB bağlantısı veya servis anahtarı verilmez. Postgres migration'ları `supabase/migrations/` altında; doğrulama sorguları `supabase/verification/` altında tutulur. Her iki sürücü de aynı iş kurallarını ve foreign key davranışını sağlamalıdır.
+
 ## Ekranlar ve kullanıcı akışları
 
 ### Veri görevi
@@ -52,6 +54,8 @@ Başlatma bekliyor → şema hazır → servis hazır. Geçiş hata verirse haz�
 | `server/db.js` | `initializeDatabase() → Promise<void>` | Şema, migration ve başlangıç kayıtlarını sırayla hazırlar. |
 | `server/db.js` | `ensureColumn(table, column, definition) → Promise<void>` | Eksik sütunu mevcut kayıtları koruyarak ekler. |
 | `server/db.js` | `run(sql, params), get(sql, params), all(sql, params) → Promise` | Veri işlemlerinin sonuçlarını çağırana döndürür. |
+| `server/postgresDb.js` | Ortak `run/get/all` veri erişim arayüzü | `DB_DRIVER=postgres` iken SQL parametrelerini Postgres'e uyarlar; `DATABASE_URL` yalnız backend ortamında bulunur. |
+| `supabase/migrations/*.sql` | Sürümlü Postgres migration'ları | Şema değişikliğinde SQLite kurulumunu ve Postgres migration'ını birlikte günceller; var olan canlı tabloyu silip baştan oluşturmaz. |
 
 İmzalar yeni üretim için hedef sözleşmedir. Aynı sorumluluktaki yöntemleri ilgili sınıfta tut; ayrı bir global durum oluşturma. Widget geçici form durumunu, Riverpod ortak oturum durumunu yönetir. Asenkron işlem tamamlandığında widget hâlâ bağlıysa görünümü güncelle. Controller kaynaklarını dispose et.
 

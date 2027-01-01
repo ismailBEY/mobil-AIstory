@@ -29,13 +29,13 @@
 
 ## CRUD ve veri sahibi
 
-Hikâye oluşturma AI üretim endpoint'iyle, okuma/listeleme sahiplik filtresiyle, konu güncelleme PATCH ile ve silme DELETE ile yapılır. Yorum oluşturma/listeleme/gizleme, yer imi ekleme/listeleme/silme, okuma ilerlemesi ekleme/güncelleme, kullanıcı profil/ayar güncelleme ve rol atama ayrı online API işlemleridir. Merkezi SQLite veritabanı backend diskinde kalıcı volume ile saklanır.
+Hikâye oluşturma AI üretim endpoint'iyle, okuma/listeleme sahiplik filtresiyle, konu güncelleme PATCH ile ve silme DELETE ile yapılır. Yorum oluşturma/listeleme/gizleme, yer imi ekleme/listeleme/silme, okuma ilerlemesi ekleme/güncelleme, kullanıcı profil/ayar güncelleme ve rol atama ayrı online API işlemleridir. Üretim ortamında veriler Supabase Postgres'te tutulur ve Render Node API üzerinden erişilir. Yerel backend, `DB_DRIVER` ayarına göre SQLite veya Postgres kullanabilir.
 
 ## Tamamlanma durumu
 
-Mobil akışların 21 rotası ve backend iş akışlarının kodu vardır. Android debug APK, kayıt ekranı widget testi, backend auth/RBAC/ayar/rapor testi geçmiştir. Gerçek bulut HTTPS adresi ve mağaza yayını bu yerel geliştirme ortamından henüz yapılmamıştır.
+21 kullanıcı ekranı envanterlenmiştir. Android emülatöründe Render HTTPS API ile giriş, hikâye üretimi, kitaplık ve quiz/XP akışı doğrulanmıştır. 50.2 MB Android release AAB üretilmiş ve imzası doğrulanmıştır. Mağazaya gönderim yapılmamıştır.
 
 
 ## Güncel doğrulama durumu
 
-Güncel çalışma kaydı için docs/07-pdd-traceability.md ve docs/08-test-plan.md esas alınır. Son kayıtta 45 Flutter testi ve 14 Node testi geçmiştir. Android emülatöründe kitaplık, okuyucu ve quiz akışı gözlenmiştir. Gerçek ağ kesintisi, canlı yönetim ekranları ve uzak HTTPS ortamı doğrulanmamıştır. Quiz puanı hesabı birim testleriyle kontrol edilmiştir. Hikâye ve soru içeriğinin anlamsal kalitesi ayrıca gözle değerlendirilmelidir.
+Güncel çalışma kaydı için `docs/07-pdd-traceability.md` ve `docs/08-test-plan.md` esas alınır. 47 Flutter testi ve 16 Node testi geçmiştir. Render/Gemini canlı hikâye akışı kullanıcı tarafından doğrulanmıştır; quiz puanı backend testleriyle kontrol edilmiştir. Gerçek ağ kesintisi, tüm yönetim/moderasyon akışları ve her ekranın tüm rol/durum kombinasyonları doğrulanmamıştır. `server.js` üzerinde auth/AI rate limit ve web için CORS allowlist henüz uygulanmamıştır; dağıtım güvenliği için açık iştir. Model çıktısının anlamsal kalitesi biçim testinden ayrı olarak gözle değerlendirilmelidir.

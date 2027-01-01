@@ -2,7 +2,7 @@
 
 ## Amaç ve kapsam
 
-Yerel çalıştırma, Android derleme ve Docker dağıtım hazırlığını belgele. Yayın başlatma işlemini kapsam dışında tut.
+Yerel çalıştırma, Android debug/release derlemesi ve backend dağıtımını belgele. Google Play'e yükleme ve mağazada yayınlama bu görevin kapsamı dışındadır.
 
 ## Referanslar ve bağlam
 
@@ -14,7 +14,7 @@ Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözle
 
 ## Veri modelleri ve ilişkiler
 
-Ortam ayarları: API_BASE_URL, OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_TIMEOUT_MS ve kalıcı SQLite volume. Gerçek değerleri kaynak dosyaya yazma.
+Ortam ayarları ortama göre ayrılır. Mobil istemci yalnız `API_BASE_URL` alır. Yerel backend `DB_DRIVER=sqlite` veya `DB_DRIVER=postgres` kullanabilir; Ollama sağlayıcısı `STORY_PROVIDER=ollama`, `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS` ile seçilir. Uzak Render backend'i Supabase Postgres için `DB_DRIVER=postgres`, `DATABASE_URL`, `STORY_PROVIDER=gemini` ve `GEMINI_API_KEY` kullanır. Parola, token, API anahtarı veya tam veritabanı adresini kaynak koda, Flutter içine ya da Git'e yazma; secret'ları yerel `.env` veya Render secret ayarlarında tut.
 
 ## Ekranlar ve kullanıcı akışları
 
@@ -30,7 +30,7 @@ flutter analyze, flutter test ve flutter build apk --debug sonuçlarını ayrı 
 
 ## API ve veri iletişimi
 
-GET /api/health → {"status":"ok"}. Sağlık yanıtından sonra giriş ve hikâye üretimi ayrı denenir. OLLAMA_BASE_URL, OLLAMA_MODEL ve OLLAMA_TIMEOUT_MS ortamdan belirlenir.
+GET /api/health → {"status":"ok"}. Sağlık yanıtından sonra giriş ve hikâye üretimi ayrı denenir. Sağlayıcı `STORY_PROVIDER` ile sunucuda belirlenir. Render'da `https://ing-hikaye-api.onrender.com/api` kullanılır; Android emülatörü için `flutter run --dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api` verilir. Canlı adres başka projede sağlanmadıysa bekliyor olarak kaydet.
 
 ## Roller ve erişim
 
@@ -51,7 +51,9 @@ Derleme → cihaz kurulumu → uygulama açılışı → API yanıtı. Her aşam
 |---|---|---|
 | `README.md` | `Çalıştırma adımları` | Backend, emülatör ve yapılandırma adımlarını ayırır. |
 | `server/Dockerfile` | `Backend imajı` | Node servisini paketler. |
-| `server/docker-compose.yml` | `API ve kalıcı volume` | Veritabanını kalıcı depolamaya bağlar, Ollama adresini ortamdan alır. |
+| `server/docker-compose.yml` | `Yerel API, DB ve Ollama` | Yerel geliştirme servislerini ortam ayarlarına göre başlatır; bu ayar Render production konfigürasyonuyla karıştırılmaz. |
+| `render.yaml` | `Render web service` | Uzak API servisini, health check'i ve production provider seçimini tanımlar. |
+| `supabase/migrations/` | `Postgres şeması` | Uzak ilişkisel veritabanı şemasını ve sürümlü değişiklikleri tanımlar. |
 | `.github/workflows/` | `Derleme ve test iş akışları` | Çalıştırılan ve bekleyen sonuçları ayrı kaydeder. |
 
 İmzalar yeni üretim için hedef sözleşmedir. Aynı sorumluluktaki yöntemleri ilgili sınıfta tut; ayrı bir global durum oluşturma. Widget geçici form durumunu, Riverpod ortak oturum durumunu yönetir. Asenkron işlem tamamlandığında widget hâlâ bağlıysa görünümü güncelle. Controller kaynaklarını dispose et.
@@ -110,10 +112,13 @@ Görev 11 için gereksinimi, değişen dosyaları, çalıştırılan testleri ve
 | Yerel backend | Docker veya yerel Node, kalıcı test verisi ve Ollama adresi/modeli | Health, test hesabıyla giriş, çift dilli üretim ve quiz | Komut, çıkış kodu, süre, model ve gözlem |
 | Android emülatör | API_BASE_URL=http://10.0.2.2:5000/api | Debug APK, kurulum, açılış, kayıt ve okuyucu | APK yolu, cihaz, her aşamanın sonucu |
 | Fiziksel Android | Bilgisayarın erişilebilir ağ adresi | Açılış ve API akışı | Cihaz ve adres türü, kişisel veri içermeyen gözlem |
-| Uzak ortam | Sağlanan HTTPS API adresi, kalıcı depolama ve model erişimi | Health sonrası ayrı giriş, üretim ve tekrar açılış | Ortam, süre ve gözlem; adres yoksa bekliyor |
+| Uzak ortam | HTTPS API, Postgres bağlantısı ve seçili model sağlayıcısı | Health sonrası ayrı giriş, üretim, kitaplık ve quiz sonucu | Ortam, süre ve gözlem; secret değerlerini yazma |
+| Android release | `android/key.properties` ve depo dışında upload keystore | `flutter build appbundle --release`; çıktı imzasını ayrıca doğrula | AAB yolu/boyutu ve doğrulama sonucu; keystore veya parola değerlerini yazma |
 | iOS | macOS ve uygun Xcode ortamı | Derleme ve uygun cihazda açılış | Derleme sonucu ve cihaz gözlemi ayrı |
 | CI | Depoda tanımlı iş akışı | Analiz, test ve yapılandırılmış derlemeler | Çalışma bağlantısı ve her işin sonucu |
 
-Yerel doğrulamada flutter analyze, flutter test, backend testleri ve Ollama biçim testlerini ayrı çalıştır. Model çağrısı, Android kurulumu ve uzak erişim ayrı kabul adımlarıdır. Süre aşımında geçen süreyi ve son gözlenen aşamayı kaydet. Model erişimi yoksa canlı üretimi geçti olarak işaretleme.
+Yerel doğrulamada flutter analyze, flutter test, backend testleri ve sağlayıcı biçim testlerini ayrı çalıştır. Ollama ve Gemini test/çağrı sonuçlarını birbirinin yerine sayma. Model çağrısı, Android kurulumu, uzak erişim, release imzası ve Play yüklemesi ayrı kabul adımlarıdır. Süre aşımında geçen süreyi ve son gözlenen Gradle görevi/çıktıyı kaydet. Model erişimi yoksa canlı üretimi geçti olarak işaretleme.
+
+Genel erişime açık backend için auth ve AI hikâye üretimi rotalarına rate limit uygula. Web hedefleniyorsa CORS origin allowlist kullan; mobil istemci desteğini CORS ile karıştırma. Bu kontrolleri deploy öncesi test et. Mevcut sunucuda rate limit ve CORS allowlist yoksa dağıtım/güvenlik sonucu açık iş olarak kaydet; hazır gibi raporlama.
 
 Her ortam için sürüm, komut, çıkış kodu, süre, beklenen ve gözlenen sonucu yaz. Üretilen paketin varlığı cihazda açılışı kanıtlamaz. Uzak servis, CI veya iOS ortamı yoksa ilgili kontrolü çalıştırılmadı olarak işaretle. Yayın başlatma ve mağaza gönderimi bu görevin kapsamı dışındadır.

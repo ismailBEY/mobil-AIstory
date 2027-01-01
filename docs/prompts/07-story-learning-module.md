@@ -76,7 +76,8 @@ Form hazır → üretim bekliyor → okuyucu veya hata. Okuyucuda konum yükleni
 | `lib/src/screens/learning_screens.dart` | `StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen` | Form, bekleme, okuma, test ve sonuç ekranları. |
 | `lib/src/screens/learning_screens.dart` | `loadStory(int id) → Future<Story>; loadReadingProgress(int id) → Future<int>` | Doğrudan rota açılışında kaydı ve konumu yükler. |
 | `lib/src/screens/learning_screens.dart` | `saveReadingProgress(int id, int position, bool completed) → Future<void>; submitQuiz(int id, Map<int,int> answers) → Future<QuizResult>` | Konumu kaydeder, test cevaplarını gönderir. |
-| `server/ollamaStoryService.js` | `generateStory(level, topic, sourceLanguage, targetLanguage) → Promise<StoryData>` | 12–15 cümle çifti, 5 soru ve bilgi üretir. |
+| `server/server.js` | `STORY_PROVIDER` seçimi | Yerel Ollama veya uzak Gemini hikâye sağlayıcısını seçer; mobil API sözleşmesi değişmez. |
+| `server/ollamaStoryService.js`, `server/storyService.js` | `generateStory(level, topic, sourceLanguage, targetLanguage) → Promise<StoryData>` | Her ortamda aynı StoryData biçimini döndürür ve ortak story doğrulamasını uygular. |
 
 İmzalar yeni üretim için hedef sözleşmedir. Aynı sorumluluktaki yöntemleri ilgili sınıfta tut; ayrı bir global durum oluşturma. Widget geçici form durumunu, Riverpod ortak oturum durumunu yönetir. Asenkron işlem tamamlandığında widget hâlâ bağlıysa görünümü güncelle. Controller kaynaklarını dispose et.
 
@@ -154,9 +155,9 @@ Yukarıdaki senaryoların görünür sonucu ve istek sayısı doğrulanır. Baş
 
 Görev 07 için gereksinimi, değişen dosyaları, çalıştırılan testleri ve açık işleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir.
 
-## Ollama üretim sözleşmesi
+## Ortak hikâye sağlayıcısı sözleşmesi
 
-Gönderim girdisi level (A1, A2, B1, B2, C1), topic (kırpılmış 1–160 karakter), sourceLanguage ve targetLanguage olur. Diller farklı olmalıdır. Sunucu OLLAMA_BASE_URL, OLLAMA_MODEL ve OLLAMA_TIMEOUT_MS ayarlarını kullanır. İstemci model adresini bilmez.
+API girdisi level (A1, A2, B1, B2, C1), topic (kırpılmış 1–160 karakter), sourceLanguage ve targetLanguage olur. Diller farklı olmalıdır. `STORY_PROVIDER` sunucu ortamında `ollama` veya `gemini` seçer; yerel geliştirme varsayılanı Ollama, Render üretim sağlayıcısı Gemini'dir. İstemci model adresini veya AI anahtarını bilmez. Ollama `OLLAMA_BASE_URL`, `OLLAMA_MODEL` ve `OLLAMA_TIMEOUT_MS` kullanır; Gemini `GEMINI_API_KEY` ve isteğe bağlı `GEMINI_MODEL` kullanır. Gizli değerler yalnızca backend ortamında tutulur.
 
 1. Sunucu konu ve seviyeyi kullanarak seçilen kaynak dilde 12–15 tam cümle ister. Her cümlenin hedef dilde anlamı koruyan karşılığı bulunur. English seçildiyse kaynak İngilizce olmalıdır. Başlık kaynak dilde yazılır.
 2. Modelden yalnız JSON istenir. title, sentences [{source,target}], quiz [{question,options,correctIndex}] ve info {summary,keyPoints} alanları beklenir. Sorular kaynak metinden yanıtlanabilir olmalı ve birbirini tekrarlamamalıdır. Ayrıntı, sıra, neden, çıkarım ve ana fikir ayrı ayrı yoklanır. Her soruda dört farklı seçenek ve tek doğru seçenek bulunur. correctIndex sıfır tabanlı 0–3 arası tamsayıdır. Bilgi özeti ve üç kısa öğrenme maddesi hedef dilde olur.
@@ -164,7 +165,7 @@ Gönderim girdisi level (A1, A2, B1, B2, C1), topic (kırpılmış 1–160 karak
 4. Biçim geçersizse başarısız koşulu kaydet ve en çok bir kez yeniden üret. Bağlantı veya zaman aşımını biçim hatasıyla karıştırma. Süre aşımında kullanıcıya yeniden deneme sun. Her denemenin süresini ve sonucunu ayrı kaydet. Tamamlanmamış içeriği başarılı hikâye olarak kaydetme.
 5. Geçerli içeriği hikâye, çeviri ve soru/seçenek kayıtlarıyla birlikte sakla. Soru okuma yanıtında doğru seçenek dizini bulunmaz. İstemci kimlikli seçenekleri gönderir, sunucu puanlar.
 
-Tam JSON örneği [API örnekleri](../16-api-examples.md) içindeki Tam üretim örneği bölümündedir. Model çıktısının anlamsal kalitesi için canlı örnekte kaynak ve çeviri cümlelerini ve beş sorunun yanıtlarını ayrıca gözle kontrol et. Canlı model yoksa bu kontrol çalıştırılmadı olarak kalır.
+Tam JSON örneği [API örnekleri](../16-api-examples.md) içindeki Tam üretim örneği bölümündedir. Ollama ve Gemini yanıtları aynı doğrulama ve saklama yolundan geçmelidir. Model çıktısının anlamsal kalitesi için canlı örnekte kaynak/çeviri cümlelerini ve beş sorunun yanıtlanabilirliğini ayrıca gözle kontrol et. Canlı model yoksa bu kontrol çalıştırılmadı olarak kalır.
 
 ## İçerik kalitesi kontrolü
 

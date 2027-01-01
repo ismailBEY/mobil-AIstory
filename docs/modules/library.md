@@ -12,7 +12,7 @@ Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inv
 
 ## Veri modelleri ve ilişkiler
 
-stories id,user_id,topic,level,source_text,translated_text,is_shared,created_at alanlarını taşır. is_shared SQLite 0/1 veya boolean olarak okunabilir. bookmarks kullanıcı-hikâye ilişkisi, story_shares paylaşım geçmişidir. Liste için başlık topic, iki satır kaynak önizleme, seviye ve tarih kullanılır.
+stories id,user_id,topic,level,source_text,translated_text,is_shared,created_at alanlarını taşır. `is_shared` SQLite'ta 0/1, Postgres'te boolean'dır; API katmanı istemciye tutarlı boolean değeri döndürür. bookmarks kullanıcı-hikâye ilişkisi, story_shares paylaşım geçmişidir. Liste için başlık topic, iki satır kaynak önizleme, seviye ve tarih kullanılır. Üretim ortamında liste Render API üzerinden Supabase Postgres'ten gelir; Flutter veritabanına doğrudan bağlanmaz.
 
 ## Ekranlar ve kullanıcı akışları
 

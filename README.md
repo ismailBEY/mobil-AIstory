@@ -78,7 +78,7 @@ Yerel bağlantı ayarları `server/.env` içindedir ve Git tarafından izlenmez.
 
 ## Yayın durumu
 
-Android debug APK ve Render HTTPS backend'i çalışır. Uzak emülatör akışı giriş, hikâye, kitaplık ve quiz/XP ile doğrulandı. Flutter 3.50 uyumluluğu için UI importları `material_ui` paketine taşındı, Android Gradle Plugin 9.1.1 ve Kotlin Gradle eklentisi 2.4.10'a yükseltildi. Güncel GitHub Actions koşuları Android, backend ve iOS işleri için başarılı. 2027-01-02'de yerel upload keystore ile imzalı Android App Bundle üretildi ve imzası doğrulandı. Kalanlar: tam rol/hata ve 21 rota kabul matrisi, Google Play hazırlığı ve gerçek iOS cihaz kabulü.
+Android debug APK ve Render HTTPS backend'i çalışır. Uzak emülatör akışı giriş, hikâye, kitaplık ve quiz/XP ile doğrulandı. Flutter 3.50 uyumluluğu için UI importları `material_ui` paketine taşındı, Android Gradle Plugin 9.1.1 ve Kotlin Gradle eklentisi 2.4.10'a yükseltildi. Güncel GitHub Actions koşuları Android, backend ve iOS işleri için başarılı. 2027-01-02'de yerel upload keystore ile imzalı Android App Bundle üretildi ve imzası doğrulandı. Kalanlar: auth/AI rate limit, kullanılmayan iki izin için karar, tam ekran/rol/hata matrisi, güncel promptlarla kör yeniden üretim, Google Play hazırlığı ve gerçek iOS cihaz kabulü.
 
 ### Android release imzası
 

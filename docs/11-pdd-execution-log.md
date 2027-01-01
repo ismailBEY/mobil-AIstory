@@ -332,3 +332,11 @@ Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört 
 - `flutter build appbundle --release --no-pub --dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api --verbose` başarılı tamamlandı. `build/app/outputs/bundle/release/app-release.aab` 50.2 MB üretildi.
 - `jarsigner -verify` AAB imzasını doğruladı. Gerçek `android/key.properties` ve upload keystore Git tarafından yok sayılıyor; ikisi de depoya eklenmedi.
 - Bu sonuç imzalı AAB üretimini doğrular; Google Play'e yükleme, Play Console yapılandırması ve gerçek mağaza kurulumu henüz yapılmadı.
+
+## PDD ortam ve sağlayıcı tutarlılığı — 2027-01-02
+
+- Eski güncel-durum ifadeleri Render dağıtımını, Supabase Postgres bağlantısını ve test sonuçlarını geride bırakmıştı. README, proje özeti, mimari, veri modeli, izlenebilirlik ve fonksiyonel gereksinim durumları güncel doğrulamayla eşitlendi.
+- Görev 02 veri promptu SQLite/Postgres ortam ayrımını, Postgres migration'larını ve gizli bağlantı değerlerinin backend'de kalmasını açıklar. Görev 07 ve story-learning modülü yerel Ollama ile Render Gemini sağlayıcılarının ortak çıktı sözleşmesini tanımlar. Görev 10/11 test ve dağıtım promptları güncel sağlayıcı, AAB ve ortam kabul adımlarını kullanır.
+- Mevcut API'deki kullanılmayan `story:moderate`/`user:update` izinleri, tamamlanmamış tam ekran durum matrisi, kör yeniden üretim ve auth/AI rate limit (web varsa CORS allowlist) açık iş olarak bırakıldı; uygulanmış gibi gösterilmedi.
+- Öğrenci proje adı, açıklaması ve GitHub bağlantısının ders Excel'ine girildiği kullanıcı tarafından tamamlandı olarak bildirildi; Excel dosyası depo dışında tutulur.
+- Bu tur yalnız dokümantasyon değişikliğidir; uygulama kodu veya testler çalıştırılmadı. Son kaydedilen çalıştırmalar: 47 Flutter testi ve 16 backend testi geçti.

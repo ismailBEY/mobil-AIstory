@@ -38,7 +38,7 @@ Okuma konumu kaydı lastPosition tam sayı ve completed boolean içerir. Geri y�
 
 ## İş kuralları
 
-Konu trim sonrası 1–160 karakter, seviye A1–C1 listesinden ve diller farklı olmalı. Ollama çıktısı 12–15 kaynak cümle, hedef dil çevirisi ve hedef dilde 5 soru, soru başına 4 seçenek içersin. İngilizce kaynak için sezgisel dil kontrolü uygulanır. Okuyucu başlık için structured_content.title, yoksa topic kullanır. Seviye/dil çipleri, kaynak metin, ayırıcı ve çeviri gösterir. Okuma konumunu kaydet kaydırma offset değerini yuvarlar; Anlama testine geç önce completed=true kaydeder. Okuyucu açılışında kayıtlı konumu içerik sınırına göre geri yükle.
+Konu trim sonrası 1–160 karakter, seviye A1–C1 listesinden ve diller farklı olmalı. Seçilen AI sağlayıcısı 12–15 kaynak/hedef cümle çifti, hedef dilde 5 soru ve soru başına 4 seçenek döndürmelidir. İngilizce kaynak için sezgisel dil kontrolü uygulanır. Okuyucu başlık için structured_content.title, yoksa topic kullanır. Seviye/dil çipleri, kaynak metin, ayırıcı ve çeviri gösterir. Okuma konumunu kaydet kaydırma offset değerini yuvarlar; Anlama testine geç önce completed=true kaydeder. Okuyucu açılışında kayıtlı konumu içerik sınırına göre geri yükle.
 
 ## API ve veri iletişimi
 
@@ -63,7 +63,7 @@ Başarılı üretim kitaplıkta görünür ve bildirim oluşturabilir. Test sonu
 
 ## Mimari ve kodlama kuralları
 
-StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen learning_screens.dart içinde yer alır. Üretimi ekran başına bir kez başlat. Dio istekleri ve GoRouter extra haritasını kullan; doğrudan id ile açılışta ayrıntıyı yükle. ScrollController ve metin controller nesnelerini dispose et. AI hikâye üretimini server/ollamaStoryService.js üzerinden sunucuda yürüt.
+StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen learning_screens.dart içinde yer alır. Üretimi ekran başına bir kez başlat. Dio istekleri ve GoRouter extra haritasını kullan; doğrudan id ile açılışta ayrıntıyı yükle. ScrollController ve metin controller nesnelerini dispose et. `server/server.js`, `STORY_PROVIDER` değerine göre `server/ollamaStoryService.js` veya `server/storyService.js` sağlayıcısını seçer. İki sağlayıcı aynı API ve StoryData sözleşmesini uygular.
 
 ## Test senaryoları
 
@@ -89,7 +89,7 @@ Ortak görünüm, kaynak sınırı ve doğrulama kuralları için [bağımsız �
 
 Bu modülün görevi [görev promptu](../prompts/07-story-learning-module.md) ile yürütülür. [Kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) ortaktır.
 
-**Sorumluluk:** learning_screens.dart içinde StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen. Sunucu üretimi ollamaStoryService.js içinde yürür.
+**Sorumluluk:** learning_screens.dart içinde StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen, QuizResultScreen. Sağlayıcı seçimi server.js içindedir; Ollama ve Gemini üretimi server/ollamaStoryService.js ve server/storyService.js dosyalarında yürür.
 **Yöntemler:** generateStory, loadStory, loadReadingProgress, saveReadingProgress, submitQuiz. Bekleme ekranı bir kez POST yapar. Ekran kapandıysa geç yanıt yönlendirme yapmaz.
 **Görünüm:** Formda seviye, konu, kaynak ve hedef dil, Hikâye oluştur sırası. A1/English/Turkish varsayılan. Okuyucuda başlık, seviye ve dil çipleri, 18 sp kaynak, ayırıcı, 17 sp çeviri, bilgi kartı ve eylemler sıralanır. Quizde beş ayrı soru kartı, her birinde dört tek seçim bulunur.
 **Veri:** POST /stories/generate level, topic, sourceLanguage, targetLanguage alır. structured_content title, sentences, quiz ve info içerir. 12–15 source/target çifti, 5 farklı soru, 4 farklı seçenek ve tek doğru cevap, summary ve üç keyPoints beklenir.
@@ -110,8 +110,8 @@ Görev 07 / Hikâye öğrenme. Gereksinimi, kullanılan promptu, değişen dosya
 
 Yeni hikâyeler 12–15 tam cümle içerir. Beş soru açık ayrıntı, olay sırası, karakterin nedeni, metinden çıkarım ve ana fikir üzerine kurulmalıdır. Her soruda dört farklı seçenek ve tek doğru yanıt bulunur. Sunucu uzunluğu ve soru biçimini doğrular. Anlamsal doğruluk model talimatına bağlıdır.
 
-Önceki Gemini doğrulama bilgisi [tarihsel kayıttadır](../08-test-plan.md). Yeni üretim Ollama üzerinden çalışır. Model beş farklı soru, her soruda dört seçenek ve tek doğru cevap, hedef dilde kısa özet ve üç öğrenme maddesi döndürür. Bilgiler `structured_content.info.summary` ve `keyPoints` içinde saklanır. Okuyucuda çevirinin altında Hikâye hakkında kartında gösterilir. Eski hikâyelerde bilgi yoksa kart gösterilmez. Önceki hikâyelerin soruları değiştirilmez.
+Hikâye sağlayıcısı ortama göre seçilir: yerel geliştirmede Ollama, Render'da Gemini. Her ikisi de beş farklı soru, her soruda dört seçenek ve tek doğru cevap, hedef dilde kısa özet ve üç öğrenme maddesi döndürür. Biçim ortak doğrulamadan geçer; anlamsal kalite ayrıca gözle incelenir. Bilgiler `structured_content.info.summary` ve `keyPoints` içinde saklanır. Okuyucuda çevirinin altında Hikâye hakkında kartında gösterilir. Eski hikâyelerde bilgi yoksa kart gösterilmez. Önceki hikâyelerin soruları değiştirilmez.
 
-## Ollama kabul sözleşmesi
+## Sağlayıcı kabul sözleşmesi
 
-Görev 07 içindeki Ollama üretim sözleşmesini uygula. 12–15 eşleşmiş cümle, beş farklı anlama sorusu, her soruda dört farklı seçenek, tek doğru seçenek ve hedef dilde özet ile üç bilgi maddesi beklenir. Biçim doğrulaması ile anlamsal kalite gözlemini ayrı kaydet. Biçim hatasında en çok bir tekrar yap, zaman aşımını ayrı sonuç olarak kaydet. Tam örnek [API belgesindedir](../16-api-examples.md).
+Görev 07 içindeki ortak sağlayıcı sözleşmesini uygula. Yerel Ollama ve uzak Gemini için aynı 12–15 eşleşmiş cümle, beş farklı anlama sorusu, her soruda dört farklı seçenek, tek doğru seçenek ve hedef dilde özet ile üç bilgi maddesi beklenir. Biçim doğrulaması ile anlamsal kalite gözlemini ayrı kaydet. Biçim hatasında en çok bir tekrar yap, zaman aşımını ayrı sonuç olarak kaydet. Tam örnek [API belgesindedir](../16-api-examples.md).

@@ -52,19 +52,27 @@
 | Adım | İş | Durum |
 |---:|---|---|
 | 1 | PDD kapsamı, gereksinim, mimari, veri modeli, ekran akışları ve prompt seti | Tamamlandı |
-| 2 | Veritabanı, güvenli migration, roller/izinler ve online CRUD API | Tamamlandı; yerel DB yedekli migration edildi |
+| 2 | Veritabanı, güvenli migration, roller/izinler ve online CRUD API | SQLite→Supabase Postgres geçişi tamamlandı; Render API aynı veritabanını kullanıyor |
 | 3 | Flutter API istemcisi, Riverpod auth, güvenli token ve yönlendirme | Tamamlandı |
 | 4 | Kayıt/giriş, dashboard, hikâye üretim/okuma ve anlama testi | Kodlandı; önceki Gemini ve Android giriş doğrulama bilgileri için `08-test-plan.md` kaydına bakın. |
 | 5 | Kütüphane, keşif, yer imi, yorum, rapor ve lider tablosu | Tamamlandı ve backend testinde doğrulandı |
 | 6 | Profil, ayarlar, bildirimler ve rol yönetimi | Tamamlandı; backend testinde doğrulandı |
-| 7 | Statik analiz, Flutter widget ve backend entegrasyon testleri, Android APK | Önceki kontroller geçti; Android giriş doğrulaması ve güncel ortamın sınırları `08-test-plan.md` içinde kayıtlı. Tam cihaz kabul testi bekliyor. |
-| 8 | Remote HTTPS deploy, secrets, GitHub CI çalıştırma ve release imzası | Dağıtım şablonu hazır; dış servis/hesap ayarı bekliyor |
+| 7 | Statik analiz, Flutter widget ve backend entegrasyon testleri, Android APK/AAB | Flutter debug çalışması ve Render hikâye üretimi doğrulandı; imzalı AAB üretildi ve imzası doğrulandı |
+| 8 | Remote HTTPS deploy, secrets, GitHub CI çalıştırma ve release imzası | Render/Supabase dağıtımı ve CI çalışıyor; mağaza gönderimi ve tam kabul matrisi açık |
 
-## Mevcut Durum (2026-12-09)
+## Başlangıç Durumu (2026-12-09)
 
 - 21 Flutter rotası gerçek API çağrılarıyla, auth redirect ve role göre değişen menü/işlemlerle uygulanmıştır.
 - Hikâye üretme/okuma, çeviri, server-side quiz, ilerleme, kişisel kitaplık, paylaşım, topluluk yorumu, leaderboard, profil, rapor, bildirim ve admin rol yönetimi akışları eklenmiştir.
 - Kelime kartı, Word Mastery ve cümle yapısı/gramer kategori ekranı mobil akışında yoktur; yeni AI hikâye çıktısında da bu bölümler istenmez.
 - Proje SQLite veritabanı yedeklenip migration'dan geçirilmiştir. Önce/sonra 8 hesap (artı dahili AI bot satırı) ve 7 hikâye korunmuş, migration sonrası 22 tablo ve 4 rol doğrulanmıştır.
 - `dart analyze`, kayıt ekranı widget testi, backend auth/RBAC/settings/report entegrasyon testi ve Android debug APK derlemesi geçmiştir.
-- Docker/Compose uzak backend şablonu ve Android/iOS/backend GitHub Actions workflow'u eklendi. Bulut HTTPS adresi ve mağaza yayını dış hesap/secrets gerektirdiği için henüz dağıtılmadı.
+- O tarihte Docker/Compose ve GitHub Actions şablonları hazırdı; bulut yayını henüz yapılmamıştı. Sonraki canlı ortam ve AAB doğrulaması `08-test-plan.md` ile `11-pdd-execution-log.md` içindedir.
+
+## Güncel Durum (2027-01-02)
+
+- Kullanıcıya dönük 21 ekran `04-screen-inventory.md` içinde tanımlıdır; splash ve erişim reddi rotaları ekran sayımına dahil değildir.
+- Supabase Postgres'te 22 tablo, dört rol ve 22/22 tabloda RLS doğrulandı. Render API Supabase veritabanına bağlanır.
+- Android emülatöründe giriş, Gemini ile hikâye üretimi, kitaplık ve quiz/XP akışı kullanıcı tarafından doğrulandı. Release AAB 50.2 MB üretildi ve imzası kontrol edildi.
+- Flutter testleri 47/47, backend testleri 16/16 geçti. Son CI kod koşuları Android, backend ve iOS işleri için başarılıdır.
+- Açıklar: izin kataloğundaki iki kullanılmayan izin, auth/AI rate limit ve web hedeflenirse CORS allowlist, tüm ekran/rol/hata kombinasyonlarının kabul matrisi, en güncel prompt setiyle kör yeniden üretim ve mağaza/iOS cihaz doğrulaması.
