@@ -313,6 +313,11 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 `server/server.js` içinde 41 HTTP rota tanımı bulundu. `npm test` kapsamındaki mevcut testler auth kayıt/giriş, ayar okuma-yazma, rapor ve istatistik, hikâye liste/detay/düzenleme/silme/paylaşma, quiz/soru/ilerleme, kitaplık yer imleri, topluluk yorum/moderasyon, bildirimler ve yönetim rol akışlarının bir bölümünü çalıştırıyor. Ollama, bildirim ve quiz puanlama yardımcıları ayrı birim testleriyle kapsanıyor.
 
-Otomatik testlerde doğrudan çağrısı görülmeyen rota/akışlar: `/api/auth/me`, `/api/user/profile-picture` (PATCH/DELETE), `/api/user/change-password`, `/api/partners`, `/api/messages/:partnerId`, `/api/messages`, `/api/messages/bot`, `/api/translate`, `/api/user/profile` (PATCH), `/api/leaderboard` ve `/api/stories/generate` başarılı üretim/sağlayıcı hata akışı. Hikâye üretme rotası yalnızca viewer rolü için reddedilme durumu ile yoklanıyor. Geçersiz JWT, geniş auth doğrulaması ve API hata yanıtları da ayrı ayrı tüm rotalar için kapsanmıyor.
+Önceki kapsam incelemesinde işaretlenen `/api/auth/me`, `/api/user/profile-picture` (PATCH/DELETE), `/api/user/change-password` ve `/api/user/profile` (PATCH) akışları 2027-01-01 itibarıyla geçici SQLite entegrasyon testine eklendi. Kalan doğrudan test boşlukları: `/api/partners`, `/api/messages/:partnerId`, `/api/messages`, `/api/messages/bot`, `/api/translate`, `/api/leaderboard` ve `/api/stories/generate` başarılı üretim/sağlayıcı hata akışı. Hikâye üretme rotası hâlâ yalnızca viewer rolü reddiyle yoklanıyor. Geçersiz JWT ve tüm rotalar için kapsamlı hata yanıtı matrisi de tamamlanmadı.
 
-Bu liste rota kapsamı incelemesidir; ek test eklenmedi. Üretim rotasının başarılı uçtan uca testi model sağlayıcısı erişimi gerektirir. Kalan rotaları dış servise bağlı olmayan hesap/profil akışlarından başlayarak küçük gruplar halinde test etmek gerekir.
+Kalan rota listesi kapsam incelemesidir. Üretim rotasının başarılı uçtan uca testi model sağlayıcısı erişimi gerektirir.
+
+
+## Hesap API rotaları için entegrasyon testleri — 2027-01-01
+
+Geçici SQLite sunucu entegrasyon senaryosuna `/api/auth/me`, `/api/user/profile`, `/api/user/profile-picture` ve `/api/user/change-password` doğrulamaları eklendi. Hesap okuma için yetkisiz/başarılı istek; profil adı değişikliği ve yeniden okuma; boş avatar reddi, avatar kaydetme/silme; parola alanı eksik, mevcut parola yanlış, kısa yeni parola reddi ve başarılı değişim sonrası eski/yeni parolayla giriş sonuçları kontrol edildi. `npm test` tekrar çalıştırıldı ve 14 testin tümü geçti.

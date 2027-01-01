@@ -141,6 +141,63 @@ test('auth, role authorization, and admin role assignment', async () => {
         const learnerSession = await learnerLogin.json();
         const learnerHeaders = { Authorization: `Bearer ${learnerSession.token}` };
 
+        assert.equal((await fetch(`${base}/auth/me`)).status, 401);
+        const currentAccountResponse = await fetch(`${base}/auth/me`, { headers: learnerHeaders });
+        assert.equal(currentAccountResponse.status, 200);
+        const currentAccount = await currentAccountResponse.json();
+        assert.equal(currentAccount.username, learner.username);
+        assert.deepEqual(currentAccount.roles, ['learner']);
+
+        const profileUpdate = await fetch(`${base}/user/profile`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: `renamed_${process.pid}` }),
+        });
+        assert.equal(profileUpdate.status, 200);
+        assert.equal((await (await fetch(`${base}/auth/me`, { headers: learnerHeaders })).json()).username, `renamed_${process.pid}`);
+
+        const missingAvatar = await fetch(`${base}/user/profile-picture`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' }, body: JSON.stringify({}),
+        });
+        assert.equal(missingAvatar.status, 400);
+        const avatar = 'data:image/png;base64,dGVzdA==';
+        const avatarUpdate = await fetch(`${base}/user/profile-picture`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ avatar }),
+        });
+        assert.equal(avatarUpdate.status, 200);
+        assert.equal((await (await fetch(`${base}/auth/me`, { headers: learnerHeaders })).json()).avatar, avatar);
+        assert.equal((await fetch(`${base}/user/profile-picture`, { method: 'DELETE', headers: learnerHeaders })).status, 200);
+        assert.equal((await (await fetch(`${base}/auth/me`, { headers: learnerHeaders })).json()).avatar, null);
+
+        const missingPasswordFields = await fetch(`${base}/user/change-password`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ currentPassword: password }),
+        });
+        assert.equal(missingPasswordFields.status, 400);
+        const wrongCurrentPassword = await fetch(`${base}/user/change-password`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ currentPassword: 'incorrect-password', newPassword: 'new-test-password' }),
+        });
+        assert.equal(wrongCurrentPassword.status, 400);
+        const shortNewPassword = await fetch(`${base}/user/change-password`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ currentPassword: password, newPassword: 'short' }),
+        });
+        assert.equal(shortNewPassword.status, 400);
+        const changedPassword = await fetch(`${base}/user/change-password`, {
+            method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ currentPassword: password, newPassword: 'new-test-password' }),
+        });
+        assert.equal(changedPassword.status, 200);
+        assert.equal((await fetch(`${base}/auth/login`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: `renamed_${process.pid}`, password }),
+        })).status, 400);
+        assert.equal((await fetch(`${base}/auth/login`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: `renamed_${process.pid}`, password: 'new-test-password' }),
+        })).status, 200);
+
         assert.equal((await fetch(`${base}/user/stats`, { headers: learnerHeaders })).status, 200);
         assert.equal((await fetch(`${base}/admin/users`, { headers: learnerHeaders })).status, 403);
         assert.equal((await fetch(`${base}/stories`)).status, 401);

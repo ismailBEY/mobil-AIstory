@@ -264,4 +264,9 @@ Responsive Flutter testi 320×640 ve 800×1000 boyutlarında çalıştırıldı;
 
 ## Backend rota kapsamı incelemesi — 2027-01-01
 
-`server/server.js` içindeki 41 HTTP rota tanımı test dosyalarıyla karşılaştırıldı. Otomatik paket auth kayıt/giriş, ayar/rapor, hikâye ve quiz, ilerleme, yer imleri, yorum/moderasyon, bildirim ve bazı rol akışlarını kapsıyor; Ollama doğrulama, bildirim üretimi ve quiz puanlaması yardımcı testleri de var. `/api/auth/me`, profil fotoğrafı, parola değiştirme, partner/mesaj/çeviri, profil güncelleme, lider tablosu ve başarılı hikâye üretimi akışlarında doğrudan otomatik çağrı bulunmuyor. AI üretim rotası yalnızca yetkisiz rol reddiyle test ediliyor. Eksik rotalar ve tüm hata biçimleri henüz otomatik kabul kapsamına alınmadı; bu turda yeni test yazılmadı.
+`server/server.js` içindeki 41 HTTP rota tanımı test dosyalarıyla karşılaştırıldı. Otomatik paket auth kayıt/giriş, ayar/rapor, hikâye ve quiz, ilerleme, yer imleri, yorum/moderasyon, bildirim ve bazı rol akışlarını kapsıyor; Ollama doğrulama, bildirim üretimi ve quiz puanlaması yardımcı testleri de var. İlk incelemede eksik görünen `/api/auth/me`, profil fotoğrafı, parola değiştirme ve profil güncelleme rotaları sonraki turda geçici SQLite entegrasyon testine eklendi. Partner/mesaj/çeviri, lider tablosu ve başarılı AI üretimi hâlâ açık test boşluklarıdır.
+
+
+## Hesap API rotaları için entegrasyon testleri — 2027-01-01
+
+Geçici SQLite entegrasyon testine auth/me, profil adı, avatar ekleme/silme ve parola değiştirme akışları eklendi. Yanlış/eksik veri ve geçerli akışlar doğrulandı. İlk test denemesinde iki beklenti düzeltildi: API hatalı girişte 401 değil 400 döndürüyor ve profil adı değişince yeni adla giriş yapılmalı. Son `npm test` çalıştırmasında 14/14 test geçti.
