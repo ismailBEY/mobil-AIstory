@@ -157,3 +157,7 @@ Yorum yüklemesi tekrar denendiğinde eski hata durumu temizlenir. Örnek yanıt
 Beş sorunun küçük ekranda kaydırılarak kullanılabilirliği test edildi. Okuyucu ve quiz ekranlarında başarılı yeniden yükleme sonrası eski hata durumunun kalması düzeltildi. Flutter analiz ve 31 test geçti. Gerçek cihaz doğrulaması yapılmadı.
 
 15 hikâyelik kitaplıkta son öğeye kaydırma testi eklendi. Son doğrulamada 32 Flutter testi geçti.
+
+## Android okuyucu ve quiz kabulü
+
+Güncel debug APK emülatöre kuruldu. Kitaplıktan okuyucuya ve beş soruluk quize geçiş, seçim, sonuç ekranı ve yeniden deneme gözlendi. Sonuç 0/5 idi. Eski içerikte soru kalitesi sorunları görüldü. Bağlantı kesintisi doğrulanmadı. Ayrıntılar docs/08-test-plan.md içindedir.

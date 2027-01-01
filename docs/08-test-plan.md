@@ -161,3 +161,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Flutter analiz temiz ve 31 test geçti. Gerçek cihazda bu turda kontrol yapılmadı.
 
 - Ek olarak 15 hikâyelik kitaplığın son öğesine küçük ekranda kaydırılarak erişildi. Toplam 32 Flutter testi geçti.
+
+## Android emülatöründe okuyucu ve quiz
+
+- Güncel x86_64 debug APK mevcut veriler korunarak kuruldu. Kitaplık, hikâye ayrıntısı, çift dilli okuyucu, beş soru önizlemesi ve quiz açıldı.
+- Beş soruya seçim yapılarak sonuç ekranına geçildi. Ekran 0/5 ve +0 XP gösterdi. Tekrar denemede seçimler temizlendi. Bu sonuç tek başına puan hesabının doğruluğunu kanıtlamaz.
+- Eski hikâyede bazı soru ve seçeneklerin anlamı zayıftı. Bağlantı kesilmesi ve geri gelmesi bu turda denenmedi.
