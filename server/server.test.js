@@ -93,7 +93,7 @@ test('auth, role authorization, and admin role assignment', async () => {
 
     try {
         await createLegacyDatabase(databasePath, legacyUser);
-        child = spawn(process.execPath, ['server.js'], {
+        child = spawn(process.execPath, ['--require', path.join(serverDirectory, 'testServiceMocks.js'), 'server.js'], {
             cwd: serverDirectory,
             env: {
                 ...process.env,
@@ -147,6 +147,9 @@ test('auth, role authorization, and admin role assignment', async () => {
         const currentAccount = await currentAccountResponse.json();
         assert.equal(currentAccount.username, learner.username);
         assert.deepEqual(currentAccount.roles, ['learner']);
+        assert.equal((await fetch(`${base}/auth/me`, {
+            headers: { Authorization: 'Bearer invalid-test-token' },
+        })).status, 401);
 
         const profileUpdate = await fetch(`${base}/user/profile`, {
             method: 'PATCH', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
@@ -247,6 +250,84 @@ test('auth, role authorization, and admin role assignment', async () => {
 
         const story = await seedStoryForUser(databasePath, learnerSession.user.id);
         const privateStory = await seedStoryForUser(databasePath, adminSession.user.id);
+        const partnersResponse = await fetch(`${base}/partners`, { headers: learnerHeaders });
+        assert.equal(partnersResponse.status, 200);
+        assert.ok((await partnersResponse.json()).some((partner) => partner.id === adminSession.user.id));
+
+        const emptyConversation = await fetch(`${base}/messages/${adminSession.user.id}`, { headers: learnerHeaders });
+        assert.equal(emptyConversation.status, 200);
+        assert.deepEqual(await emptyConversation.json(), []);
+        const missingMessageFields = await fetch(`${base}/messages`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ receiverId: adminSession.user.id }),
+        });
+        assert.equal(missingMessageFields.status, 400);
+        const sentMessage = await fetch(`${base}/messages`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ receiverId: adminSession.user.id, text: 'Hello from the test.' }),
+        });
+        assert.equal(sentMessage.status, 200);
+        assert.equal((await sentMessage.json()).text, 'Hello from the test.');
+        const conversation = await fetch(`${base}/messages/${adminSession.user.id}`, { headers: learnerHeaders });
+        assert.equal((await conversation.json()).length, 1);
+
+        assert.equal((await fetch(`${base}/messages/bot`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' }, body: JSON.stringify({}),
+        })).status, 400);
+        const botReply = await fetch(`${base}/messages/bot`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: 'How do I say hello?', history: [], language: 'English' }),
+        });
+        assert.equal(botReply.status, 200);
+        assert.equal((await botReply.json()).text, 'Mock tutor response: How do I say hello?');
+        assert.equal((await fetch(`${base}/messages/bot`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: 'Mock provider failure' }),
+        })).status, 500);
+
+        assert.equal((await fetch(`${base}/translate`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' }, body: JSON.stringify({}),
+        })).status, 400);
+        const translation = await fetch(`${base}/translate`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: 'Good morning', targetLanguage: 'Turkish' }),
+        });
+        assert.equal(translation.status, 200);
+        assert.equal((await translation.json()).translation, 'Mock Turkish translation: Good morning');
+        assert.equal((await fetch(`${base}/translate`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: 'Mock provider failure' }),
+        })).status, 500);
+
+        const leaderboard = await fetch(`${base}/leaderboard`, { headers: learnerHeaders });
+        assert.equal(leaderboard.status, 200);
+        assert.ok((await leaderboard.json()).some((entry) => entry.username === `renamed_${process.pid}`));
+
+        const invalidStoryRequest = await fetch(`${base}/stories/generate`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ level: 'A9', topic: 'Test topic' }),
+        });
+        assert.equal(invalidStoryRequest.status, 400);
+        const providerFailure = await fetch(`${base}/stories/generate`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ level: 'A1', topic: 'Mock provider failure' }),
+        });
+        assert.equal(providerFailure.status, 503);
+        assert.equal((await (await fetch(`${base}/stories`, { headers: learnerHeaders })).json()).length, 1);
+        const generatedStory = await fetch(`${base}/stories/generate`, {
+            method: 'POST', headers: { ...learnerHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ level: 'A1', topic: 'A deterministic test story', sourceLanguage: 'English', targetLanguage: 'Turkish' }),
+        });
+        assert.equal(generatedStory.status, 201);
+        const generatedStoryData = await generatedStory.json();
+        assert.equal(generatedStoryData.structured_content.sentences.length, 12);
+        assert.equal(generatedStoryData.structured_content.quiz.length, 5);
+        assert.ok(generatedStoryData.source_text.includes('The test character'));
+        assert.ok(generatedStoryData.translated_text.includes('Deneme karakteri'));
+        const generatedQuestions = await fetch(`${base}/stories/${generatedStoryData.id}/questions`, { headers: learnerHeaders });
+        assert.equal((await generatedQuestions.json()).length, 5);
+        assert.equal((await (await fetch(`${base}/stories`, { headers: learnerHeaders })).json()).length, 2);
+
         assert.equal((await fetch(`${base}/stories/${privateStory.storyId}`, { headers: learnerHeaders })).status, 404);
         assert.equal((await fetch(`${base}/stories/${privateStory.storyId}`, {
             method: 'DELETE', headers: learnerHeaders,
@@ -257,7 +338,7 @@ test('auth, role authorization, and admin role assignment', async () => {
         })).status, 404);
         const storyList = await fetch(`${base}/stories`, { headers: learnerHeaders });
         assert.equal(storyList.status, 200);
-        assert.equal((await storyList.json()).length, 1);
+        assert.equal((await storyList.json()).length, 2);
 
         const questionsResponse = await fetch(`${base}/stories/${story.storyId}/questions`, { headers: learnerHeaders });
         assert.equal(questionsResponse.status, 200);

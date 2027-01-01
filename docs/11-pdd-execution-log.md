@@ -264,9 +264,14 @@ Responsive Flutter testi 320×640 ve 800×1000 boyutlarında çalıştırıldı;
 
 ## Backend rota kapsamı incelemesi — 2027-01-01
 
-`server/server.js` içindeki 41 HTTP rota tanımı test dosyalarıyla karşılaştırıldı. Otomatik paket auth kayıt/giriş, ayar/rapor, hikâye ve quiz, ilerleme, yer imleri, yorum/moderasyon, bildirim ve bazı rol akışlarını kapsıyor; Ollama doğrulama, bildirim üretimi ve quiz puanlaması yardımcı testleri de var. İlk incelemede eksik görünen `/api/auth/me`, profil fotoğrafı, parola değiştirme ve profil güncelleme rotaları sonraki turda geçici SQLite entegrasyon testine eklendi. Partner/mesaj/çeviri, lider tablosu ve başarılı AI üretimi hâlâ açık test boşluklarıdır.
+`server/server.js` içindeki 41 HTTP rota tanımı test dosyalarıyla karşılaştırıldı. Otomatik paket auth kayıt/giriş, ayar/rapor, hikâye ve quiz, ilerleme, yer imleri, yorum/moderasyon, bildirim ve bazı rol akışlarını kapsıyor; Ollama doğrulama, bildirim üretimi ve quiz puanlaması yardımcı testleri de var. İlk incelemede eksik görünen auth/profil akışları sonraki turda entegrasyon testine eklendi. 2027-01-01 tamamlamasında partner, mesaj, bot, çeviri, lider tablosu ve hikâye üretimi rotaları da deterministik test servisleriyle çağrıldı. Kapsam her rotanın temel yolunu içeriyor; her olası doğrulama/hata/rol kombinasyonunu değil.
 
 
 ## Hesap API rotaları için entegrasyon testleri — 2027-01-01
 
 Geçici SQLite entegrasyon testine auth/me, profil adı, avatar ekleme/silme ve parola değiştirme akışları eklendi. Yanlış/eksik veri ve geçerli akışlar doğrulandı. İlk test denemesinde iki beklenti düzeltildi: API hatalı girişte 401 değil 400 döndürüyor ve profil adı değişince yeni adla giriş yapılmalı. Son `npm test` çalıştırmasında 14/14 test geçti.
+
+
+## Kalan backend rotalarının entegrasyon testleri — 2027-01-01
+
+Test alt süreci için `testServiceMocks.js` eklendi; story, chat ve translation servislerini kontrollü sonuçlarla taklit ediyor. Partner listesi, mesaj gönderme/okuma, bot sohbeti, çeviri ve lider tablosu başarı akışları; boş istek ve servis hataları; hikâye üretiminin geçersiz girdi, sağlayıcı hatası ve başarılı kayıt akışı test edildi. Başarılı üretim sonucu 12 cümle, 5 soru ve API’de kaydedilmiş soru listesiyle doğrulandı. Auth/me için hatalı bearer token reddi eklendi. Tüm 41 rota tanımı en az bir temel çağrı ile kapsanıyor; bu canlı model entegrasyonu veya bütün rol/hata kombinasyonlarının eksiksizliği anlamına gelmiyor. Son `npm test`: 14/14 geçti.

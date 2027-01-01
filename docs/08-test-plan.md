@@ -321,3 +321,8 @@ Kalan rota listesi kapsam incelemesidir. Üretim rotasının başarılı uçtan 
 ## Hesap API rotaları için entegrasyon testleri — 2027-01-01
 
 Geçici SQLite sunucu entegrasyon senaryosuna `/api/auth/me`, `/api/user/profile`, `/api/user/profile-picture` ve `/api/user/change-password` doğrulamaları eklendi. Hesap okuma için yetkisiz/başarılı istek; profil adı değişikliği ve yeniden okuma; boş avatar reddi, avatar kaydetme/silme; parola alanı eksik, mevcut parola yanlış, kısa yeni parola reddi ve başarılı değişim sonrası eski/yeni parolayla giriş sonuçları kontrol edildi. `npm test` tekrar çalıştırıldı ve 14 testin tümü geçti.
+
+
+## Kalan backend rotalarının entegrasyon testleri — 2027-01-01
+
+Entegrasyon test sunucusu, test alt sürecinde yüklenen `server/testServiceMocks.js` ile deterministik hikâye/sohbet/çeviri yanıtları kullanıyor; uygulama kaynak kodundaki servis bağlantıları değiştirilmedi. Partner listesi, bire bir mesaj okuma/gönderme, bot mesajı, çeviri, lider tablosu ve hikâye üretimi rotalarına temel başarı ve ilgili girdi/sağlayıcı hata istekleri eklendi. Başarılı hikâye üretimi 12 kaynak/çeviri cümlesi, 5 soru ve soru endpoint’ine kaydıyla doğrulandı. Geçersiz bearer token da auth/me üzerinde 401 verdi. Böylece 41 rota tanımının her biri pakette en az bir temel çağrıya sahip; tüm hata ve rol permütasyonlarının tam matrisi hâlâ kapsam dışında. `npm test` son çalıştırmada 14/14 geçti.
