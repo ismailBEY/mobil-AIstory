@@ -253,3 +253,7 @@ Emülatörde bildirim tercihi kapatılıp kaydedildi; uygulama yeniden açılın
 ## Android öğrenme seviyesi ve ana dil tercihi kalıcılığı
 
 Ayarlar ekranında öğrenme seviyesi A2 ve ana dil English olarak değiştirildi, kaydedildi ve uygulama yeniden başlatıldı. Değerler yeniden açılan ayarlar ekranında korundu. Ardından test hesabının önceki A1 ve Turkish tercihleri geri yüklendi; yeniden başlatma sonrası A1, Turkish, Sistem teması ve bildirimlerin açık olduğu doğrulandı.
+
+## Backend otomatik test paketi — 2027-01-01
+
+`server/` dizininde `npm test` çalıştırıldı. `server.test.js`, `ollamaStoryService.test.js`, `learningNotifications.test.js` ve `quizScoring.test.js` içindeki 14 testin tamamı geçti (0 başarısız, 0 atlanan). Paket auth ve rol izinleri, Ollama çıktı doğrulaması, bildirim tercih/tekrar kontrolü ve quiz puanlamasını kapsadı. Tüm API rota matrisi, migration/rate-limit senaryoları ve uzak HTTPS ortamı bu test sonucuyla doğrulanmış sayılmaz. Supabase bağlantısı yapılmadı.

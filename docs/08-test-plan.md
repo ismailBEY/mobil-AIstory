@@ -62,7 +62,7 @@ Otomatik Flutter widget testleri kayıt, hikâye formu, kitaplık, keşif, quiz,
 
 ## Kalan doğrulama işleri
 
-- Ollama doğrulama testleri ayrı olarak `node --test server/ollamaStoryService.test.js` ile çalıştırıldı; üç test geçti. Mevcut `npm test` komutu yalnızca `server.test.js` dosyasını çalıştırır.
+- Backend testleri `server/` dizinindeki `npm test` komutuyla `server.test.js`, `ollamaStoryService.test.js`, `learningNotifications.test.js` ve `quizScoring.test.js` dosyalarında çalışır. 2027-01-01 tarihinde 14 testin tamamı geçti.
 - Tam backend test takımının güncel sürümle yeniden çalıştırılması, tüm rotaların otomatik doğrulanması ve farklı ekran boyutlarının kontrolü bekliyor.
 - Uzak HTTPS ortamı, mağaza derlemeleri ve yayın doğrulaması bekliyor. Yerel cihaz akışı bu kontrollerin yerine geçmez.
 
@@ -298,3 +298,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Ayarlar A2 ve English olarak kaydedildi. Uygulama zorla kapatılıp yeniden açıldı; ayarlar ekranında A2 ve English değerleri yüklendi.
 - Doğrulama bitince test hesabının başlangıç tercihleri A1 ve Turkish olarak yeniden kaydedildi.
 - Uygulama tekrar başlatıldı ve ayarlar ekranında A1, Turkish, Sistem teması ve açık bildirim tercihi doğrulandı.
+
+
+## Backend otomatik test paketi — 2027-01-01
+
+`server/` dizininde `npm test` çalıştırıldı. Dört test dosyasındaki 14 testin tamamı geçti; başarısız, atlanan veya iptal edilen test yok. Kapsam auth/rol yetkisi, Ollama hikâye biçimi doğrulaması, öğrenme bildirimleri ve quiz puanlamasını içeriyor. Bu sonuç tanımlı otomatik paketin başarılı olduğunu gösterir; belgelenen tüm 21 rota matrisi, migration senaryoları, rate limit ve uzak HTTPS doğrulamasının tamamlandığı anlamına gelmez. Supabase entegrasyonu yapılmadı.
