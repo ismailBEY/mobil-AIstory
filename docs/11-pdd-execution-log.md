@@ -257,3 +257,7 @@ Ayarlar ekranında öğrenme seviyesi A2 ve ana dil English olarak değiştirild
 ## Backend otomatik test paketi — 2027-01-01
 
 `server/` dizininde `npm test` çalıştırıldı. `server.test.js`, `ollamaStoryService.test.js`, `learningNotifications.test.js` ve `quizScoring.test.js` içindeki 14 testin tamamı geçti (0 başarısız, 0 atlanan). Paket auth ve rol izinleri, Ollama çıktı doğrulaması, bildirim tercih/tekrar kontrolü ve quiz puanlamasını kapsadı. Tüm API rota matrisi, migration/rate-limit senaryoları ve uzak HTTPS ortamı bu test sonucuyla doğrulanmış sayılmaz. Supabase bağlantısı yapılmadı.
+
+## Responsive ekran kontrolü — 2027-01-01
+
+Responsive Flutter testi 320×640 ve 800×1000 boyutlarında çalıştırıldı; altı test geçti. Büyük metin ile öğrenme ekranları ve formlar, ayrıca küçük ekranda kitaplık listesi ve quiz etkileşimi doğrulandı. Android emülatörünün ölçüsü 400×800 dp olacak şekilde değiştirildi; ana sayfa ve profil ekranında görsel taşma görülmedi. Sonrasında emülatörün özgün 1080×2400 / 420 dpi ayarı geri yüklendi. Diğer tüm rotalar/platformlar bu canlı kontrolde kapsanmadı.

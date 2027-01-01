@@ -63,7 +63,7 @@ Otomatik Flutter widget testleri kayıt, hikâye formu, kitaplık, keşif, quiz,
 ## Kalan doğrulama işleri
 
 - Backend testleri `server/` dizinindeki `npm test` komutuyla `server.test.js`, `ollamaStoryService.test.js`, `learningNotifications.test.js` ve `quizScoring.test.js` dosyalarında çalışır. 2027-01-01 tarihinde 14 testin tamamı geçti.
-- Tam backend test takımının güncel sürümle yeniden çalıştırılması, tüm rotaların otomatik doğrulanması ve farklı ekran boyutlarının kontrolü bekliyor.
+- Backend paket testleri 2027-01-01 tarihinde geçti. `responsive_views_test.dart` 320×640 ve 800×1000 boyutlarında altı testi geçti; Android emülatöründe 400×800 dp ana sayfa ve profil görünümü kontrol edildi. Tüm rotaların otomatik doğrulaması ve diğer ekran/platform kombinasyonları hâlâ kapsam dışı.
 - Uzak HTTPS ortamı, mağaza derlemeleri ve yayın doğrulaması bekliyor. Yerel cihaz akışı bu kontrollerin yerine geçmez.
 
 ## Uçtan uca demo
@@ -303,3 +303,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 ## Backend otomatik test paketi — 2027-01-01
 
 `server/` dizininde `npm test` çalıştırıldı. Dört test dosyasındaki 14 testin tamamı geçti; başarısız, atlanan veya iptal edilen test yok. Kapsam auth/rol yetkisi, Ollama hikâye biçimi doğrulaması, öğrenme bildirimleri ve quiz puanlamasını içeriyor. Bu sonuç tanımlı otomatik paketin başarılı olduğunu gösterir; belgelenen tüm 21 rota matrisi, migration senaryoları, rate limit ve uzak HTTPS doğrulamasının tamamlandığı anlamına gelmez. Supabase entegrasyonu yapılmadı.
+
+
+## Responsive ekran kontrolü — 2027-01-01
+
+`flutter test test/responsive_views_test.dart --no-pub --reporter expanded` başarılı oldu: 320×640 ve 800×1000 test boyutlarında altı test geçti. Testler büyük metinle öğrenme ekranlarını ve formları, küçük ekranda kitaplık kaydırmasını ve quiz seçenek/gönderim erişimini kapsıyor. Android emülatörü 800×1600 fiziksel piksel / 320 dpi (400×800 dp) ayarına alındı; ana sayfa ve profil ekranları açıldı ve görsel taşma görülmedi. Emülatör 1080×2400 / 420 dpi ayarına geri döndürüldü. Bu kontrol diğer bütün rotaların ve iOS cihazlarının responsive kabulünü kanıtlamaz.
