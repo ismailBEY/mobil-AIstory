@@ -29,6 +29,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       if (mounted) {
         setState(() {
           _profile = asMap(response.data);
+          _error = null;
           _loading = false;
         });
       }
@@ -180,6 +181,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   bool _loading = true;
   bool _saving = false;
   String? _error;
+  String? _loadError;
   @override
   void initState() {
     super.initState();
@@ -198,13 +200,14 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       if (mounted) {
         setState(() {
           _username.text = asMap(response.data)['username']?.toString() ?? '';
+          _loadError = null;
           _loading = false;
         });
       }
     } catch (error) {
       if (mounted) {
         setState(() {
-          _error = readableError(error);
+          _loadError = readableError(error);
           _loading = false;
         });
       }
@@ -242,6 +245,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     title: 'Profili düzenle',
     child: _loading
         ? const LoadingPanel()
+        : _loadError != null
+        ? ErrorPanel(message: _loadError!, onRetry: _load)
         : ListView(
             padding: const EdgeInsets.all(20),
             children: [
@@ -285,6 +290,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   bool _loading = true;
   bool _saving = false;
   String? _error;
+  String? _loadError;
   @override
   void initState() {
     super.initState();
@@ -303,13 +309,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           _notifications =
               data['notifications_enabled'] == 1 ||
               data['notifications_enabled'] == true;
+          _loadError = null;
           _loading = false;
         });
       }
     } catch (error) {
       if (mounted) {
         setState(() {
-          _error = readableError(error);
+          _loadError = readableError(error);
           _loading = false;
         });
       }
@@ -350,6 +357,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     title: 'Ayarlar',
     child: _loading
         ? const LoadingPanel()
+        : _loadError != null
+        ? ErrorPanel(message: _loadError!, onRetry: _load)
         : ListView(
             padding: const EdgeInsets.all(20),
             children: [
@@ -428,6 +437,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       if (mounted) {
         setState(() {
           _items = asMapList(response.data);
+          _error = null;
           _loading = false;
         });
       }
@@ -534,6 +544,7 @@ class _ActivityReportScreenState extends ConsumerState<ActivityReportScreen> {
         setState(() {
           _report = asMap(responses[0].data);
           _attempts = asMapList(responses[1].data);
+          _error = null;
           _loading = false;
         });
       }

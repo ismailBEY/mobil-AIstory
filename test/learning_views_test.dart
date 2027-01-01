@@ -45,6 +45,87 @@ Widget testView(
 }
 
 void main() {
+  final retryCases = <(String, Widget, Map<String, dynamic>, String)>[
+    (
+      'explore',
+      const ExploreScreen(),
+      {'stories/explore': []},
+      'Henüz paylaşılan hikâye yok',
+    ),
+    (
+      'leaderboard',
+      const LeaderboardScreen(),
+      {'leaderboard': []},
+      'Sıralama hazır değil',
+    ),
+    ('search', const LibrarySearchScreen(), {'stories': []}, 'Kitaplıkta ara'),
+    (
+      'profile',
+      const ProfileScreen(),
+      {
+        'auth/me': {'username': 'deniz'},
+      },
+      'deniz',
+    ),
+    (
+      'edit profile',
+      const EditProfileScreen(),
+      {
+        'auth/me': {'username': 'deniz'},
+      },
+      'Değişiklikleri kaydet',
+    ),
+    (
+      'story detail',
+      const StoryDetailScreen(storyId: '12'),
+      {
+        'stories/12': {'id': 12, 'topic': 'Lost cat'},
+      },
+      'Hikâyeyi oku',
+    ),
+    (
+      'settings',
+      const SettingsScreen(),
+      {
+        'user/settings': {
+          'preferred_level': 'A2',
+          'native_language': 'Turkish',
+          'theme': 'system',
+          'notifications_enabled': 1,
+        },
+      },
+      'Ayarları kaydet',
+    ),
+    (
+      'notifications',
+      const NotificationsScreen(),
+      {'user/notifications': []},
+      'Yeni bildirimin yok',
+    ),
+    (
+      'report',
+      const ActivityReportScreen(),
+      {
+        'user/report': {'storiesThisWeek': 1},
+        'user/quiz-attempts': [],
+      },
+      'Bu hafta oluşturulan hikâye',
+    ),
+  ];
+  for (final (name, screen, successfulResponses, expected) in retryCases) {
+    testWidgets('$name recovers after a connection failure', (tester) async {
+      final responses = <String, dynamic>{};
+      await tester.pumpWidget(testView(screen, responses));
+      await tester.pumpAndSettle();
+      expect(find.text('Tekrar dene'), findsOneWidget);
+      responses.addAll(successfulResponses);
+      await tester.tap(find.text('Tekrar dene'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tekrar dene'), findsNothing);
+      expect(find.text(expected), findsWidgets);
+    });
+  }
+
   testWidgets('story generator rejects an empty topic', (tester) async {
     await tester.pumpWidget(testView(const StoryGeneratorScreen(), {}));
     await tester.tap(find.text('Hikâye oluştur'));

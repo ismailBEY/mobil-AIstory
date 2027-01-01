@@ -857,6 +857,7 @@ class _LibrarySearchScreenState extends ConsumerState<LibrarySearchScreen> {
       if (mounted) {
         setState(() {
           _stories = asMapList(response.data);
+          _error = null;
           _loading = false;
         });
       }
@@ -968,6 +969,7 @@ class _StoryDetailScreenState extends ConsumerState<StoryDetailScreen> {
       if (mounted) {
         setState(() {
           _story = asMap(response.data);
+          _error = null;
           _loading = false;
         });
       }
@@ -1108,6 +1110,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       if (mounted) {
         setState(() {
           _stories = asMapList(response.data);
+          _error = null;
           _loading = false;
         });
       }
@@ -1342,6 +1345,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
       if (mounted) {
         setState(() {
           _users = asMapList(response.data);
+          _error = null;
           _loading = false;
         });
       }

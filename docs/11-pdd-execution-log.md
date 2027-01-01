@@ -161,3 +161,7 @@ Beş sorunun küçük ekranda kaydırılarak kullanılabilirliği test edildi. O
 ## Android okuyucu ve quiz kabulü
 
 Güncel debug APK emülatöre kuruldu. Kitaplıktan okuyucuya ve beş soruluk quize geçiş, seçim, sonuç ekranı ve yeniden deneme gözlendi. Sonuç 0/5 idi. Eski içerikte soru kalitesi sorunları görüldü. Bağlantı kesintisi doğrulanmadı. Ayrıntılar docs/08-test-plan.md içindedir.
+
+## Bağlantı hatasından dönüş
+
+Dokuz ekranda örnek yanıtlarla yeniden yükleme kontrol edildi. Eski hata durumları temizlendi ve iki forma ilk yükleme için tekrar deneme eklendi. Flutter analiz ve 41 test geçti. Cihaz ağı değiştirilmedi.

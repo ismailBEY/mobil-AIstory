@@ -167,3 +167,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Güncel x86_64 debug APK mevcut veriler korunarak kuruldu. Kitaplık, hikâye ayrıntısı, çift dilli okuyucu, beş soru önizlemesi ve quiz açıldı.
 - Beş soruya seçim yapılarak sonuç ekranına geçildi. Ekran 0/5 ve +0 XP gösterdi. Tekrar denemede seçimler temizlendi. Bu sonuç tek başına puan hesabının doğruluğunu kanıtlamaz.
 - Eski hikâyede bazı soru ve seçeneklerin anlamı zayıftı. Bağlantı kesilmesi ve geri gelmesi bu turda denenmedi.
+
+## Bağlantı hatası sonrası yeniden yükleme
+
+- Örnek bağlantı hatası ardından başarılı yanıtla keşif, liderlik, arama, profil, profil düzenleme, hikâye ayrıntısı, ayarlar, bildirimler ve rapor kontrol edildi.
+- Eski hata durumu temizlendi. Profil düzenleme ve ayarlarda ilk yükleme hatası için yeniden deneme ekranı eklendi. Flutter analiz ve 41 test geçti.
+- Cihazın ağ bağlantısı değiştirilmedi. Gerçek ağ kesintisi bu testte doğrulanmadı.
