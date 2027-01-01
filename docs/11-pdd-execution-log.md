@@ -325,3 +325,10 @@ Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört 
 - `android/key.properties.example` eklendi; `.gitignore` zaten gerçek properties dosyasını ve keystore uzantılarını yok sayıyor.
 - Gerçek upload keystore'u oluşturulmadı ve imzalı release APK/AAB üretilmedi. Bu değerler kullanıcıya ait özel imza anahtarı olduğundan yerel olarak oluşturulmalı; devamında release build kontrol edilecek.
 - Değişiklik sonrası Windows'ta debug APK build uzun süre çıktı vermediği için iptal edildi. `c90b32d` GitHub Actions koşusunda Android, backend ve iOS işleri başarılı; Android debug APK build geçti. Release key dosyası olmadığı için imzalı release paketi hâlâ doğrulanmadı.
+
+## Android imzalı App Bundle doğrulaması — 2027-01-02
+
+- Android Studio'nun eski OneDrive klasöründen ayrı, ASCII yollu `C:\src\ing_hikaye_flutter` kopyasında Java 21 kullanılarak Release App Bundle derlendi.
+- `flutter build appbundle --release --no-pub --dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api --verbose` başarılı tamamlandı. `build/app/outputs/bundle/release/app-release.aab` 50.2 MB üretildi.
+- `jarsigner -verify` AAB imzasını doğruladı. Gerçek `android/key.properties` ve upload keystore Git tarafından yok sayılıyor; ikisi de depoya eklenmedi.
+- Bu sonuç imzalı AAB üretimini doğrular; Google Play'e yükleme, Play Console yapılandırması ve gerçek mağaza kurulumu henüz yapılmadı.

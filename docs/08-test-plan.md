@@ -365,6 +365,10 @@ GitHub Actions'ın `a3042d2` commit'indeki backend ve iOS işleri geçti, Androi
 
 ## Android release imzası hazırlığı — 2027-01-02
 
-`android/app/build.gradle.kts`, release görevlerinde `android/key.properties` ve yerel upload keystore gerektirecek şekilde yapılandırıldı. `android/key.properties.example` yalnızca alan adlarını gösterir; Gitignore `android/key.properties`, `*.jks` ve `*.keystore` dosyalarını dışarıda bırakır. Gerçek keystore kullanıcı tarafından üretilecek; bu nedenle release APK/AAB imzası bu aşamada test edilmedi. Debug build mevcut CI akışında imzasız/uygulamaya özel debug key ile sürer.
+`android/app/build.gradle.kts`, release görevlerinde `android/key.properties` ve yerel upload keystore gerektirecek şekilde yapılandırıldı. `android/key.properties.example` yalnızca alan adlarını gösterir; Gitignore `android/key.properties`, `*.jks` ve `*.keystore` dosyalarını dışarıda bırakır. Bu ilk hazırlık anında gerçek keystore yoktu; devamındaki release imza doğrulaması aşağıda kaydedildi. Debug build CI akışında uygulamaya özel debug key kullanır.
 
-Bu Gradle değişikliğinden sonra yerel debug APK derlemesi Windows ortamında uzun süre çıktı vermedi; komut iptal edildi. `c90b32d` CI koşusunda Android, backend ve iOS işleri başarılı oldu; Android debug build release imza yapılandırmasıyla birlikte geçti. Bu, release key dosyasının bulunduğunu veya imzalı release paketinin üretildiğini doğrulamaz.
+Bu Gradle değişikliğinden sonraki ilk yerel build denemeleri uzun sürdü. `c90b32d` ve sonraki CI koşularında Android, backend ve iOS işleri başarılı oldu.
+
+## Android imzalı App Bundle doğrulaması — 2027-01-02
+
+`C:\src\ing_hikaye_flutter` ASCII yolunda Java 21 ile `flutter build appbundle --release --no-pub --dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api --verbose` çalıştırıldı. Release lint ve bundle görevleri tamamlandı; `build/app/outputs/bundle/release/app-release.aab` 50.2 MB olarak üretildi. `jarsigner -verify` dosyanın imzasını doğruladı. Keystore ve `android/key.properties` yerel/ignore edilen dosyalardır; depoya eklenmedi. Bu kontrol AAB üretimi ve imzasını doğrular, Google Play'e yükleme veya mağaza dağıtımını doğrulamaz.
