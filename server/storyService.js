@@ -1,4 +1,5 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
+const { validateStory } = require('./ollamaStoryService');
 
 let genAI = null;
 
@@ -10,43 +11,33 @@ async function generateStory(level, topic, sourceLanguage = 'English', targetLan
         genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
     }
 
-    const prompt = `You are a professional language tutor.
-Write a short, engaging story in ${sourceLanguage} strictly suitable for CEFR level ${level}.
-The topic of the story must be: ${topic}.
-The story should be around 100-150 words long and use language appropriate for CEFR ${level}.
-
-Then, provide a professional ${targetLanguage} translation of the story.
-Create a 3-question multiple choice quiz in ${targetLanguage} to test comprehension, with 4 options per question and a field for the correct option index.
-
-Return the response in the following JSON format strictly without any markdown formatting around it:
-{
-    "title": "A short catchy title in ${sourceLanguage}",
-    "sentences": [
-        { "source": "${sourceLanguage} sentence 1", "target": "${targetLanguage} translation 1" }
-    ],
-    "quiz": [
-        {
-            "question": "Question text in ${targetLanguage}",
-            "options": ["Option 0", "Option 1", "Option 2", "Option 3"],
-            "correctIndex": 0
-        }
-    ]
-}`;
+    const prompt = `You are a professional English-language tutor. Create one complete language-learning story.
+Write a coherent story containing 12 to 15 complete sentences in ${sourceLanguage}, suitable for CEFR ${level}, about this topic: ${JSON.stringify(topic)}.
+Use one complete sentence per array item. Translate every sentence naturally into ${targetLanguage}; preserve its meaning, names, tense, and speaker. The story must have a beginning, development, and ending with specific events and motivations.
+Create exactly five distinct comprehension questions in ${targetLanguage}. Cover an explicit detail, event order, a character's reason, a supported inference, and the main idea. Every question must be answerable from the story. Give each question four plausible, distinct options of the same grammatical type and exactly one correct answer. Use correctIndex values from 0 to 3 and vary the answer positions. Do not use filler answers such as "I don't know", "none of the above", "bilmiyorum", or "hepsi".
+Also provide a concise ${targetLanguage} summary and exactly three useful learning points grounded in this story.
+Return only a JSON object with this exact shape and no Markdown:
+{"title":"...","sentences":[{"source":"...","target":"..."}],"quiz":[{"question":"...","options":["...","...","...","..."],"correctIndex":0}],"info":{"summary":"...","keyPoints":["...","...","..."]}}`;
 
     try {
-        // 'gemini-flash-latest' identified as the only working alias for this specific API key
         const model = genAI.getGenerativeModel({
-            model: "gemini-flash-latest",
-            generationConfig: { responseMimeType: "application/json" }
+            model: process.env.GEMINI_MODEL || 'gemini-flash-latest',
+            generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 8192, temperature: 0.3 },
         });
-
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        const text = response.text();
-
-        const parsedResponse = JSON.parse(text);
-
-        return parsedResponse;
+        let validationError;
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+            const retryPrompt = attempt
+                ? `${prompt}\nThe previous JSON failed validation: ${validationError.message}. Regenerate the complete object and satisfy every requirement.`
+                : prompt;
+            const result = await model.generateContent(retryPrompt);
+            const response = await result.response;
+            try {
+                return validateStory(JSON.parse(response.text()), sourceLanguage, targetLanguage);
+            } catch (error) {
+                validationError = error;
+            }
+        }
+        throw validationError;
 
     } catch (error) {
         console.error('--- Gemini API Error Details ---');

@@ -55,23 +55,23 @@ function validateStory(story, sourceLanguage, targetLanguage) {
             new Set(q.options.map(o => o.trim().toLowerCase())).size !== 4 ||
             !Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3) ||
         new Set(story.quiz.map(q => q.question.trim().toLowerCase())).size !== 5) {
-        throw new Error('Ollama returned an invalid story or quiz.');
+        throw new Error('AI provider returned an invalid story or quiz.');
     }
     for (const question of story.quiz) {
         const options = question.options.map(normalizeAnswer);
         if (new Set(options).size !== 4 || options.some(option => placeholderAnswers.has(option))) {
-            throw new Error('Ollama returned duplicate or placeholder quiz options.');
+            throw new Error('AI provider returned duplicate or placeholder quiz options.');
         }
     }
     const sources = story.sentences.map(sentence => normalizeAnswer(sentence.source));
     const targets = story.sentences.map(sentence => normalizeAnswer(sentence.target));
     if (new Set(sources).size !== sources.length || new Set(targets).size !== targets.length) {
-        throw new Error('Ollama returned repeated story sentences.');
+        throw new Error('AI provider returned repeated story sentences.');
     }
     if (!story.info || typeof story.info.summary !== 'string' || !story.info.summary.trim() ||
         !Array.isArray(story.info.keyPoints) || story.info.keyPoints.length !== 3 ||
         story.info.keyPoints.some(p => typeof p !== 'string' || !p.trim())) {
-        throw new Error('Ollama returned invalid story information.');
+        throw new Error('AI provider returned invalid story information.');
     }
     if (sourceLanguage === 'English' && !isEnglishText(story.sentences.map(s => s.source).join(' '))) {
         throw new Error('Ollama source text is not English.');

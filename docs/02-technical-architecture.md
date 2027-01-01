@@ -27,7 +27,8 @@ Docker API konteyneri bilgisayardaki Ollama servisine `host.docker.internal:1143
 - `server/authMiddleware.js`: JWT doğrulama ve `requirePermission(code)`
 - `server/db.js`: idempotent schema migration, foreign key ve indeksler
 - `server/ollamaStoryService.js`: Ollama üzerinden yerel hikâye, çeviri, beş soru ve öğrenme bilgisi üretir. `OLLAMA_BASE_URL`, `OLLAMA_MODEL` ve `OLLAMA_TIMEOUT_MS` ile yapılandırılır. Docker varsayılan adresi `host.docker.internal:11434` olur.
-- `server/storyService.js`: Önceki Gemini ve sohbet/çeviri işlevlerini içerir. Hikâye üretim rotası Ollama servisini çağırır.
+- `server/storyService.js`: Gemini hikâye üreticisi ile mevcut sohbet/çeviri işlevlerini içerir. `STORY_PROVIDER` varsayılanı `ollama`dır; `gemini` seçildiğinde Gemini SDK kullanılır. Her iki hikâye sağlayıcısı da aynı çıktı doğrulamasından geçer: 12–15 kaynak cümlesi, doğal çeviri, beş soru, soru başına dört seçenek ve öğrenme bilgileri. Geçersiz model çıktısı bir kez yeniden istenir.
+- `render.yaml`: Render Free Docker Blueprint'i tanımlar. Uzak ortamda `STORY_PROVIDER=gemini` seçilir; `DATABASE_URL` ve `GEMINI_API_KEY` Render'da gizli ortam değişkenleri olarak sağlanmalıdır. Bu dosya servis yaratmaz; yayın henüz tamamlanmadı.
 
 ## Güvenlik Kuralları
 

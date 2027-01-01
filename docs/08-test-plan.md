@@ -304,6 +304,10 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 `server/` dizininde `npm test` çalıştırıldı. Dört test dosyasındaki 14 testin tamamı geçti; başarısız, atlanan veya iptal edilen test yok. Kapsam auth/rol yetkisi, Ollama hikâye biçimi doğrulaması, öğrenme bildirimleri ve quiz puanlamasını içeriyor. Bu sonuç tanımlı otomatik paketin başarılı olduğunu gösterir; belgelenen tüm 21 rota matrisi, PostgreSQL üzerindeki tam API matrisi, rate limit ve uzak HTTPS doğrulamasının tamamlandığı anlamına gelmez.
 
+## Gemini sağlayıcısı ve Render yapılandırması — 2027-01-01
+
+Hikâye üretimi `STORY_PROVIDER` ile seçilir: yerel `.env.example`/Docker varsayılanı Ollama, Render Blueprint değeri Gemini'dir. Gemini servis birim testlerinde SDK yanıtı taklit edilerek geçerli çıktı şeması ve geçersiz model çıktısında yeniden deneme doğrulandı. Her iki sağlayıcı seçimiyle `npm test` 16/16 geçti; `docker compose config -q` da başarılı oldu. Gerçek Gemini API anahtarı yerel ortamda bulunmadığı için canlı Gemini isteği çalıştırılmadı. `render.yaml` servis tanımı hazır olsa da Render servisi, secrets, canlı `/api/health`, uzak Flutter çağrısı ve uyku/uyanma davranışı henüz doğrulanmadı.
+
 
 ## Responsive ekran kontrolü — 2027-01-01
 

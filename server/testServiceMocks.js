@@ -29,6 +29,10 @@ Module._load = function (request, parent, isMain) {
     }
     if (parent?.filename === serverPath && request === './storyService') {
         return {
+            generateStory: async (_level, topic) => {
+                if (topic === 'Mock provider failure') throw new Error('Mock Gemini story provider failure');
+                return generatedStory;
+            },
             generateChatResponse: async (_history, text) => {
                 if (text === 'Mock provider failure') throw new Error('Mock chat provider failure');
                 return `Mock tutor response: ${text}`;

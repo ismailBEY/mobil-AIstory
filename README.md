@@ -57,7 +57,11 @@ Kendini yönetici yapma endpoint'i public değildir. Rol ataması backend rol/iz
 
 ## Uzak backend
 
-`server/Dockerfile` ve `server/docker-compose.yml` backend'i `/data` kalıcı volume'u ile paketler. Barındırma ortamında Ollama adresi, model, çalışma ayarları ve HTTPS adresi yapılandırılmalıdır. Flutter `API_BASE_URL` uzak API adresine ayarlanır.
+`render.yaml`, `server/` içindeki Docker backend'ini Render Free üzerinde kurmak için Blueprint tanımıdır. Yerel kullanımda hikâye sağlayıcısı varsayılan olarak Ollama'dır; Render yapılandırması `STORY_PROVIDER=gemini` seçer, çünkü bulut servisi geliştirici bilgisayarındaki Ollama'ya erişemez. Gemini seçeneği de 12–15 İngilizce cümle, Türkçe çeviri, beş çoktan seçmeli anlama sorusu ve öğrenme bilgilerini doğrular.
+
+Render Blueprint dağıtımında `DATABASE_URL` (mevcut Supabase bağlantı adresi) ve `GEMINI_API_KEY` değerlerini Render'ın gizli ortam değişkeni alanlarına girin. Bu değerleri Git'e veya Flutter uygulamasına koymayın. `JWT_SECRET` Blueprint tarafından üretilir. `DATABASE_URL` Supabase session pooler adresi olmalı; Render'daki `PG_SSL=enable` ayarı TLS bağlantısını açar. Dağıtım tamamlanınca `/api/health` yanıtını kontrol edin ve Flutter'ı `--dart-define=API_BASE_URL=https://<render-servis-adı>.onrender.com/api` ile çalıştırın.
+
+Render Free web servisi 15 dakika istek almazsa uykuya geçer; sonraki ilk istek yaklaşık bir dakika bekleyebilir. Render kurulumu, gerçek Gemini anahtarıyla üretim ve uzak Flutter kabul testi henüz yapılmadı. `server/.env.example` yerel Ollama varsayılanını korur.
 
 ## Supabase Postgres geçişi
 
@@ -74,4 +78,4 @@ Yerel bağlantı ayarları `server/.env` içindedir ve Git tarafından izlenmez.
 
 ## Yayın durumu
 
-Android debug APK derlenmiştir. Bulut HTTPS API dağıtımı, gerçek cihaz kabul testi, release imzası ve son GitHub Actions sonucunun yeşil olduğunun kontrolü teslim öncesi kalan adımlardır. iOS build CI'da macOS runner üzerinde denenir.
+Android debug APK derlenmiştir. Render Blueprint ve Gemini sağlayıcı yapılandırması hazırlandı; bulut servisi henüz oluşturulup çalıştırılmadı. Gerçek Gemini anahtarıyla üretim, uzak Flutter kabul testi, release imzası ve son GitHub Actions sonucunun yeşil olduğunun kontrolü teslim öncesi kalan adımlardır. iOS build CI'da macOS runner üzerinde denenir.

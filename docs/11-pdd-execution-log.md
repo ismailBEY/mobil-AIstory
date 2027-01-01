@@ -283,3 +283,10 @@ Supabase `ing-hikaye` projesinde migration çalıştırıldı; 22 tablo, 4 rol, 
 Aynı backend test senaryosu geçici PostgreSQL 16 üzerinde koşturuldu. Hikâye silme sırasında quiz cevaplarının FK kısıtı isteği engelledi; `20270101191000_quiz_answer_cascade.sql` ile cevap silme kuralı eklendi. Migration hem geçici hem canlı Supabase veritabanında uygulandı. Postgres koşusunda `npm test`: 14/14 geçti.
 
 Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört eski kullanıcı hesabı ve yedi hikâye ile ilişkili çeviri, soru/şık, quiz, okuma ilerlemesi, paylaşım, yorum, bildirim ve XP kayıtları bulundu. Supabase'teki iki mevcut hesaptan hiçbiri eski kullanıcı adı/e-postasıyla eşleşmedi. `migrateSqliteDataToPostgres.js` kayıt ID'lerini ve bağımlılıklarını eşleyerek veriyi tek transaction içinde aktardı; tekrar çalıştırmayı kaynak hash'iyle engelledi. Supabase'te kullanıcı/hikâye/soru/quiz cevap ilişkileri kontrol edildi ve yetim kayıt bulunmadı. Yerel SQLite yedeği Git'e eklenmedi. HTTPS API dağıtımı, uzak cihaz kabul testi ve güncel Actions sonucu bekliyor. Veritabanı parolası repoya eklenmedi.
+
+## Gemini sağlayıcısı ve Render Free hazırlığı — 2027-01-01
+
+- `STORY_PROVIDER` seçimi eklendi. Yerel ayar Ollama'yı korur; Render Blueprint Gemini'yi seçer. Gemini sağlayıcısı aynı hikâye biçimi doğrulamasını uygular: 12–15 İngilizce cümle, Türkçe çeviri, beş anlamlı soru, soru başına dört seçenek ve öğrenme bilgileri.
+- `server/storyService.test.js` ile Gemini yanıt biçimi ve hatalı çıktı yeniden denemesi test edildi. Ollama varsayılanı ve Gemini test sağlayıcısı ile backend test paketi ayrı ayrı 16/16 geçti. Docker Compose yapılandırması doğrulandı.
+- `render.yaml`, Docker sağlık kontrolü, Render ortam değişkenleri, README ve mimari/test belgeleri eklendi/güncellendi. `DATABASE_URL` ile `GEMINI_API_KEY` Render panelinde kullanıcı tarafından girilecek; gizli değerler repoya yazılmadı.
+- Gerçek Gemini API çağrısı ve Render yayını yapılmadı. Yayın URL'si, canlı health kontrolü ve Flutter uzak API kabul testi bekliyor.

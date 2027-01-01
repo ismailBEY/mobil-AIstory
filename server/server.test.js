@@ -138,6 +138,7 @@ test('auth, role authorization, and admin role assignment', async () => {
                 DB_PATH: databasePath,
                 JWT_SECRET: 'test-only-secret-not-for-production',
                 NODE_ENV: 'test',
+                STORY_PROVIDER: process.env.SERVER_TEST_STORY_PROVIDER || 'ollama',
             },
             stdio: 'ignore',
         });

@@ -14,6 +14,10 @@ const authMiddleware = require('./authMiddleware');
 const app = express();
 const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET || 'your_jwt_secret';
+const STORY_PROVIDER = (process.env.STORY_PROVIDER || 'ollama').trim().toLowerCase();
+if (!['ollama', 'gemini'].includes(STORY_PROVIDER)) {
+    throw new Error('STORY_PROVIDER must be either "ollama" or "gemini".');
+}
 if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
     throw new Error('JWT_SECRET must be configured in production.');
 }
@@ -433,9 +437,11 @@ app.post('/api/stories/generate', authMiddleware, authMiddleware.requirePermissi
 
     let savedStoryId;
     try {
-        // Generate story and cover data in parallel
+        const generateStory = STORY_PROVIDER === 'gemini'
+            ? storyService.generateStory
+            : ollamaStoryService.generateStory;
         const [storyData, coverData] = await Promise.all([
-            ollamaStoryService.generateStory(level, normalizedTopic, sLang, tLang),
+            generateStory(level, normalizedTopic, sLang, tLang),
             Promise.resolve({ emoji: '📖', gradient: ['#236B4A', '#A8D5BA'] })
         ]);
 
@@ -471,9 +477,9 @@ app.post('/api/stories/generate', authMiddleware, authMiddleware.requirePermissi
         });
 
     } catch (error) {
-        console.error('Story generation error:', error);
+        console.error(`Story generation error (${STORY_PROVIDER}):`, error);
         if (savedStoryId) await runDb('DELETE FROM stories WHERE id = ?', [savedStoryId]).catch(() => {});
-        res.status(503).json({ error: 'Yerel hikâye üretimi başarısız. Ollama bağlantısını ve modeli kontrol edin.' });
+        res.status(503).json({ error: 'Hikâye üretimi başarısız. Seçili AI sağlayıcısının bağlantısını ve ayarlarını kontrol edin.' });
     }
 });
 
