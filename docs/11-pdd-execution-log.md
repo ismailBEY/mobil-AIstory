@@ -199,3 +199,5 @@ Release APK üzerinde üretim formu ve boş konu doğrulaması gözlendi. Beklen
 ## Android kitaplık arama
 
 Release APK arama alanında “cat” sorgusu konu başlığı eşleşmesi olmadığı için boş durum gösterdi. Filtrenin mevcut konu alanı üzerinde çalıştığı gözlendi.
+
+Kitaplık arama ekranında A1 filtresi seçildi ve A1 düzeyindeki dört kayıt gösterildi.
