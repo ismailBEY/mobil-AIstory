@@ -201,3 +201,7 @@ Release APK üzerinde üretim formu ve boş konu doğrulaması gözlendi. Beklen
 Release APK arama alanında “cat” sorgusu konu başlığı eşleşmesi olmadığı için boş durum gösterdi. Filtrenin mevcut konu alanı üzerinde çalıştığı gözlendi.
 
 Kitaplık arama ekranında A1 filtresi seçildi ve A1 düzeyindeki dört kayıt gösterildi.
+
+## Android lider tablosu
+
+Emülatörde release uygulaması beş kayıt ve XP sıralamasını yükledi. En yüksek değer 324 XP idi. Kişi adları günlük kaydına alınmadı.

@@ -222,3 +222,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Arama ekranı başlık/konu alanını filtreliyor. Hikâye gövdesinde geçen sözcükler aramaya dahil değil.
 
 - Seviye filtresinde A1 seçildiğinde A1 düzeyindeki dört hikâye listelendi.
+
+## Android lider tablosu
+
+- Release APK’da lider tablosu yerel API’den beş hesabı ve XP sıralamasını yükledi. En üstteki kayıt 324 XP gösterdi.
+- Bu kayıtlı veritabanının gözlemidir. Yeni ve boş veritabanında boş durum ayrıca widget testleriyle kapsanır.
