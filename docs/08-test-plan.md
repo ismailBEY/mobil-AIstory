@@ -191,3 +191,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Emülatörde Keşfet listesi ve paylaşılan hikâye ayrıntısı açıldı. İngilizce kaynak, Türkçe çeviri ve mevcut yorumlar ekranda göründü.
 - Bu gözlem yorum gönderme veya moderasyon işlemini kapsamaz.
+
+## Android profil ve öğrenme raporu
+
+- Emülatörde profil ekranı açıldı. Kullanıcı adı, XP, seviye, günlük seri ve profil bağlantıları göründü.
+- Öğrenme raporunda oluşturulan hikâye ve tamamlanan test sayısı, XP, seri ve son test sonuçları yüklendi. Son gönderilen test raporda 0/5 olarak listelendi.

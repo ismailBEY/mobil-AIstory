@@ -177,3 +177,7 @@ x86_64 release APK 19,6 MB olarak derlendi. Gradle release tipi hâlâ debug imz
 ## Android topluluk okuma
 
 Emülatörde Keşfet listesinden paylaşılan hikâyeye geçildi. İki dilde metin ve yorumlar yüklendi. Yorum gönderme ve moderasyon bu gözlemde yapılmadı.
+
+## Android profil ve rapor
+
+Profil bilgileri ve öğrenme raporu emülatörde açıldı. Hikâye/test sayıları, XP, seri ve son test sonuçları göründü. Son test 0/5 olarak kaydedildi.
