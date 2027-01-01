@@ -305,3 +305,9 @@ Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört 
 - `lib/` ve `test/` içindeki 14 import `package:material_ui/material_ui.dart` olarak değiştirildi; `material_ui` doğrudan `pubspec.yaml` bağımlılığına alındı.
 - `flutter analyze --no-pub` temiz; `flutter test --no-pub` 47/47 geçti; `flutter build apk --debug --dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api` başarılı.
 - Bu değişiklik pushlandıktan sonraki Actions koşusu henüz tamamlanmadı; CI yeşil sonucu bekleniyor.
+
+## Android CI derleme aracı sürüm düzeltmesi — 2027-01-02
+
+- `205d094` koşusunda Flutter analyze ve 47 Flutter testi geçti; Android APK derlemesi AGP 9.1.0 yetersiz olduğu için Flutter 3.50 doğrulamasında durdu. Flutter'ın resmî alt sınırı AGP 9.1.1, Gradle 9.3.1 ve uygulanan KGP için 2.4.10 olarak kontrol edildi.
+- `android/settings.gradle.kts` AGP 9.1.1 ve KGP 2.4.10'a yükseltildi. Gradle wrapper 9.3.1 zaten Flutter'ın minimumunu karşılıyor; 9.5.0 altındaki uyarı build hatası değil.
+- Yerel APK derlemesi yeni sürüm ilk yapılandırmasında uzun süre çıktı vermedi; doğrulama tamamlanmadan durduruldu. CI build sonucu bekleniyor.
