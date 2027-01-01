@@ -245,3 +245,7 @@ Emülatörde kitaplık listesinin üstünden aşağı çekildi. Hikâyeler ekran
 ## Android tema tercihi uygulama ve kalıcılık
 
 Koyu tema ayarı kaydediliyor ancak uygulama görünümünü değiştirmiyordu. Kaydedilmiş tercihi uygulama açılışında okuyan, ayar kaydedilince yenilenen genel tema sağlayıcısı ve açık/koyu tema tanımları eklendi. Release APK yeniden başlatıldığında koyu görünüm yüklendi. Ayar `Sistem` olarak geri kaydedildi ve açık görünüm doğrulandı. Analiz temiz, 47 Flutter testi geçti.
+
+## Android bildirim tercihi kalıcılığı
+
+Emülatörde bildirim tercihi kapatılıp kaydedildi; uygulama yeniden açılınca kapalı olarak yüklendi. Tercih tekrar açıldı, kaydedildi ve uygulama yeniden başlatıldıktan sonra açık olduğu görüldü. Başlangıç değeri korundu.

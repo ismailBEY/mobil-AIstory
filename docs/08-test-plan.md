@@ -287,3 +287,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Koyu tema tercihi uygulama genelinde Material tema kipine bağlandı. Ayar kaydından sonra tema tercihi sağlayıcısı yenileniyor.
 - Son olarak tercih `Sistem` yapılıp kaydedildi; açık görünüm geri döndü. Test hesabının başlangıç tercihi korundu.
 - `flutter analyze` temiz ve 47 Flutter testi geçti. Yeni x86_64 release APK emülatörde doğrulandı.
+
+## Android bildirim tercihi kalıcılığı
+
+- Bildirim tercihi kapatılıp kaydedildi. Uygulama yeniden açılınca anahtar kapalı yüklendi.
+- Tercih tekrar açılıp kaydedildi; uygulama yeniden açıldıktan sonra açık olduğu doğrulandı. Test hesabının başlangıç ayarı korundu.
