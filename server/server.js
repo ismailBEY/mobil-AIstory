@@ -28,6 +28,7 @@ const runDb = (sql, params = []) => new Promise((resolve, reject) => {
         resolve({ lastID: this.lastID, changes: this.changes });
     });
 });
+runDb.dialect = db.dialect;
 
 async function saveStoryLearningData(storyId, sourceLanguage, targetLanguage, storyData) {
     await runDb(`INSERT OR REPLACE INTO story_translations
@@ -83,8 +84,8 @@ app.post('/api/auth/register', async (req, res) => {
             [normalizedUsername, hashedPassword, email, 'A1', nativeLanguage || 'Türkçe', 100],
             function (err) {
             if (err) {
-                if (err.message.includes('UNIQUE constraint failed')) {
-                    if (err.message.includes('email')) {
+                if (err.code === '23505' || err.message?.includes('UNIQUE constraint failed')) {
+                    if (err.constraint?.includes('email') || err.message?.includes('email')) {
                         return res.status(400).json({ error: 'Email already exists' });
                     }
                     return res.status(400).json({ error: 'Username already exists' });
@@ -119,7 +120,7 @@ app.post('/api/auth/login', (req, res) => {
     if (!username || !password) return res.status(400).json({ error: 'Username/Email and password are required' });
 
     const loginIdentifier = String(username).trim();
-    db.get('SELECT * FROM users WHERE username = ? COLLATE NOCASE OR email = ? COLLATE NOCASE', [loginIdentifier, loginIdentifier], async (err, user) => {
+    db.get('SELECT * FROM users WHERE lower(username) = lower(?) OR lower(email) = lower(?)', [loginIdentifier, loginIdentifier], async (err, user) => {
         if (err) return res.status(500).json({ error: err.message });
         if (!user) return res.status(400).json({ error: 'Invalid credentials' });
 
@@ -724,7 +725,7 @@ app.patch('/api/user/profile', authMiddleware, authMiddleware.requirePermission(
     db.run('UPDATE users SET username = COALESCE(?, username), avatar = COALESCE(?, avatar) WHERE id = ?',
         [username, avatar, req.user.id], function (error) {
             if (error) {
-                if (error.message.includes('UNIQUE constraint failed')) return res.status(409).json({ error: 'Username already exists' });
+                if (error.code === '23505' || error.message.includes('UNIQUE constraint failed')) return res.status(409).json({ error: 'Username already exists' });
                 return res.status(500).json({ error: 'Could not update profile' });
             }
             res.json({ message: 'Profile updated' });
@@ -820,8 +821,11 @@ app.get('/api/admin/users', authMiddleware, authMiddleware.requirePermission('us
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
     const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 20));
     const search = `%${String(req.query.search || '').trim().slice(0, 80)}%`;
+    const aggregateRoles = db.dialect === 'postgres'
+        ? "STRING_AGG(r.code, ',' ORDER BY r.code)"
+        : "GROUP_CONCAT(r.code, ',')";
     db.all(`SELECT u.id, u.username, u.email, u.created_at,
-        GROUP_CONCAT(r.code, ',') AS roles
+        ${aggregateRoles} AS roles
         FROM users u LEFT JOIN user_roles ur ON ur.user_id = u.id
         LEFT JOIN roles r ON r.id = ur.role_id
         WHERE u.id > 0 AND (u.username LIKE ? OR u.email LIKE ?)
@@ -833,8 +837,11 @@ app.get('/api/admin/users', authMiddleware, authMiddleware.requirePermission('us
 });
 
 app.get('/api/admin/roles', authMiddleware, authMiddleware.requirePermission('role:read'), (req, res) => {
+    const aggregatePermissions = db.dialect === 'postgres'
+        ? "STRING_AGG(p.code, ',' ORDER BY p.code)"
+        : "GROUP_CONCAT(p.code, ',')";
     db.all(`SELECT r.id, r.code, r.name, r.description,
-        GROUP_CONCAT(p.code, ',') AS permissions
+        ${aggregatePermissions} AS permissions
         FROM roles r LEFT JOIN role_permissions rp ON rp.role_id = r.id
         LEFT JOIN permissions p ON p.id = rp.permission_id
         GROUP BY r.id ORDER BY r.id`, [], (error, rows) => {
@@ -865,29 +872,19 @@ app.put('/api/admin/users/:id/roles', authMiddleware, authMiddleware.requirePerm
             if (userError) return res.status(500).json({ error: 'Could not validate user' });
             if (!user) return res.status(404).json({ error: 'User not found' });
 
-            db.run('BEGIN IMMEDIATE', (beginError) => {
-                if (beginError) return res.status(500).json({ error: 'Could not begin role update' });
-                db.run('DELETE FROM user_roles WHERE user_id = ?', [userId], (deleteError) => {
-                    if (deleteError) {
-                        return db.run('ROLLBACK', () => res.status(500).json({ error: 'Could not update roles' }));
-                    }
-                    const assignNext = (index) => {
-                        if (index === roles.length) {
-                            return db.run('COMMIT', (commitError) => {
-                                if (commitError) return res.status(500).json({ error: 'Could not save roles' });
-                                res.json({ userId, roles: roles.map((role) => role.code) });
-                            });
-                        }
-                        db.run(`INSERT INTO user_roles (user_id, role_id, assigned_by) VALUES (?, ?, ?)`,
-                            [userId, roles[index].id, req.user.id], (insertError) => {
-                                if (insertError) {
-                                    return db.run('ROLLBACK', () => res.status(500).json({ error: 'Could not update roles' }));
-                                }
-                                assignNext(index + 1);
-                            });
-                    };
-                    assignNext(0);
-                });
+            db.transaction(async (transaction) => {
+                await transaction.run('DELETE FROM user_roles WHERE user_id = ?', [userId]);
+                for (const role of roles) {
+                    await transaction.run(
+                        'INSERT INTO user_roles (user_id, role_id, assigned_by) VALUES (?, ?, ?)',
+                        [userId, role.id, req.user.id],
+                    );
+                }
+            }).then(() => {
+                res.json({ userId, roles: roles.map((role) => role.code) });
+            }).catch((transactionError) => {
+                console.error('Role update transaction failed:', transactionError.message);
+                res.status(500).json({ error: 'Could not update roles' });
             });
         });
     });

@@ -327,6 +327,12 @@ Geçici SQLite sunucu entegrasyon senaryosuna `/api/auth/me`, `/api/user/profile
 
 Entegrasyon test sunucusu, test alt sürecinde yüklenen `server/testServiceMocks.js` ile deterministik hikâye/sohbet/çeviri yanıtları kullanıyor; uygulama kaynak kodundaki servis bağlantıları değiştirilmedi. Partner listesi, bire bir mesaj okuma/gönderme, bot mesajı, çeviri, lider tablosu ve hikâye üretimi rotalarına temel başarı ve ilgili girdi/sağlayıcı hata istekleri eklendi. Başarılı hikâye üretimi 12 kaynak/çeviri cümlesi, 5 soru ve soru endpoint’ine kaydıyla doğrulandı. Geçersiz bearer token da auth/me üzerinde 401 verdi. Böylece 41 rota tanımının her biri pakette en az bir temel çağrıya sahip; tüm hata ve rol permütasyonlarının tam matrisi hâlâ kapsam dışında. `npm test` son çalıştırmada 14/14 geçti.
 
-## Supabase Postgres başlangıç migration'ı — hazırlık doğrulaması
+## Supabase Postgres başlangıç migration'ı — doğrulama
 
-Supabase `ing-hikaye` projesi kullanıcı tarafından oluşturuldu; canlı proje SQL Editor'ında henüz şema uygulanmadı. `supabase/migrations/20270101190000_initial_schema.sql` dosyası geçici PostgreSQL 16 Docker konteynerinde başarıyla çalıştı. `supabase/verification/verify_initial_schema.sql` 22 uygulama tablosu, `admin/editor/learner/viewer` rolleri, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık sonucunu verdi. Geçici test konteyneri kaldırıldı. Node API halen SQLite kullanıyor; Supabase bağlantı bilgileri alınmadı ve üretim ortamına bağlanılmadı.
+Kullanıcının Supabase `ing-hikaye` projesinde migration ve doğrulama sorgusu çalıştırıldı. Görseldeki sonuç 4 rol, 21 izin, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık olduğunu gösteriyor. Aynı migration geçici PostgreSQL 16 Docker konteynerinde de başarıyla çalıştı.
+
+## PostgreSQL API adaptörü — 2027-01-01
+
+Node API, `DB_DRIVER=postgres` ile `pg` havuzunu kullanır; varsayılan `DB_DRIVER=sqlite` mevcut SQLite davranışını korur. Geçici PostgreSQL 16 üzerinde şema migration'ı çalıştırıldı ve API uçtan uca açıldı. Yeni hesap kaydı, giriş/JWT, `/api/auth/me`, istatistik okuma, ayar güncelleme ve güncellenen ayarı yeniden okuma başarılı oldu. SQL placeholder/identity, callback sonucu, rol-izin toplama sorguları ve callback tarih tipi uyumluluğu gözden geçirildi. `npm test`: 14/14 geçti; ilgili JS dosyalarının `node --check` kontrolü başarılı. Test veritabanı ve geçici süreç kapatıldı.
+
+Gerçek Supabase Postgres bağlantı dizesi henüz uygulamanın yerel ortamına eklenmedi; bu yüzden canlı Supabase üzerinden API kaydı/girişi doğrulanmış sayılmaz. HTTPS API dağıtımı ve mobil cihazdan uzak API testi de bekliyor.

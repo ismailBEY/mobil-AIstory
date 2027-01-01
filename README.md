@@ -61,7 +61,9 @@ Kendini yönetici yapma endpoint'i public değildir. Rol ataması backend rol/iz
 
 ## Supabase Postgres geçişi
 
-Supabase projesi açıldı; başlangıç şeması henüz dashboard'a uygulanmadı ve Node API halen SQLite kullanıyor. Yeni, boş Supabase projesinin SQL Editor'ında önce [`supabase/migrations/20270101190000_initial_schema.sql`](supabase/migrations/20270101190000_initial_schema.sql), sonra [`supabase/verification/verify_initial_schema.sql`](supabase/verification/verify_initial_schema.sql) çalıştırılır. İlk sorgu 22 tablo döndürmeli; dört rol ve 42 rol-izin bağlantısı bulunmalı; uygulama tablolarının hepsinde RLS açık olmalı. Bağlantı parolası/anahtarı sohbete, Flutter'a veya Git'e eklenmez.
+Supabase şeması dashboard'da çalıştırıldı ve doğrulama sorgusu 22 tablo, 4 rol, 21 izin, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık sonucu verdi. Node API artık yerel SQLite ve PostgreSQL kiplerini destekler. Mevcut geliştirme ve test varsayılanı SQLite'tır.
+
+PostgreSQL bağlantısını yerelde açmak için `server/.env.example` dosyasını `server/.env` olarak kopyalayın; `DB_DRIVER=postgres`, `DATABASE_URL` ve `PG_SSL` değerlerini doldurun. Bağlantı bilgisini Supabase Dashboard'daki **Connect** bölümünden alın. Parolayı kaynak dosyalara, Flutter uygulamasına veya Git'e eklemeyin. Supabase bağlantı parolası bu çalışma alanında bulunmadığından canlı Supabase'e bağlanma doğrulaması henüz yapılmadı. API uygulama trafiğinde arada kalır; Flutter doğrudan veritabanına bağlanmaz.
 
 ## Dokümantasyon
 

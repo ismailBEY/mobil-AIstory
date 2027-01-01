@@ -97,6 +97,8 @@ test('auth, role authorization, and admin role assignment', async () => {
             cwd: serverDirectory,
             env: {
                 ...process.env,
+                DB_DRIVER: 'sqlite',
+                DATABASE_URL: '',
                 PORT: String(port),
                 DB_PATH: databasePath,
                 JWT_SECRET: 'test-only-secret-not-for-production',
@@ -232,7 +234,14 @@ test('auth, role authorization, and admin role assignment', async () => {
         assert.equal(registerAdmin.status, 201);
         const bootstrap = spawnSync(process.execPath, ['bootstrap-admin.js', admin.email], {
             cwd: serverDirectory,
-            env: { ...process.env, DB_PATH: databasePath, JWT_SECRET: 'test-only-secret-not-for-production', NODE_ENV: 'test' },
+            env: {
+                ...process.env,
+                DB_DRIVER: 'sqlite',
+                DATABASE_URL: '',
+                DB_PATH: databasePath,
+                JWT_SECRET: 'test-only-secret-not-for-production',
+                NODE_ENV: 'test',
+            },
             encoding: 'utf8',
         });
         assert.equal(bootstrap.status, 0, bootstrap.stderr);

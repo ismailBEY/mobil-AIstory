@@ -1,9 +1,13 @@
+if (process.env.DB_DRIVER === 'postgres' || (!process.env.DB_DRIVER && process.env.DATABASE_URL)) {
+    module.exports = require('./postgresDb');
+} else {
 const sqlite3 = require('sqlite3').verbose();
 const bcrypt = require('bcryptjs');
 const path = require('path');
 
 const dbPath = process.env.DB_PATH || path.resolve(__dirname, 'stories.db');
 const db = new sqlite3.Database(dbPath);
+db.dialect = 'sqlite';
 
 const run = (sql, params = []) => new Promise((resolve, reject) => {
     db.run(sql, params, function (error) {
@@ -19,6 +23,18 @@ const get = (sql, params = []) => new Promise((resolve, reject) => {
 const all = (sql, params = []) => new Promise((resolve, reject) => {
     db.all(sql, params, (error, rows) => error ? reject(error) : resolve(rows));
 });
+
+db.transaction = async (work) => {
+    await run('BEGIN IMMEDIATE');
+    try {
+        const result = await work({ run, get, all });
+        await run('COMMIT');
+        return result;
+    } catch (error) {
+        await run('ROLLBACK');
+        throw error;
+    }
+};
 
 async function ensureColumn(table, column, definition) {
     const columns = await all(`PRAGMA table_info(${table})`);
@@ -384,3 +400,4 @@ db.ready = new Promise((resolve, reject) => {
 });
 
 module.exports = db;
+}

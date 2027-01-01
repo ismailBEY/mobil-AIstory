@@ -2,11 +2,11 @@
 
 ## Hedef
 
-Flutter istemcisi yapılandırılabilir `API_BASE_URL` üzerinden Node.js/Express REST API ile konuşur. Backend JWT kimliğini doğrular, her istekte rol izinlerini merkezi SQLite veritabanından yükler. Sunucu SQLite dosyasını kalıcı volume'da tutacak şekilde Docker ile paketlenmiştir; gerçek bulut HTTPS adresi henüz yapılandırılmamıştır.
+Flutter istemcisi yapılandırılabilir `API_BASE_URL` üzerinden Node.js/Express REST API ile konuşur. Backend JWT kimliğini doğrular ve rol izinlerini seçilen veritabanından yükler. Node API artık yerel SQLite veya PostgreSQL kullanabilir. Flutter bağlantı bilgisini görmez; tüm kullanıcı erişim denetimleri Node API'de kalır. Gerçek bulut HTTPS API adresi henüz yapılandırılmamıştır.
 
-## Supabase geçiş hedefi — hazırlık aşamasında
+## Supabase Postgres
 
-Ödevin online backend ve merkezi veri kaynağı gereksinimi için Supabase projesi oluşturuldu. Hedef mimaride Flutter yine Node.js/Express REST API'ye bağlanır; API verileri Supabase Postgres'te tutar ve mevcut uygulama JWT/RBAC kontrolleri API'de kalır. İlk 22 tabloluk Postgres şema migration'ı `supabase/migrations/20270101190000_initial_schema.sql` konumunda hazırlandı. Migration henüz Supabase SQL Editor'da çalıştırılmadı; backend çalışma zamanı da henüz SQLite'tan Postgres'e geçirilmedi. Gizli DB bağlantı bilgileri repoya veya Flutter istemcisine eklenmemelidir.
+Kullanıcının oluşturduğu `ing-hikaye` Supabase projesinde `supabase/migrations/20270101190000_initial_schema.sql` çalıştırıldı. Doğrulama sorgusu 22 tablo, dört rol, 21 izin, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık sonucunu verdi. API `DB_DRIVER=postgres` ve `DATABASE_URL` ile Postgres kipine geçer; ayar verilmezse geliştirme/test için SQLite varsayılan kalır. `server/postgresDb.js` mevcut `.run/.get/.all` arayüzünü, parametreleri, identity değerlerini ve işlemleri Postgres üzerinde yürütür. Canlı Supabase bağlantı parolası henüz çalışma alanına eklenmedi; yerel Docker Postgres üzerinde API kayıt/giriş/profil/istatistik/ayar akışları doğrulandı. Gizli bağlantı bilgileri repoya veya Flutter istemcisine eklenmemelidir.
 
 2026-12-29 yerel kontrolde API sağlık yanıtı ve konteynerden Ollama model erişimi doğrulandı. Yayınlanmış HTTPS adresi bulunmadığı için uzak ortam doğrulaması bekliyor. Sonuç ayrıntıları `08-test-plan.md` içindedir.
 
