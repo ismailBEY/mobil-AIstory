@@ -269,3 +269,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Yorum alanına 2.000 karakterden uzun taslak girildi. Alan 2.000 karakterde durdu ve sayaç `2000/2000` gösterdi.
 - Taslak gönderilmeden silindi. Yeni yorum yayımlanmadı.
+
+## Android topluluk yorumu gönderimi
+
+- Kullanıcı onayıyla yorum gönderme akışı çalıştırıldı. Emülatörün metin girişi Türkçe karakter ve em dash karakterlerini yüzde koduna çevirdiği için ilk kayıt `Test yorumu %E2%80%94 doğrulama ama%C3%A7l%C4%B1.` biçiminde göründü.
+- Kullanıcının seçimi doğrultusunda ilk kayıt bırakıldı. ASCII metinli `Test yorumu - dogrulama amacli.` yorumu ayrıca gönderildi; başarı bildirimi çıktı ve yorum listesinde göründü.
+- Yorum gönderme ve listeyi yenileme akışı doğrulandı. Moderasyon akışı bu kontrolde yapılmadı.

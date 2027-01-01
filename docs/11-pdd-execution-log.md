@@ -233,3 +233,7 @@ Keşfet listesindeki paylaşılan “A lost cat” hikâyesinin yorum alanı aç
 ## Android topluluk yorum uzunluğu sınırı
 
 Yorum alanında uzun taslakla sayaç 2000/2000'e ulaştı; daha fazla karakter alana eklenmedi. Taslak gönderilmeden ekrandan çıkılarak temizlendi. Yorum yayımlanmadı.
+
+## Android topluluk yorumu gönderimi
+
+Kullanıcı onayıyla test yorumu gönderildi. Android metin girişi Unicode karakterleri beklenmedik biçimde yüzde koduna çevirdi ve ilk yorum bozuk içerikle kaydedildi. Kullanıcının kararıyla bu kayıt bırakıldı. Ardından `Test yorumu - dogrulama amacli.` gönderildi; “Yorum eklendi.” bildirimi ve yeni satır emülatörde görüldü. Moderasyon yapılmadı.
