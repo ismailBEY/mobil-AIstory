@@ -318,3 +318,10 @@ Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört 
 - `server.test.js` içine dört rolün (admin, editor, learner, viewer) 29 korumalı endpoint/permission probunu ekledim. 116 denemede beklenen izinli/403 davranışı doğrulandı; geçersiz gövdeler ve var olmayan ID'ler kullanıldığı için test içerikleri değiştirmedi.
 - `npm test`: 16/16 test geçti. Test süitindeki mevcut API senaryosu 41 rotanın temel akış kontrollerini sürdürür.
 - 21 izin kataloğundan `story:moderate` ve `user:update` şu an hiçbir endpoint'te kullanılmıyor. Bu iki yetki için davranış tanımlı değil; tamamlanmış izin matrisi gibi raporlanmıyor.
+
+## Android release imza yapılandırması — 2027-01-02
+
+- Release build `android/key.properties` içindeki keystore yolu, alias ve parolaları kullanacak şekilde düzenlendi. Release görevi için dosya yoksa açık yapılandırma hatası verir; debug CI görevleri bu ayardan etkilenmez.
+- `android/key.properties.example` eklendi; `.gitignore` zaten gerçek properties dosyasını ve keystore uzantılarını yok sayıyor.
+- Gerçek upload keystore'u oluşturulmadı ve imzalı release APK/AAB üretilmedi. Bu değerler kullanıcıya ait özel imza anahtarı olduğundan yerel olarak oluşturulmalı; devamında release build kontrol edilecek.
+- Değişiklik sonrası Windows'ta debug APK build uzun süre çıktı vermediği için iptal edildi. `c8e96a9` koşusu bu son `build.gradle.kts` düzenlemesini içermedi; push sonrası CI doğrulaması bekleniyor.

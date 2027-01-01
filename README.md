@@ -79,3 +79,7 @@ Yerel bağlantı ayarları `server/.env` içindedir ve Git tarafından izlenmez.
 ## Yayın durumu
 
 Android debug APK ve Render HTTPS backend'i çalışır. Uzak emülatör akışı giriş, hikâye, kitaplık ve quiz/XP ile doğrulandı. Flutter 3.50 uyumluluğu için UI importları `material_ui` paketine taşındı, Android Gradle Plugin 9.1.1 ve Kotlin Gradle eklentisi 2.4.10'a yükseltildi. `c8e96a9` commit'indeki GitHub Actions Android, backend ve iOS işleri başarıyla geçti. Teslim öncesi kalanlar: Android release imzası, tam rol/hata ve 21 rota kabul matrisi, mağaza hazırlığı. iOS için CI derlemesi geçti; gerçek iOS cihaz kabulü yapılmadı.
+
+### Android release imzası
+
+Release build, `android/key.properties` içindeki yerel imza ayarlarını kullanır. Örnek alanlar `android/key.properties.example` dosyasındadır; örnek dosyayı `android/key.properties` olarak kopyalayıp gerçek değerleri yerelde doldurun. Bu dosya ve `.jks`/`.keystore` dosyaları Git tarafından yok sayılır. Upload keystore'u depo dışında ve yedekli saklayın; parolaları Git'e veya sohbet mesajlarına yazmayın. Release görevi imza ayarı yoksa anlaşılır hata ile durur. Keystore henüz üretilmedi; imzalı release APK/AAB henüz doğrulanmadı.

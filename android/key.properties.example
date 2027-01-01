@@ -1,0 +1,4 @@
+storeFile=C:/path/to/ing-hikaye-upload.jks
+storePassword=REPLACE_WITH_LOCAL_STORE_PASSWORD
+keyAlias=upload
+keyPassword=REPLACE_WITH_LOCAL_KEY_PASSWORD

@@ -362,3 +362,9 @@ GitHub Actions'ın `a3042d2` commit'indeki backend ve iOS işleri geçti, Androi
 ## Backend rol/izin kabul matrisi kapsam incelemesi — 2027-01-02
 
 `server/server.js` içinde 41 HTTP route tanımı bulundu. `server/db.js` izin kataloğunda 21 izin var; route middleware'lerinde 19 farklı izin kullanılıyor. `story:moderate` ve `user:update` hiçbir API rotasında uygulanmıyor. `server.test.js` içine her korumalı permission için güvenli istek probu eklendi. Admin, editor, learner ve viewer rolleri üzerinde 29 endpoint/permission probu çalıştırıldı: toplam 116 role-permission kontrolünde yetkili istekler 403 almadı, yetkisiz isteklerin hepsi 403 aldı. Problar hatalı veri veya var olmayan kayıt kullandığı için hikâye/ayar verisi değiştirmedi. `npm test` 16/16 test geçti. Bu matris bütün HTTP hata girdilerini, sahiplik senaryolarını veya iki kullanılmayan izin için bir endpoint'i kapsamaz.
+
+## Android release imzası hazırlığı — 2027-01-02
+
+`android/app/build.gradle.kts`, release görevlerinde `android/key.properties` ve yerel upload keystore gerektirecek şekilde yapılandırıldı. `android/key.properties.example` yalnızca alan adlarını gösterir; Gitignore `android/key.properties`, `*.jks` ve `*.keystore` dosyalarını dışarıda bırakır. Gerçek keystore kullanıcı tarafından üretilecek; bu nedenle release APK/AAB imzası bu aşamada test edilmedi. Debug build mevcut CI akışında imzasız/uygulamaya özel debug key ile sürer.
+
+Bu Gradle değişikliğinden sonra yerel debug APK derlemesi Windows ortamında uzun süre çıktı vermedi; komut iptal edildi. Önceki `c8e96a9` CI koşusu Android Gradle sürüm güncellemesini doğruladı, ancak release imza yapılandırması değişikliğini içermiyordu. Yeni CI koşusu Gradle Kotlin DSL değişikliğini doğrulamalı.
