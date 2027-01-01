@@ -312,3 +312,9 @@ Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört 
 - `android/settings.gradle.kts` AGP 9.1.1 ve KGP 2.4.10'a yükseltildi. Gradle wrapper 9.3.1 zaten Flutter'ın minimumunu karşılıyor; 9.5.0 altındaki uyarı build hatası değil.
 - Yerel APK derlemesi yeni sürüm ilk yapılandırmasında uzun süre çıktı vermedi; doğrulama tamamlanmadan durduruldu.
 - `c8e96a9` commit'indeki GitHub Actions koşusu tamamlandı: `flutter-android`, `backend`, `ios` üçü de başarılı. Android analiz, 47 Flutter testi ve CI debug APK derlemesi geçti.
+
+## Backend rol/izin matrisi testi — 2027-01-02
+
+- `server.test.js` içine dört rolün (admin, editor, learner, viewer) 29 korumalı endpoint/permission probunu ekledim. 116 denemede beklenen izinli/403 davranışı doğrulandı; geçersiz gövdeler ve var olmayan ID'ler kullanıldığı için test içerikleri değiştirmedi.
+- `npm test`: 16/16 test geçti. Test süitindeki mevcut API senaryosu 41 rotanın temel akış kontrollerini sürdürür.
+- 21 izin kataloğundan `story:moderate` ve `user:update` şu an hiçbir endpoint'te kullanılmıyor. Bu iki yetki için davranış tanımlı değil; tamamlanmış izin matrisi gibi raporlanmıyor.

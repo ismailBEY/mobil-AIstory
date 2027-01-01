@@ -297,6 +297,80 @@ test('auth, role authorization, and admin role assignment', async () => {
 
         const story = await seedStoryForUser(databasePath, learnerSession.user.id);
         const privateStory = await seedStoryForUser(databasePath, adminSession.user.id);
+
+        const permissionCases = [
+            { permission: 'profile:read:own', method: 'GET', path: '/user/stats' },
+            { permission: 'profile:read:own', method: 'GET', path: '/user/settings' },
+            { permission: 'profile:update:own', method: 'PATCH', path: '/user/settings', body: { theme: 'invalid' } },
+            { permission: 'profile:update:own', method: 'PATCH', path: '/user/profile', body: { username: 'x' } },
+            { permission: 'story:read:own', method: 'GET', path: '/stories' },
+            { permission: 'story:read:public', method: 'GET', path: `/stories/${story.storyId}` },
+            { permission: 'story:read:public', method: 'GET', path: '/stories/explore' },
+            { permission: 'story:create', method: 'POST', path: '/stories/generate', body: { level: 'A9', topic: '' } },
+            { permission: 'story:update:own', method: 'PATCH', path: '/stories/99999999', body: { topic: 'Matrix story' } },
+            { permission: 'story:delete:own', method: 'DELETE', path: '/stories/99999999' },
+            { permission: 'story:share', method: 'PATCH', path: '/stories/99999999/share', body: { isShared: true } },
+            { permission: 'quiz:submit', method: 'POST', path: '/stories/99999999/quiz-attempts', body: { answers: [] } },
+            { permission: 'report:read:own', method: 'GET', path: '/user/quiz-attempts' },
+            { permission: 'progress:manage:own', method: 'GET', path: '/stories/99999999/progress' },
+            { permission: 'progress:manage:own', method: 'PUT', path: '/stories/99999999/progress', body: { lastPosition: -1 } },
+            { permission: 'leaderboard:read', method: 'GET', path: '/leaderboard' },
+            { permission: 'report:read:own', method: 'GET', path: '/user/report' },
+            { permission: 'bookmark:manage:own', method: 'GET', path: '/user/bookmarks' },
+            { permission: 'bookmark:manage:own', method: 'POST', path: '/user/bookmarks', body: {} },
+            { permission: 'bookmark:manage:own', method: 'DELETE', path: '/user/bookmarks/99999999' },
+            { permission: 'story:read:public', method: 'GET', path: `/stories/${story.storyId}/questions` },
+            { permission: 'story:read:public', method: 'GET', path: `/stories/${story.storyId}/comments` },
+            { permission: 'comment:create', method: 'POST', path: `/stories/${story.storyId}/comments`, body: {} },
+            { permission: 'comment:moderate', method: 'PATCH', path: '/comments/99999999/moderation', body: { status: 'invalid' } },
+            { permission: 'notification:read:own', method: 'GET', path: '/user/notifications' },
+            { permission: 'notification:read:own', method: 'PATCH', path: '/user/notifications/99999999/read' },
+            { permission: 'user:read', method: 'GET', path: '/admin/users' },
+            { permission: 'role:read', method: 'GET', path: '/admin/roles' },
+            { permission: 'role:assign', method: 'PUT', path: '/admin/users/99999999/roles', body: {} },
+        ];
+        const permissionsByRole = {
+            admin: permissionCases.map((permissionCase) => permissionCase.permission),
+            editor: ['story:read:public', 'comment:moderate', 'leaderboard:read'],
+            learner: [
+                'profile:read:own', 'profile:update:own', 'story:read:own', 'story:read:public',
+                'story:create', 'story:update:own', 'story:delete:own', 'story:share', 'quiz:submit',
+                'report:read:own', 'progress:manage:own', 'leaderboard:read',
+                'bookmark:manage:own', 'comment:create', 'notification:read:own',
+            ],
+            viewer: ['story:read:public', 'leaderboard:read'],
+        };
+        for (const role of ['admin', 'editor', 'learner', 'viewer']) {
+            let roleHeaders = adminHeaders;
+            if (role !== 'admin') {
+                const assignRole = await fetch(`${base}/admin/users/${learnerSession.user.id}/roles`, {
+                    method: 'PUT', headers: adminHeaders, body: JSON.stringify({ roleCodes: [role] }),
+                });
+                assert.equal(assignRole.status, 200, `Could not prepare ${role} permission matrix user`);
+                roleHeaders = learnerHeaders;
+            }
+            for (const permissionCase of permissionCases) {
+                const allowed = permissionsByRole[role].includes(permissionCase.permission);
+                const headers = permissionCase.body
+                    ? { ...roleHeaders, 'Content-Type': 'application/json' }
+                    : roleHeaders;
+                const response = await fetch(`${base}${permissionCase.path}`, {
+                    method: permissionCase.method,
+                    headers,
+                    ...(permissionCase.body ? { body: JSON.stringify(permissionCase.body) } : {}),
+                });
+                assert.equal(
+                    response.status === 403,
+                    !allowed,
+                    `${role} permission ${permissionCase.permission} on ${permissionCase.method} ${permissionCase.path}: HTTP ${response.status}`,
+                );
+            }
+        }
+        const restoreMatrixLearner = await fetch(`${base}/admin/users/${learnerSession.user.id}/roles`, {
+            method: 'PUT', headers: adminHeaders, body: JSON.stringify({ roleCodes: ['learner'] }),
+        });
+        assert.equal(restoreMatrixLearner.status, 200);
+
         const partnersResponse = await fetch(`${base}/partners`, { headers: learnerHeaders });
         assert.equal(partnersResponse.status, 200);
         assert.ok((await partnersResponse.json()).some((partner) => partner.id === adminSession.user.id));
