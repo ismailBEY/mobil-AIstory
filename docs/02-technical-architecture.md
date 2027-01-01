@@ -4,6 +4,10 @@
 
 Flutter istemcisi yapılandırılabilir `API_BASE_URL` üzerinden Node.js/Express REST API ile konuşur. Backend JWT kimliğini doğrular, her istekte rol izinlerini merkezi SQLite veritabanından yükler. Sunucu SQLite dosyasını kalıcı volume'da tutacak şekilde Docker ile paketlenmiştir; gerçek bulut HTTPS adresi henüz yapılandırılmamıştır.
 
+## Supabase geçiş hedefi — hazırlık aşamasında
+
+Ödevin online backend ve merkezi veri kaynağı gereksinimi için Supabase projesi oluşturuldu. Hedef mimaride Flutter yine Node.js/Express REST API'ye bağlanır; API verileri Supabase Postgres'te tutar ve mevcut uygulama JWT/RBAC kontrolleri API'de kalır. İlk 22 tabloluk Postgres şema migration'ı `supabase/migrations/20270101190000_initial_schema.sql` konumunda hazırlandı. Migration henüz Supabase SQL Editor'da çalıştırılmadı; backend çalışma zamanı da henüz SQLite'tan Postgres'e geçirilmedi. Gizli DB bağlantı bilgileri repoya veya Flutter istemcisine eklenmemelidir.
+
 2026-12-29 yerel kontrolde API sağlık yanıtı ve konteynerden Ollama model erişimi doğrulandı. Yayınlanmış HTTPS adresi bulunmadığı için uzak ortam doğrulaması bekliyor. Sonuç ayrıntıları `08-test-plan.md` içindedir.
 
 ## Mobil katmanlar

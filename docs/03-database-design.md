@@ -43,3 +43,7 @@ Bu hedef şema, proje için 18 ilişkili uygulama tablosu tanımlar. Ek olarak s
 6. Migration sonrası foreign key, tablo sayısı, satır sayısı ve API smoke kontrollerini uygula.
 
 Başlangıç migration'ı `server/db.js` içinde idempotent açılış kurulumu olarak uygulanmıştır. Yeni boş SQLite veritabanında 22 tablo ve 42 rol-izin bağlantısı doğrulanmıştır. Gerçek `stories.db` migration'dan önce `server/backups/` altında SHA-256 ile doğrulanmış yedeklere kopyalanmıştır. Migration sonrası mevcut 8 hesap (artı sistem botu), 7 hikâye ve tüm parolaların bcrypt biçiminde kaldığı; 22 tablonun, dört rolün ve case-insensitive kullanıcı/e-posta unique indexlerinin bulunduğu doğrulanmıştır.
+
+## Supabase Postgres hedefi
+
+Mevcut 22 tablonun Postgres karşılığı `supabase/migrations/20270101190000_initial_schema.sql` dosyasında hazırlanmıştır; rol/izin seed'leri ve tüm tablolarda RLS etkinleştirme de migration'a dahildir. `supabase/verification/verify_initial_schema.sql` tablo sayısı, rol seed'leri ve RLS bayraklarını kontrol eder. Bu dosyalar yeni ve boş Supabase projesi için başlangıç şemasıdır; mevcut SQLite kullanıcı/hikâye verisini taşımaz. Dashboard'da migration uygulanıp doğrulanana ve Node API Postgres'e bağlanana kadar canlı Supabase veritabanı hazır sayılmaz.

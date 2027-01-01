@@ -275,3 +275,7 @@ Geçici SQLite entegrasyon testine auth/me, profil adı, avatar ekleme/silme ve 
 ## Kalan backend rotalarının entegrasyon testleri — 2027-01-01
 
 Test alt süreci için `testServiceMocks.js` eklendi; story, chat ve translation servislerini kontrollü sonuçlarla taklit ediyor. Partner listesi, mesaj gönderme/okuma, bot sohbeti, çeviri ve lider tablosu başarı akışları; boş istek ve servis hataları; hikâye üretiminin geçersiz girdi, sağlayıcı hatası ve başarılı kayıt akışı test edildi. Başarılı üretim sonucu 12 cümle, 5 soru ve API’de kaydedilmiş soru listesiyle doğrulandı. Auth/me için hatalı bearer token reddi eklendi. Tüm 41 rota tanımı en az bir temel çağrı ile kapsanıyor; bu canlı model entegrasyonu veya bütün rol/hata kombinasyonlarının eksiksizliği anlamına gelmiyor. Son `npm test`: 14/14 geçti.
+
+## Supabase Postgres başlangıç migration'ı — hazırlık doğrulaması
+
+Supabase projesi kullanıcı tarafından oluşturuldu. 22 tabloyu, rol/izin seed'lerini ve RLS ayarlarını kuran ilk migration ile doğrulama sorgusu eklendi. SQL önce geçici Postgres 16 Docker konteynerinde yürütüldü: 22 tablo, 4 rol, 42 rol-izin satırı ve tüm tablolarda RLS açık sonucu alındı; konteyner silindi. Migration gerçek Supabase projesinde henüz çalıştırılmadı, backend SQLite kullanmaya devam ediyor. DB parolası veya service-role key repoya yazılmadı.
