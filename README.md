@@ -61,7 +61,7 @@ Kendini yönetici yapma endpoint'i public değildir. Rol ataması backend rol/iz
 
 Render Blueprint dağıtımında `DATABASE_URL` (mevcut Supabase bağlantı adresi) ve `GEMINI_API_KEY` değerlerini Render'ın gizli ortam değişkeni alanlarına girin. Bu değerleri Git'e veya Flutter uygulamasına koymayın. `JWT_SECRET` Blueprint tarafından üretilir. `DATABASE_URL` Supabase session pooler adresi olmalı; Render'daki `PG_SSL=enable` ayarı TLS bağlantısını açar. Dağıtım tamamlanınca `/api/health` yanıtını kontrol edin ve Flutter'ı `--dart-define=API_BASE_URL=https://<render-servis-adı>.onrender.com/api` ile çalıştırın.
 
-Render Free web servisi 15 dakika istek almazsa uykuya geçer; sonraki ilk istek yaklaşık bir dakika bekleyebilir. Render kurulumu, gerçek Gemini anahtarıyla üretim ve uzak Flutter kabul testi henüz yapılmadı. `server/.env.example` yerel Ollama varsayılanını korur.
+Render Free web servisi 15 dakika istek almazsa uykuya geçer; sonraki ilk istek yaklaşık bir dakika bekleyebilir. Render dağıtımı `https://ing-hikaye-api.onrender.com` adresinde çalışır. Emülatörde bu adresle giriş, Gemini hikâye üretimi, kitaplıkta görüntüleme ve quiz sonucu/XP akışları doğrulandı. `server/.env.example` yerel Ollama varsayılanını korur. Google AI Studio'daki anahtar projesinin ücret katmanına göre Gemini istekleri ücret veya ön ödemeli bakiyeden düşebilir.
 
 ## Supabase Postgres geçişi
 
@@ -78,4 +78,4 @@ Yerel bağlantı ayarları `server/.env` içindedir ve Git tarafından izlenmez.
 
 ## Yayın durumu
 
-Android debug APK derlenmiştir. Render Blueprint ve Gemini sağlayıcı yapılandırması hazırlandı; bulut servisi henüz oluşturulup çalıştırılmadı. Gerçek Gemini anahtarıyla üretim, uzak Flutter kabul testi, release imzası ve son GitHub Actions sonucunun yeşil olduğunun kontrolü teslim öncesi kalan adımlardır. iOS build CI'da macOS runner üzerinde denenir.
+Android debug APK ve Render HTTPS backend'i çalışır. Uzak emülatör akışı giriş, hikâye, kitaplık ve quiz/XP ile doğrulandı. GitHub Actions analiz hatasının nedeni Flutter 3.50 ile `package:flutter/material.dart` importlarının deprecated olmasıydı; uygulama ve test importları `material_ui` paketine taşındı. Yerel analiz, 47 Flutter testi ve uzak API adresli Android debug derlemesi geçti. Push sonrası GitHub Actions koşusu izleniyor. Teslim öncesi kalanlar: tam rol/hata ve 21 rota kabul matrisi, release imzası ve mağaza hazırlığı. iOS için önceki CI derlemesi geçti; gerçek iOS cihaz kabulü yapılmadı.

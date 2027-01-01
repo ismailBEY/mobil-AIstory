@@ -2,13 +2,13 @@
 
 ## Hedef
 
-Flutter istemcisi yapılandırılabilir `API_BASE_URL` üzerinden Node.js/Express REST API ile konuşur. Backend JWT kimliğini doğrular ve rol izinlerini seçilen veritabanından yükler. Node API artık yerel SQLite veya PostgreSQL kullanabilir. Flutter bağlantı bilgisini görmez; tüm kullanıcı erişim denetimleri Node API'de kalır. Gerçek bulut HTTPS API adresi henüz yapılandırılmamıştır.
+Flutter istemcisi yapılandırılabilir `API_BASE_URL` üzerinden Node.js/Express REST API ile konuşur. Backend JWT kimliğini doğrular ve rol izinlerini seçilen veritabanından yükler. Node API yerel SQLite veya PostgreSQL kullanabilir. Flutter veritabanı bağlantı bilgisini görmez; kullanıcı erişim denetimleri Node API'de kalır. Render HTTPS API adresi `https://ing-hikaye-api.onrender.com` olarak dağıtılmış ve emülatörde doğrulanmıştır.
 
 ## Supabase Postgres
 
 Kullanıcının oluşturduğu `ing-hikaye` Supabase projesinde ilk migration çalıştırıldı. Doğrulama sorgusu 22 tablo, dört rol, 21 izin, 42 rol-izin bağlantısı ve 22/22 tabloda RLS açık sonucunu verdi. API `DB_DRIVER=postgres` ve `DATABASE_URL` ile Postgres kipine geçer; ayar verilmezse geliştirme/test için SQLite varsayılan kalır. `server/postgresDb.js` mevcut `.run/.get/.all` arayüzünü, parametreleri, identity değerlerini ve işlemleri Postgres üzerinde yürütür. Yerel Docker API'si Supabase PostgreSQL'e bağlıdır. API health, kullanıcı girişi ve hikâye üretimi denendi; hikâye Supabase `stories` tablosunda doğrulandı. Tam backend API testi geçici PostgreSQL 16 üzerinde 14/14 geçti. Testte bulunan hikâye silme/quiz cevabı FK açığı için `20270101191000_quiz_answer_cascade.sql` migration'ı eklendi ve Supabase'te version 2 doğrulandı. Eski SQLite yedeğinden 4 kullanıcı, 7 hikâye ve bağlı quiz/ilerleme/yorum/paylaşım/bildirim/XP kayıtları ID eşlemeleri korunarak aktarıldı; ilişkilerde yetim kayıt bulunmadı. Yedek dosya Git'e eklenmedi. Yerel `.env` içindeki DB parolası repoya veya Flutter istemcisine eklenmemelidir.
 
-Docker API konteyneri bilgisayardaki Ollama servisine `host.docker.internal:11434` üzerinden bağlanır. Supabase veritabanı uzakta olsa da Node API ve Ollama hâlâ geliştirici bilgisayarında çalışır. Yayınlanmış HTTPS API adresi bulunmadığı için internet üzerinden uzak istemci doğrulaması bekliyor. Sonuç ayrıntıları `08-test-plan.md` içindedir.
+Yerel Docker API konteyneri bilgisayardaki Ollama servisine `host.docker.internal:11434` üzerinden bağlanır. Render'daki Node API ise aynı Supabase veritabanını kullanır ve Gemini sağlayıcısını seçer; emülatör `--dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api` ile bu uzak API'ye bağlanır. Emülatörde giriş, hikâye üretimi, kitaplık ve quiz sonucu/XP doğrulandı. Render Free servisi boşta kalınca uyur; ilk istek gecikebilir. Sonuç ve kalan doğrulamalar `08-test-plan.md` içindedir.
 
 ## Mobil katmanlar
 

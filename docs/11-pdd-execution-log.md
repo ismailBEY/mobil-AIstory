@@ -290,3 +290,18 @@ Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört 
 - `server/storyService.test.js` ile Gemini yanıt biçimi ve hatalı çıktı yeniden denemesi test edildi. Ollama varsayılanı ve Gemini test sağlayıcısı ile backend test paketi ayrı ayrı 16/16 geçti. Docker Compose yapılandırması doğrulandı.
 - `render.yaml`, Docker sağlık kontrolü, Render ortam değişkenleri, README ve mimari/test belgeleri eklendi/güncellendi. `DATABASE_URL` ile `GEMINI_API_KEY` Render panelinde kullanıcı tarafından girilecek; gizli değerler repoya yazılmadı.
 - Gerçek Gemini API çağrısı ve Render yayını yapılmadı. Yayın URL'si, canlı health kontrolü ve Flutter uzak API kabul testi bekliyor.
+
+## Render yayını ve uzak emülatör doğrulaması — 2027-01-01
+
+- Render Blueprint `ing-hikaye-api` servisini oluşturdu. `https://ing-hikaye-api.onrender.com/api/health` HTTP 200 döndürdü.
+- Windows'taki Türkçe karakterli OneDrive yolu Android araçlarında APK okuma hatası verdi. Mevcut klasöre dokunmadan GitHub'dan `C:\src\ing_hikaye_flutter` konumuna ASCII yol kopyası alındı; burada `flutter analyze --no-pub` temiz geçti ve uzak API define'ı ile debug APK build/run başarılı oldu.
+- Emülatör Render API'ye bağlandı. Oturum açma, Gemini hikâye üretimi, kitaplık listesi, hikâye/quiz verilerinin yüklenmesi ve quiz sonuç/XP ekranı kullanıcı tarafından doğrulandı. Uzak akış çalışıyor.
+- GitHub Actions `a3042d2` koşusunda backend ve iOS işleri geçti, Android `flutter analyze` işi başarısız oldu. Yerel analiz temiz olduğundan CI ayrıntılı logu görülmeden kök neden belirlenemez; Android CI ve Flutter test/build adımları tekrar yeşil doğrulanmalı.
+- Tam rota/rol/hata kabul matrisi, release imzası ve iOS cihaz testi sürüyor. Render Free ilk istekte soğuk başlatma gecikmesi gösterebilir; Gemini anahtarının AI Studio proje katmanı kullanım maliyetini belirler.
+
+## Flutter 3.50 material_ui geçişi ve Android CI düzeltmesi — 2027-01-01
+
+- GitHub Actions `a3042d2` koşusunda Android analiz adımı, 14 deprecated `package:flutter/material.dart` info uyarısı yüzünden başarısızdı. Backend ve iOS işleri aynı koşuda geçti.
+- `lib/` ve `test/` içindeki 14 import `package:material_ui/material_ui.dart` olarak değiştirildi; `material_ui` doğrudan `pubspec.yaml` bağımlılığına alındı.
+- `flutter analyze --no-pub` temiz; `flutter test --no-pub` 47/47 geçti; `flutter build apk --debug --dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api` başarılı.
+- Bu değişiklik pushlandıktan sonraki Actions koşusu henüz tamamlanmadı; CI yeşil sonucu bekleniyor.
