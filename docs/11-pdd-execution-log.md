@@ -191,3 +191,7 @@ Emülatörde Türkçe dil etiketiyle dropdown çökmesi gözlendi. Desteklenen d
 Bildirim listesinde hikâye ve quiz olayları emülatörde görüntülendi. Son quiz sonucu 0/5 olarak listelendi. Bu turda bildirim durumu değiştirilmedi.
 
 Ayarlar düzeltmesi güncel x86_64 release APK ile emülatörde tekrar açıldı. Dil seçimi ve diğer ayarlar göründü, ekran çökmedi. Uygulama verileri korundu. Paket debug anahtarıyla imzalı olduğundan mağaza sürümü değildir.
+
+## Android hikâye formu
+
+Release APK üzerinde üretim formu ve boş konu doğrulaması gözlendi. Beklenen uyarı gösterildi.

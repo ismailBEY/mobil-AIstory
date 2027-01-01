@@ -210,3 +210,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Güncel x86_64 release paketi mevcut uygulama verileri korunarak emülatöre kuruldu. Ayarlar ekranında A1, Turkish, Sistem ve bildirim tercihi hatasız açıldı. Türkçe kayıtlı dil değeriyle görülen çökme giderildi.
 - Bu yerel release paketi debug anahtarıyla imzalıdır. Mağaza yayını için kullanılmaz.
+
+## Android hikâye oluşturma formu
+
+- Release APK üzerinde seviye, konu, kaynak ve çeviri dili alanları göründü.
+- Boş konu gönderiminde “Bir konu gir.” uyarısı çıktı. Boş form backend üretim isteği göndermedi.
