@@ -173,3 +173,7 @@ Puan ve XP hesabı ortak bir fonksiyona taşındı. Beş soruda tüm doğru say�
 ## Android release paketi
 
 x86_64 release APK 19,6 MB olarak derlendi. Gradle release tipi hâlâ debug imzasını kullanıyor. İmzalı mağaza paketi ve release cihaz kabulü tamamlanmış sayılmaz.
+
+## Android topluluk okuma
+
+Emülatörde Keşfet listesinden paylaşılan hikâyeye geçildi. İki dilde metin ve yorumlar yüklendi. Yorum gönderme ve moderasyon bu gözlemde yapılmadı.

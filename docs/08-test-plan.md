@@ -186,3 +186,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - x86_64 release APK başarıyla üretildi: build/app/outputs/flutter-apk/app-release.apk, 19,6 MB.
 - Derleme emülatör API adresi http://10.0.2.2:5000/api ile yapıldı. Release imzası debug anahtarına bağlı olduğundan paket mağaza dağıtımı için hazır değildir. İmzalı release ve gerçek cihazda açılış ayrıca gerekir.
+
+## Android topluluk okuma akışı
+
+- Emülatörde Keşfet listesi ve paylaşılan hikâye ayrıntısı açıldı. İngilizce kaynak, Türkçe çeviri ve mevcut yorumlar ekranda göründü.
+- Bu gözlem yorum gönderme veya moderasyon işlemini kapsamaz.
