@@ -280,3 +280,10 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Kitaplık listesi emülatörde yüklendi ve listenin üstünden aşağı çekme hareketi yapıldı.
 - Yenileme sonrasında kayıtlar ekranda kaldı; yükleme veya hata durumu görünmedi. Liste yenilemesi `RefreshIndicator` üzerinden aynı hikâye API çağrısını tekrar çalıştırıyor.
+
+## Android tema tercihi kalıcılığı
+
+- Tema tercihi `Koyu` kaydedildi. Uygulama yeniden başlatılıp yeni release APK açıldığında koyu görünüm yüklendi.
+- Koyu tema tercihi uygulama genelinde Material tema kipine bağlandı. Ayar kaydından sonra tema tercihi sağlayıcısı yenileniyor.
+- Son olarak tercih `Sistem` yapılıp kaydedildi; açık görünüm geri döndü. Test hesabının başlangıç tercihi korundu.
+- `flutter analyze` temiz ve 47 Flutter testi geçti. Yeni x86_64 release APK emülatörde doğrulandı.

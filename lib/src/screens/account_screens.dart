@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../auth/auth_controller.dart';
+import '../core/app_theme_preference.dart';
 import 'shared.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -359,6 +360,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       );
       if (mounted) {
         setState(() => _saving = false);
+        ref.invalidate(appThemeModeProvider);
         showMessage(context, 'Ayarlar kaydedildi.');
       }
     } catch (error) {
