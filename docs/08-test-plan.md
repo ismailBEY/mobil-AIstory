@@ -215,3 +215,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Release APK üzerinde seviye, konu, kaynak ve çeviri dili alanları göründü.
 - Boş konu gönderiminde “Bir konu gir.” uyarısı çıktı. Boş form backend üretim isteği göndermedi.
+
+## Android kitaplık araması
+
+- Release APK’da kitaplık arama ekranı açıldı. Başlık alanına “cat” yazılınca konu başlığıyla eşleşmeyen sonuçlar kaldırıldı ve boş eşleşme açıklaması çıktı.
+- Arama ekranı başlık/konu alanını filtreliyor. Hikâye gövdesinde geçen sözcükler aramaya dahil değil.

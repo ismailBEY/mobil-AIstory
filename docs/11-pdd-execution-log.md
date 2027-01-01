@@ -195,3 +195,7 @@ Ayarlar düzeltmesi güncel x86_64 release APK ile emülatörde tekrar açıldı
 ## Android hikâye formu
 
 Release APK üzerinde üretim formu ve boş konu doğrulaması gözlendi. Beklenen uyarı gösterildi.
+
+## Android kitaplık arama
+
+Release APK arama alanında “cat” sorgusu konu başlığı eşleşmesi olmadığı için boş durum gösterdi. Filtrenin mevcut konu alanı üzerinde çalıştığı gözlendi.
