@@ -275,3 +275,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Kullanıcı onayıyla yorum gönderme akışı çalıştırıldı. Emülatörün metin girişi Türkçe karakter ve em dash karakterlerini yüzde koduna çevirdiği için ilk kayıt `Test yorumu %E2%80%94 do%C4%9Frulama ama%C3%A7l%C4%B1.` biçiminde göründü.
 - Kullanıcının seçimi doğrultusunda ilk kayıt bırakıldı. ASCII metinli `Test yorumu - dogrulama amacli.` yorumu ayrıca gönderildi; başarı bildirimi çıktı ve yorum listesinde göründü.
 - Yorum gönderme ve listeyi yenileme akışı doğrulandı. Moderasyon akışı bu kontrolde yapılmadı.
+
+## Android kitaplık aşağı çekerek yenileme
+
+- Kitaplık listesi emülatörde yüklendi ve listenin üstünden aşağı çekme hareketi yapıldı.
+- Yenileme sonrasında kayıtlar ekranda kaldı; yükleme veya hata durumu görünmedi. Liste yenilemesi `RefreshIndicator` üzerinden aynı hikâye API çağrısını tekrar çalıştırıyor.
