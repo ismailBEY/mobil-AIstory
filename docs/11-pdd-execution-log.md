@@ -205,3 +205,7 @@ Kitaplık arama ekranında A1 filtresi seçildi ve A1 düzeyindeki dört kayıt 
 ## Android lider tablosu
 
 Emülatörde release uygulaması beş kayıt ve XP sıralamasını yükledi. En yüksek değer 324 XP idi. Kişi adları günlük kaydına alınmadı.
+
+## Android profil adı doğrulaması
+
+Release uygulamasında profil düzenleme ekranına iki karakterli kullanıcı adı girildi. Kaydetme işlemi “Kullanıcı adı 3–32 karakter olmalı.” uyarısı verdi; ekran açık kaldı ve profil kaydı değişmedi. İstemci doğrulaması API güncelleme çağrısından önce çalıştı.

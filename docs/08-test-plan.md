@@ -227,3 +227,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Release APK’da lider tablosu yerel API’den beş hesabı ve XP sıralamasını yükledi. En üstteki kayıt 324 XP gösterdi.
 - Bu kayıtlı veritabanının gözlemidir. Yeni ve boş veritabanında boş durum ayrıca widget testleriyle kapsanır.
+
+## Android profil adı doğrulaması
+
+- Emülatörde profil düzenleme ekranında iki karakterli kullanıcı adı girildi.
+- Kaydetme denemesinde “Kullanıcı adı 3–32 karakter olmalı.” doğrulama mesajı gösterildi ve düzenleme ekranında kalındı.
+- İstemci doğrulaması API güncelleme çağrısından önce çalıştı; geçersiz değer kaydedilmedi.
