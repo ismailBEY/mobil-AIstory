@@ -1,5 +1,7 @@
 # Test Planı
 
+> Eski tarihli bölümler önceki çalıştırmaları ve kapsamı kaydeder. Güncel sonuçlar ve test sayıları belgenin sonundaki ek çalışma kayıtlarında yer alır; eski sayılar güncel toplam sayılmamalıdır.
+
 ## Android uçtan uca kullanıcı akışı — 2026-12-29
 
 - Bağlı Android emülatöründe yeni deneme hesabı oluşturuldu ve giriş yapıldı. Ana sayfa açıldı.

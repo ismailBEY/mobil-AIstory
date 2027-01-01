@@ -11,10 +11,16 @@
 | Dashboard | `modules/dashboard.md` | `prompts/06-dashboard.md` | Dashboard ve role göre alt menü | Flutter widget testi |
 | Bildirimler ve raporlama | `modules/notification.md`, `modules/reporting.md` | `prompts/08-notification.md`, `prompts/09-reporting.md` | Account screens ve `/api/user/*` | Ayar kalıcılığı/kelimesiz rapor backend testi |
 | Gerçek online API; deploy yapılandırması | `02-technical-architecture.md`, `06-api-contracts.md`, `09-functional-requirements.md` | `prompts/10-testing.md`, `prompts/11-testing-and-release.md` | `lib/src/core/api_client.dart`, `server/Dockerfile`, `server/docker-compose.yml` | Local API testi; cloud HTTPS dağıtımı bekliyor |
-| Loading/error/empty/success davranışları | `10-ui-ux-guidelines.md`, `04-screen-inventory.md` | `prompts/10-testing.md` | `lib/src/screens/shared.dart` ve ekran state'leri | 11 widget testinde seçili durumlar doğrulandı; tüm rota matrisi bekliyor |
-| Kişisel kitaplık, arama ve paylaşım | `modules/library.md` | `prompts/12-library.md` | `lib/src/screens/learning_screens.dart`, `server/server.js` | Kitaplık, paylaşım ve sahiplik senaryoları |
-| Topluluk, yorumlar ve lider tablosu | `modules/community-discovery.md` | `prompts/13-community-discovery.md`, `prompts/05-role-management.md` | `lib/src/screens/learning_screens.dart`, `server/server.js` | Yorum ve moderasyon senaryoları |
+| Loading/error/empty/success davranışları | 10-ui-ux-guidelines.md, 04-screen-inventory.md | prompts/10-testing.md | lib/src/screens/shared.dart ve ekran state’leri | 45 Flutter testi. Seçilmiş açılış, hata/yeniden deneme, boş durum ve küçük ekran etkileşimleri doğrulandı; tüm rota matrisi tamamlanmadı |
+| Kişisel kitaplık, arama ve paylaşım | modules/library.md | prompts/12-library.md | lib/src/screens/learning_screens.dart, server/server.js | Widget testleri ve Android emülatöründe kitaplıktan okuyucuya geçiş doğrulandı |
+| Topluluk, yorumlar ve lider tablosu | modules/community-discovery.md | prompts/13-community-discovery.md, prompts/05-role-management.md | lib/src/screens/learning_screens.dart, server/server.js | Örnek yanıtlarla yorum yükleme/yeniden deneme; önceki emülatör kaydında paylaşım ve yorum. Canlı moderasyon son turda doğrulanmadı |
 
 ## Uygulama kuralı
 
 Her yeni işte önce ilgili gereksinim/modül ve prompt okunur. Geliştirme sonrası doküman, ilgili kod ve test durumu bu tabloda birlikte güncellenir. Kod prompt ile üretilmiş olsa da inceleme ve çalıştırılabilir doğrulama olmadan tamam sayılmaz. Çalıştırılmayan staging, cihaz veya mağaza adımı açıkça bekliyor olarak işaretlenir.
+
+## Güncel durum
+
+- Flutter analiz temiz. 45 Flutter testi ve backend npm test içindeki 14 Node testi geçti.
+- Güncel x86_64 debug APK emülatörde açıldı. Kitaplık, okuyucu, beş soruluk quiz ve sonuç ekranı gözlendi. Eski hikâyelerin soru kalitesi için anlamsal doğruluk iddiası yoktur.
+- Gerçek ağ kesintisi, yönetim ekranlarının canlı kullanımı ve uzak HTTPS staging doğrulanmadı. Bu maddeler teslim öncesi açık işlerdir.
