@@ -324,4 +324,4 @@ Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört 
 - Release build `android/key.properties` içindeki keystore yolu, alias ve parolaları kullanacak şekilde düzenlendi. Release görevi için dosya yoksa açık yapılandırma hatası verir; debug CI görevleri bu ayardan etkilenmez.
 - `android/key.properties.example` eklendi; `.gitignore` zaten gerçek properties dosyasını ve keystore uzantılarını yok sayıyor.
 - Gerçek upload keystore'u oluşturulmadı ve imzalı release APK/AAB üretilmedi. Bu değerler kullanıcıya ait özel imza anahtarı olduğundan yerel olarak oluşturulmalı; devamında release build kontrol edilecek.
-- Değişiklik sonrası Windows'ta debug APK build uzun süre çıktı vermediği için iptal edildi. `c8e96a9` koşusu bu son `build.gradle.kts` düzenlemesini içermedi; push sonrası CI doğrulaması bekleniyor.
+- Değişiklik sonrası Windows'ta debug APK build uzun süre çıktı vermediği için iptal edildi. `c90b32d` GitHub Actions koşusunda Android, backend ve iOS işleri başarılı; Android debug APK build geçti. Release key dosyası olmadığı için imzalı release paketi hâlâ doğrulanmadı.
