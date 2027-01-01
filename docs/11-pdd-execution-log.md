@@ -229,3 +229,7 @@ Profil düzenlemeden dönünce profil ana ekranının eski adı gösterdiği em�
 ## Android topluluk yorum alanı boş gönderim
 
 Keşfet listesindeki paylaşılan “A lost cat” hikâyesinin yorum alanı açıldı. Boş içerikle gönder düğmesine basınca ekranda yorum veya başarı mesajı oluşmadı. Kodda `trim()` sonrası boş metin için POST isteğinden önce dönüş var. Gerçek yorum gönderilmedi.
+
+## Android topluluk yorum uzunluğu sınırı
+
+Yorum alanında uzun taslakla sayaç 2000/2000'e ulaştı; daha fazla karakter alana eklenmedi. Taslak gönderilmeden ekrandan çıkılarak temizlendi. Yorum yayımlanmadı.

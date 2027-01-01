@@ -264,3 +264,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Boş alanla “Yorum ekle” düğmesine basıldı. Ekran aynı kaldı; başarı bildirimi veya yeni yorum oluşmadı.
 - İstemci kodu boş/boşluklu metni API çağrısından önce geri döndürerek durduruyor. Bu kontrol yorum yayımlamaz.
 - Dolu yorum gönderimi bu turda yapılmadı.
+
+## Android topluluk yorum uzunluğu sınırı
+
+- Yorum alanına 2.000 karakterden uzun taslak girildi. Alan 2.000 karakterde durdu ve sayaç `2000/2000` gösterdi.
+- Taslak gönderilmeden silindi. Yeni yorum yayımlanmadı.
