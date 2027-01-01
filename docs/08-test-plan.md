@@ -207,3 +207,6 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Emülatörde test tamamlandı ve hikâye hazır bildirimleri listelendi. Yeni test sonucunun 0/5 metni de bildirimde göründü.
 - Bu ekranda okundu durumunu değiştirmedim.
+
+- Güncel x86_64 release paketi mevcut uygulama verileri korunarak emülatöre kuruldu. Ayarlar ekranında A1, Turkish, Sistem ve bildirim tercihi hatasız açıldı. Türkçe kayıtlı dil değeriyle görülen çökme giderildi.
+- Bu yerel release paketi debug anahtarıyla imzalıdır. Mağaza yayını için kullanılmaz.
