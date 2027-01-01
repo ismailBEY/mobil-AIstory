@@ -181,3 +181,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Beş soruda 0–5 doğru için yüzde ve XP hesabı birim testleriyle doğrulandı. Örneğin 3/5 sonucu %60 ve 12 XP verir.
 - Flutter sonuç ekranında 0, 1, 3 ve 5 doğru için gösterim kontrol edildi. 45 Flutter testi ve 14 Node testi geçti.
 - Bu kontroller hesaplama ve gösterimi kapsar. Önceden oluşturulmuş soruların anlamsal doğruluğu ayrıca değerlendirilmelidir.
+
+## Android release derlemesi
+
+- x86_64 release APK başarıyla üretildi: build/app/outputs/flutter-apk/app-release.apk, 19,6 MB.
+- Derleme emülatör API adresi http://10.0.2.2:5000/api ile yapıldı. Release imzası debug anahtarına bağlı olduğundan paket mağaza dağıtımı için hazır değildir. İmzalı release ve gerçek cihazda açılış ayrıca gerekir.

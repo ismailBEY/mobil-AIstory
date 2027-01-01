@@ -169,3 +169,7 @@ Dokuz ekranda örnek yanıtlarla yeniden yükleme kontrol edildi. Eski hata duru
 ## Quiz puanı doğrulaması
 
 Puan ve XP hesabı ortak bir fonksiyona taşındı. Beş soruda tüm doğru sayıları için birim testleri, sonuç ekranı için dört örnek eklendi. 14 Node ve 45 Flutter testi geçti. Eski soruların içerik doğruluğu bu turda doğrulanmadı.
+
+## Android release paketi
+
+x86_64 release APK 19,6 MB olarak derlendi. Gradle release tipi hâlâ debug imzasını kullanıyor. İmzalı mağaza paketi ve release cihaz kabulü tamamlanmış sayılmaz.
