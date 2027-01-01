@@ -292,3 +292,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Bildirim tercihi kapatılıp kaydedildi. Uygulama yeniden açılınca anahtar kapalı yüklendi.
 - Tercih tekrar açılıp kaydedildi; uygulama yeniden açıldıktan sonra açık olduğu doğrulandı. Test hesabının başlangıç ayarı korundu.
+
+## Android öğrenme seviyesi ve ana dil tercihi kalıcılığı
+
+- Ayarlar A2 ve English olarak kaydedildi. Uygulama zorla kapatılıp yeniden açıldı; ayarlar ekranında A2 ve English değerleri yüklendi.
+- Doğrulama bitince test hesabının başlangıç tercihleri A1 ve Turkish olarak yeniden kaydedildi.
+- Uygulama tekrar başlatıldı ve ayarlar ekranında A1, Turkish, Sistem teması ve açık bildirim tercihi doğrulandı.

@@ -249,3 +249,7 @@ Koyu tema ayarı kaydediliyor ancak uygulama görünümünü değiştirmiyordu. 
 ## Android bildirim tercihi kalıcılığı
 
 Emülatörde bildirim tercihi kapatılıp kaydedildi; uygulama yeniden açılınca kapalı olarak yüklendi. Tercih tekrar açıldı, kaydedildi ve uygulama yeniden başlatıldıktan sonra açık olduğu görüldü. Başlangıç değeri korundu.
+
+## Android öğrenme seviyesi ve ana dil tercihi kalıcılığı
+
+Ayarlar ekranında öğrenme seviyesi A2 ve ana dil English olarak değiştirildi, kaydedildi ve uygulama yeniden başlatıldı. Değerler yeniden açılan ayarlar ekranında korundu. Ardından test hesabının önceki A1 ve Turkish tercihleri geri yüklendi; yeniden başlatma sonrası A1, Turkish, Sistem teması ve bildirimlerin açık olduğu doğrulandı.
