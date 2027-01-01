@@ -31,13 +31,13 @@ En az 15 şartını aşmak için 21 ayrı rota uygulanmıştır. Ayrı görünü
 - Auth dışı redirect ile tüm özel rotalar korunur.
 - Alt menü: Ana Sayfa, Üret, Kitaplık, Keşfet, Profil.
 - Admin araçları Profil > Yönetim menüsünden açılır; ayrıca backend `403` kontrolü zorunludur.
-- Her detay ekranından geri dönüşte önceki filtre/scroll durumu korunur.
+- Filtre ve scroll durumunun her detay rotasında korunması hedef davranıştır; tüm rotalarda cihaz testi yapılmış sayılmaz.
 
 Mobil erişilebilirlik tablosunda yetkisiz viewer için yalnızca Ana Sayfa, Keşfet ve Profil gösterilir; üretim, kişisel kitaplık, quiz ve kişisel rapor rotaları learner/admin rolü ister. Editor topluluk yorumlarında moderasyon kontrolü görür.
 
 ## Responsive ve erişilebilirlik
 
-- Dar ekranlarda tek sütun; geniş ekranlarda içerik genişliği sınırı ve uygun iki sütun.
+- Dar ekranlar için tek sütun ve metin ölçekleme temel alınır. Geniş ekranlarda iki sütun davranışı ayrıca doğrulanmalıdır.
 - Metin ölçekleme, kontrast, semantic label, 48dp dokunma hedefi ve klavye insets.
 - Loading iskeleti, boş açıklaması/eylemi, hata + yeniden dene ve başarı geri bildirimi.
 

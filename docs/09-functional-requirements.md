@@ -34,3 +34,8 @@ Hikâye oluşturma AI üretim endpoint'iyle, okuma/listeleme sahiplik filtresiyl
 ## Tamamlanma durumu
 
 Mobil akışların 21 rotası ve backend iş akışlarının kodu vardır. Android debug APK, kayıt ekranı widget testi, backend auth/RBAC/ayar/rapor testi geçmiştir. Gerçek bulut HTTPS adresi ve mağaza yayını bu yerel geliştirme ortamından henüz yapılmamıştır.
+
+
+## Güncel doğrulama durumu
+
+Güncel çalışma kaydı için docs/07-pdd-traceability.md ve docs/08-test-plan.md esas alınır. Son kayıtta 45 Flutter testi ve 14 Node testi geçmiştir. Android emülatöründe kitaplık, okuyucu ve quiz akışı gözlenmiştir. Gerçek ağ kesintisi, canlı yönetim ekranları ve uzak HTTPS ortamı doğrulanmamıştır. Quiz puanı hesabı birim testleriyle kontrol edilmiştir. Hikâye ve soru içeriğinin anlamsal kalitesi ayrıca gözle değerlendirilmelidir.
