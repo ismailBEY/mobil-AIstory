@@ -45,6 +45,33 @@ Widget testView(
 }
 
 void main() {
+  for (final (score, percent, xp) in [
+    (0, 0, 0),
+    (1, 20, 4),
+    (3, 60, 12),
+    (5, 100, 20),
+  ]) {
+    testWidgets('quiz result displays $score correct answers', (tester) async {
+      await tester.pumpWidget(
+        testView(
+          QuizResultScreen(
+            storyId: '12',
+            result: {
+              'score': score,
+              'total': 5,
+              'percent': percent,
+              'xpEarned': xp,
+            },
+          ),
+          {},
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('$score / 5'), findsOneWidget);
+      expect(find.text('%$percent doğru  ·  +$xp XP'), findsOneWidget);
+    });
+  }
+
   final retryCases = <(String, Widget, Map<String, dynamic>, String)>[
     (
       'explore',

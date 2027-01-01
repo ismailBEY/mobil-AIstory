@@ -165,3 +165,7 @@ Güncel debug APK emülatöre kuruldu. Kitaplıktan okuyucuya ve beş soruluk qu
 ## Bağlantı hatasından dönüş
 
 Dokuz ekranda örnek yanıtlarla yeniden yükleme kontrol edildi. Eski hata durumları temizlendi ve iki forma ilk yükleme için tekrar deneme eklendi. Flutter analiz ve 41 test geçti. Cihaz ağı değiştirilmedi.
+
+## Quiz puanı doğrulaması
+
+Puan ve XP hesabı ortak bir fonksiyona taşındı. Beş soruda tüm doğru sayıları için birim testleri, sonuç ekranı için dört örnek eklendi. 14 Node ve 45 Flutter testi geçti. Eski soruların içerik doğruluğu bu turda doğrulanmadı.

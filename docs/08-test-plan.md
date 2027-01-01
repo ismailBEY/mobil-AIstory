@@ -173,3 +173,9 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 - Örnek bağlantı hatası ardından başarılı yanıtla keşif, liderlik, arama, profil, profil düzenleme, hikâye ayrıntısı, ayarlar, bildirimler ve rapor kontrol edildi.
 - Eski hata durumu temizlendi. Profil düzenleme ve ayarlarda ilk yükleme hatası için yeniden deneme ekranı eklendi. Flutter analiz ve 41 test geçti.
 - Cihazın ağ bağlantısı değiştirilmedi. Gerçek ağ kesintisi bu testte doğrulanmadı.
+
+## Quiz puanı ve XP hesabı
+
+- Beş soruda 0–5 doğru için yüzde ve XP hesabı birim testleriyle doğrulandı. Örneğin 3/5 sonucu %60 ve 12 XP verir.
+- Flutter sonuç ekranında 0, 1, 3 ve 5 doğru için gösterim kontrol edildi. 45 Flutter testi ve 14 Node testi geçti.
+- Bu kontroller hesaplama ve gösterimi kapsar. Önceden oluşturulmuş soruların anlamsal doğruluğu ayrıca değerlendirilmelidir.

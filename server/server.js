@@ -8,6 +8,7 @@ const db = require('./db');
 const storyService = require('./storyService');
 const ollamaStoryService = require('./ollamaStoryService');
 const { createLearningNotification } = require('./learningNotifications');
+const { calculateQuizScore } = require('./quizScoring');
 const authMiddleware = require('./authMiddleware');
 
 const app = express();
@@ -567,7 +568,8 @@ app.post('/api/stories/:id/quiz-attempts', authMiddleware, authMiddleware.requir
                     (attempt_id, question_id, option_id, is_correct) VALUES (?, ?, ?, ?)`,
                 [attempt.lastID, answer.questionId, answer.optionId, answer.correct ? 1 : 0]);
             }
-            const xpEarned = correctCount > 0 ? Math.max(1, Math.round((correctCount / normalized.length) * 20)) : 0;
+            const result = calculateQuizScore(correctCount, normalized.length);
+            const { xpEarned } = result;
             if (xpEarned) {
                 await runDb(`INSERT INTO xp_transactions (user_id, source_type, source_id, amount)
                     VALUES (?, 'quiz_completed', ?, ?)`, [req.user.id, attempt.lastID, xpEarned]);
@@ -577,10 +579,7 @@ app.post('/api/stories/:id/quiz-attempts', authMiddleware, authMiddleware.requir
                 { message: `Test tamamlandı: ${correctCount}/${normalized.length}`, attemptId: attempt.lastID, xpEarned }, 'attemptId');
             res.status(201).json({
                 attemptId: attempt.lastID,
-                score: correctCount,
-                total: normalized.length,
-                percent: Math.round((correctCount / normalized.length) * 100),
-                xpEarned,
+                ...result,
             });
         } catch (error) {
             console.error('Quiz submission failed:', error.message);
