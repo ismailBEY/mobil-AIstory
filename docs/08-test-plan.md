@@ -148,3 +148,8 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Örnek API yanıtlarıyla ilk yorum yüklemesi başarısız olduğunda tekrar deneme ve boş yorum durumunun gösterilmesi doğrulandı. Önceki hata mesajının başarılı yükleme sonrasında ekranda kalması düzeltildi.
 - Flutter analiz ve 27 test geçti. Bu kontrol canlı sunucu veya emülatör doğrulaması içermez.
+
+## Kullanıcı ekranlarında farklı boyutlarda açılış
+
+- 320×640 ve 800×1000 mantıksal pikselde 1,5 kat metin ölçeği kullanıldı. Kitaplık, arama, okuyucu, topluluk ayrıntısı, quiz, keşif, liderlik, bildirim, rapor, ana sayfa, profil, profil düzenleme, hikâye ayrıntısı ve quiz sonucu örnek yanıtlarla açıldı.
+- Beklenen metinler ve Flutter yerleşim hataları kontrol edildi. Flutter analiz temiz ve 29 test başarılı. Kaydırma, tüm etkileşimler, yönetim ekranları ve gerçek cihaz görünümü bu açılış testiyle doğrulanmadı.

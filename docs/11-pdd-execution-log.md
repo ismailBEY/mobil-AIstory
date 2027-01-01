@@ -147,3 +147,7 @@ Kaynak cümle indeksi denendi. Canlı örnekte anlam uyuşmazlıkları ve uzun y
 ## Topluluk yorumlarını yeniden yükleme
 
 Yorum yüklemesi tekrar denendiğinde eski hata durumu temizlenir. Örnek yanıtlarla regresyon testi eklendi. Flutter analiz ve 27 test geçti. Canlı yönetim akışı bu turda doğrulanmadı.
+
+## Kullanıcı ekranlarının boyut kontrolü
+
+14 kullanıcı ekranı iki boyutta ve büyük metinle örnek veriler üzerinden açıldı. Flutter analiz ve 29 test geçti. Kontrol açılış ve yerleşim hatalarıyla sınırlıdır. Gerçek cihaz ve tüm etkileşimler doğrulanmadı.
