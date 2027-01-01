@@ -139,3 +139,7 @@ Paylaşım, keşifte görünme, yorumun yeniden açılışta korunması, öğren
 ## Soru dayanağı denemesi
 
 Kaynak cümle indeksi denendi. Canlı örnekte anlam uyuşmazlıkları ve uzun yeniden üretim görüldü. Deney kaldırıldı, sonuç docs/08-test-plan.md içine kaydedildi.
+
+## Ekran boyutu kontrolleri
+
+İki ekran boyutunda büyük metinle kayıt, hikâye formu ve ayarlar testleri eklendi. Flutter analiz ve 26 test geçti. Tüm rotalar için kapsam henüz tamamlanmadı.

@@ -139,3 +139,7 @@ Yeni üretimde 21 rota için başlangıç verisi, eylem, görünüm, geçiş ve 
 
 - Geçici deneyde modelden her soru için kaynak cümle indeksi istendi. A2 canlı denemesinde 196,5 saniye ve bir doğrulama tekrarı görüldü. İndeksler geçerli olsa da bazı yanıtlar ilgili cümleyle uyuşmadı.
 - Deney zorunlu üretim koşuluna alınmadı. Soru ve çevirilerin anlamsal doğruluğu için insan değerlendirmesi veya ayrıca doğrulanmış bir yöntem gerekiyor.
+
+## Farklı ekran boyutları
+
+320×640 ve 800×1000 mantıksal pikselde 1,5 kat metin ölçeğiyle kayıt, hikâye formu ve ayarlar kontrolleri geçti. Form düğmelerine kaydırarak erişildi. Flutter analiz temiz ve toplam 26 test geçti. Bu kontrol seçili formları kapsar. Tüm 21 rotanın farklı boyutlarda cihaz testi henüz tamamlanmadı.
