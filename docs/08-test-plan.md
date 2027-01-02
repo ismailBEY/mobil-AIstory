@@ -410,3 +410,7 @@ Bildirim listesinde boş veri metni, ilk GET hatası ve tekrar deneme isteği do
 ## 10. adım — responsive widget kabulü — 2027-01-02
 
 Profil, ayarlar, bildirimler, admin kullanıcı listesi ve rol yönetimi ekranları 320×640 ve 800×1000 mantıksal pikselde, 1,5× metin ölçeğiyle açıldı. Widget exception/taşma kontrolü iki ölçüde geçti. `flutter analyze --no-pub` temiz; `flutter test --no-pub` 47/47 geçti. Bu test ekran yerleşimini widget düzeyinde doğrular; gerçek Android/iOS cihazında görsel karşılaştırma değildir.
+
+## 10. adım — başarısız auth senaryoları — 2027-01-02
+
+Geçersiz kimlik bilgisiyle giriş ve API reddiyle kayıt test edildi; hata mesajı ile girilmiş alanlar ekranda korunuyor. Giriş hatası widget'ı yeniden kurmasın diye AuthController başarısız login'de zaten signed-out olan durumu tekrar yazmıyor. `flutter analyze --no-pub` temiz ve `flutter test --no-pub` 49/49 geçti. Sahte auth repository kullanıldı; canlı auth servisi doğrulanmadı.

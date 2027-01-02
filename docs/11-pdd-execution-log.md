@@ -436,3 +436,7 @@ Bildirim yok durumunun görünmesi ve GET hatasından tekrar denemede ikinci ist
 ## Görev 10 — responsive ekran kabulü
 
 Beş hesap/yönetim ekranı iki ekran boyutu (320×640, 800×1000) ve 1,5× yazı ölçeğinde widget test edildi; hata/overflow görülmedi. Analyze temiz; tüm Flutter testleri 47/47 geçti. Bu, diğer rotaları/platformları veya cihaz üstündeki görsel karşılaştırmayı doğrulamaz.
+
+## Görev 10 — giriş/kayıt hata kabulü
+
+Login ve register hata yanıtları için hata metni ve form alanı korunumu doğrulandı. Login reddinde AuthController'ın gereksiz signed-out state yazması yönlendiricinin login ekranını sıfırlıyordu; tekrar yazma kaldırıldı ve regresyon testi eklendi. Analyze temiz; Flutter testleri 49/49. Canlı auth API ve tüm rol kombinasyonları ayrıca doğrulanmalı.

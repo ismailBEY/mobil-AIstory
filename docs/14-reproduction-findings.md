@@ -109,3 +109,7 @@ Boş bildirim listesi ile yükleme hatası/tekrar denemesi senaryoları eklendi.
 ## Görev 10 — hesap ve yönetim ekranı responsive kontrolü (2027-01-02)
 
 Profil, ayar, bildirim, admin kullanıcı ve rol ekranları küçük/geniş ölçüde büyük metinle açıldı; beş ekranın ikişer ölçüde kontrolü geçti. `flutter analyze --no-pub` temiz; 47/47 Flutter testi geçti. Bu bir widget yerleşim kontrolüdür; emülatörde/cihazda görsel inceleme hâlâ ayrı yapılmalı.
+
+## Görev 10 — auth hata akışları (2027-01-02)
+
+Geçersiz giriş ve reddedilen kayıt için iki test eklendi. Login başarısızken auth state'in gereksiz yazılması formu/y hata mesajını kaybettiriyordu; düzeltildi. Analyze temiz; 49/49 Flutter testi geçti. API fake kullanıldı, canlı kimlik doğrulama testi değil.

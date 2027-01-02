@@ -114,8 +114,8 @@ Aşağıdaki her satır ayrı test senaryosu olur. İstek sayıları belirtilen 
 
 | Rota | Başlangıç ve eylem | Beklenen görünüm ve geçiş | Eylem isteği |
 |---|---|---|---|
-| /login | Boş formu gönder | Alan uyarısı, form kalır | 0 |
-| /register | Geçerli formu gönder | Başarıda oturum akışına geç | 1 kayıt |
+| /login | Boş formu gönder; sonra geçerli biçimde alanları doldurup geçersiz kimlik bilgisiyle gönder | Boşta alan uyarısı/0 istek; hatada hata mesajı ve kullanıcı adı kalır, login ekranı açık kalır | İlk 0, hatalı giriş 1 |
+| /register | Geçerli alanları doldur; başarısız kayıt yanıtı al, sonra başarılı kayıt yanıtı al | Hata halinde alanlar korunur ve hata görünür; başarıda login ekranına geç | Her gönderimde 1 kayıt |
 | /dashboard | İstatistik hatasıyla aç | Kısa yollar kullanılabilir | Açılış isteği 1 |
 | /stories/generate | Boş konu veya aynı dil ile gönder | Alan uyarısı, bekleme açılmaz | 0 |
 | /stories/generating | Geçerli taslakla aç, hata al, tekrar dene | Hata ve tekrar düğmesi, başarıda okuyucu | İlk 1, tekrar 1 |
