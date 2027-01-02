@@ -372,3 +372,9 @@ Bu Gradle değişikliğinden sonraki ilk yerel build denemeleri uzun sürdü. `c
 ## Android imzalı App Bundle doğrulaması — 2027-01-02
 
 `C:\src\ing_hikaye_flutter` ASCII yolunda Java 21 ile `flutter build appbundle --release --no-pub --dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api --verbose` çalıştırıldı. Release lint ve bundle görevleri tamamlandı; `build/app/outputs/bundle/release/app-release.aab` 50.2 MB olarak üretildi. `jarsigner -verify` dosyanın imzasını doğruladı. Keystore ve `android/key.properties` yerel/ignore edilen dosyalardır; depoya eklenmedi. Bu kontrol AAB üretimi ve imzasını doğrular, Google Play'e yükleme veya mağaza dağıtımını doğrulamaz.
+
+## 10. adım — otomatik kabul kapsamı devamı — 2027-01-02
+
+Bağımsız reproduction projesinde `test/acceptance_gaps_test.dart` eklendi. Üretici boş konu doğrulaması (istek açılmaması), üretim hatasında tekrar deneme (ikinci POST), eksik quiz yanıtında POST yapılmaması, sonuç nesnesi olmadan güvenli geri dönüş, keşif ve lider tablosu boş durumları, iki ekranın API hatası/tekrar deneme görünümü ve admin rol kaydetme hatasında seçimlerin korunması test edildi. Son senaryodaki test, hata halinde rol seçiminin ekrandan kaybolduğunu ortaya çıkardı; `AdminUserRolesScreen` yükleme hatası ile kaydetme hatasını ayıracak şekilde düzeltildi.
+
+Doğrulama: `flutter analyze --no-pub` temiz; `flutter test --no-pub` 31/31 geçti. Bu sayı tüm PDD matrisinin tamamlandığı anlamına gelmez. Profil/düzenleme/ayar rotalarının davranış matrisi, okuyucu ilerleme sınırı, kayıt isteği hata hali, test/cihaz görsel kontrolleri ve tam 21 rota için başarı-boş-hata-tekrar deneme permütasyonları henüz tamamlanmadı. Canlı Android/Render/model testi bu widget testlerine dahil değildir.
