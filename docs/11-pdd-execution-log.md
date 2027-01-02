@@ -452,3 +452,7 @@ Onaylı DELETE sonrası kitaplık dönüşü, liste GET yenilemesi ve silinen hi
 ## Android emülatör akışı — canlı smoke kontrolü
 
 Kullanıcıyla emülatörde yapılan gözlem: giriş oturumu geri yüklendi; hikâye İngilizce ve Türkçe göründü; quiz soruları açıldı, sonuç ve XP geldi; kitaplıkta hikâye bulundu; paylaşım açıldı ve hikâye Keşfet'te listelendi. Topluluk detayının, Profil, Ayarlar, Bildirimler ve Öğrenme raporu ekranlarının açılışı görüldü. Bu kontrol 21 rota matrisinin tam geçişi değildir; yorum gönderme, admin işlemleri, hata/empty haller ve cihaz ailesi karşılaştırması ayrı kalır. Otomatik test sayısı 52/52 olarak değişmedi.
+
+## Android emülatör — yorum/bildirim/ayar kalıcılığı
+
+Kullanıcının yaptığı emülatör kontrolünde gönderilen test yorumu görünür oldu, bildirimin `Okundu` eylemi listeden/düğmeden kayboldu ve B1 tercihi sayfayı yeniden açtıktan sonra korundu. A1 tercihi geri yüklendi. Bu canlı smoke gözlemidir; otomatik test toplamı değişmedi.

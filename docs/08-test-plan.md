@@ -426,3 +426,7 @@ Hikâye silmeyi onayladıktan sonra `/library` rotasına dönüldüğü, liste i
 ## Android emülatör kullanıcı akışı — 2027-01-02
 
 Kullanıcı tarafından Android emülatöründe gözle doğrulandı: mevcut oturumla uygulama açıldı; AI hikâyesi üretildi ve İngilizce/Türkçe metin göründü; beş soruluk quiz açıldı, gönderildi ve sonuç/XP ekranı geldi; hikâye Kitaplığım'da listelendi; hikâye toplulukla paylaşıldı ve Keşfet listesinde göründü; topluluk hikâyesi ayrıntısı ile Profil, Ayarlar, Bildirimler ve Öğrenme raporu ekranları açıldı. Bu smoke kontrol tam etkileşim, yorum gönderimi, admin rotaları veya bütün hata/boş durumlarını kapsamıyor. Uygulama daha önce kullanıcı tarafından oluşturulmuş Android emülatöründe açıldı; test hesabı/gerçek servis senaryosu dışında başka hesaplara dokunulmadı.
+
+## Android emülatör — yorum, bildirim ve ayar kalıcılığı — 2027-01-02
+
+Kullanıcı emülatörde topluluk hikâyesine `Uygulama testi` yorumunu gönderdi; yorum listede göründü. Okunmamış bildirimde `Okundu` eylemi sonrası düğmenin kaybolduğu doğrulandı. Öğrenme seviyesi A1'den B1'e alınıp kaydedildi; Ayarlar ekranı yeniden açıldığında B1 korundu; kullanıcı başlangıç değerini A1 olarak geri kaydedip bildirdi. Bu, tek test hesabında bu üç akışı doğrular; diğer kullanıcı/rol permütasyonları ve tam ekran matrisi değildir.

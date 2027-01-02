@@ -125,3 +125,7 @@ Başarılı silme sonrasında route geri dönüşünün eski kitaplık listesini
 ## Android emülatör canlı akışı (2027-01-02)
 
 Kullanıcı emülatörde hikâye üretimi ve iki dil, beş soruluk quiz, sonuç/XP, kitaplık, topluluğa paylaşım/Keşfet, topluluk detay, profil, ayarlar, bildirimler ve öğrenme raporu ekranlarını açıp doğruladı. Bu yalnızca temel ekran/akış smoke kontrolü; tam 21 rota, yorum postu/moderasyon, hata/boş durumları veya farklı cihaz ölçülerinin canlı kabulü olarak raporlanmamalı. Otomatik 52 testin sonucu değişmedi.
+
+## Android emülatör — yorum ve tercihler (2027-01-02)
+
+Test yorumu topluluk ayrıntısında göründü. Bildirim okundu olarak işaretlenince eylem düğmesi kayboldu. Öğrenme seviyesi B1 olarak kaydedilip sayfa yeniden açıldığında yüklendi; kullanıcı A1'e geri döndü. Canlı test hesabı kapsamındadır, admin rolleri veya tüm hesaplar için kanıt değildir.
