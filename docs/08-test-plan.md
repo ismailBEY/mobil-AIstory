@@ -414,3 +414,7 @@ Profil, ayarlar, bildirimler, admin kullanıcı listesi ve rol yönetimi ekranla
 ## 10. adım — başarısız auth senaryoları — 2027-01-02
 
 Geçersiz kimlik bilgisiyle giriş ve API reddiyle kayıt test edildi; hata mesajı ile girilmiş alanlar ekranda korunuyor. Giriş hatası widget'ı yeniden kurmasın diye AuthController başarısız login'de zaten signed-out olan durumu tekrar yazmıyor. `flutter analyze --no-pub` temiz ve `flutter test --no-pub` 49/49 geçti. Sahte auth repository kullanıldı; canlı auth servisi doğrulanmadı.
+
+## 10. adım — kalan doğrulama turu — 2027-01-02
+
+Aynı kaynak/çeviri dili seçildiğinde üretim POST'u yapılmadığı; geçersiz hikâye kimliğinde reader API çağrısı çıkmadığı test edildi. Flutter analyze temiz, test paketi 51/51 geçti. `flutter build apk --debug --no-pub --dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api` başarılı oldu. ADB bağlı emulator-5554'e yeni APK yükleme `INSTALL_FAILED_INSUFFICIENT_STORAGE` ile reddedildi; mevcut uygulama/verisi kaldırılmadı. APK cihaz ekranında yeni sürüm olarak doğrulanmış değildir.

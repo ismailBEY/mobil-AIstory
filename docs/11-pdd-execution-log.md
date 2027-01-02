@@ -440,3 +440,7 @@ Beş hesap/yönetim ekranı iki ekran boyutu (320×640, 800×1000) ve 1,5× yaz�
 ## Görev 10 — giriş/kayıt hata kabulü
 
 Login ve register hata yanıtları için hata metni ve form alanı korunumu doğrulandı. Login reddinde AuthController'ın gereksiz signed-out state yazması yönlendiricinin login ekranını sıfırlıyordu; tekrar yazma kaldırıldı ve regresyon testi eklendi. Analyze temiz; Flutter testleri 49/49. Canlı auth API ve tüm rol kombinasyonları ayrıca doğrulanmalı.
+
+## Görev 10 — aynı dil, hatalı kimlik ve Android build
+
+Üretici aynı hikâye/çeviri dili seçildiğinde generation endpoint çağırmıyor; geçersiz reader ID de herhangi bir API isteği başlatmıyor. Analyze temiz ve Flutter testi 51/51. Android debug APK başarıyla derlendi; bağlı emulator-5554 depolama yetersizliği nedeniyle yükleme başarısız oldu (`INSTALL_FAILED_INSUFFICIENT_STORAGE`). Bu nedenle yeni APK'nın gerçek ekrandaki kontrolü bekliyor ve tam 21 rota matrisi kapanmadı.

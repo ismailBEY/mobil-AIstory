@@ -117,7 +117,7 @@ Aşağıdaki her satır ayrı test senaryosu olur. İstek sayıları belirtilen 
 | /login | Boş formu gönder; sonra geçerli biçimde alanları doldurup geçersiz kimlik bilgisiyle gönder | Boşta alan uyarısı/0 istek; hatada hata mesajı ve kullanıcı adı kalır, login ekranı açık kalır | İlk 0, hatalı giriş 1 |
 | /register | Geçerli alanları doldur; başarısız kayıt yanıtı al, sonra başarılı kayıt yanıtı al | Hata halinde alanlar korunur ve hata görünür; başarıda login ekranına geç | Her gönderimde 1 kayıt |
 | /dashboard | İstatistik hatasıyla aç | Kısa yollar kullanılabilir | Açılış isteği 1 |
-| /stories/generate | Boş konu veya aynı dil ile gönder | Alan uyarısı, bekleme açılmaz | 0 |
+| /stories/generate | Boş konu veya aynı dil ile gönder; geçersiz girdi için generation endpoint çağrısını say | Alan uyarısı, bekleme açılmaz | 0 |
 | /stories/generating | Geçerli taslakla aç, hata al, tekrar dene | Hata ve tekrar düğmesi, başarıda okuyucu | İlk 1, tekrar 1 |
 | /stories/:id/read | Konum 120, sınır 80 ile aç | İki dil ve bilgi kartı, konum 80 | Hikâye ve konum GET toplam 2 |
 | /stories/:id/quiz | 4/5 seçimle gönder, sonra tamamla | İlkinde uyarı, ikincide sonuç | İlk 0, sonra 1 POST |
@@ -136,7 +136,7 @@ Aşağıdaki her satır ayrı test senaryosu olur. İstek sayıları belirtilen 
 | /admin/users | Arama başlat | İlk sayfa ve yeni sonuçlar | 1 GET |
 | /admin/users/:id/roles | Rol seç ve kaydet | Listeye dön, hata halinde seçim korunsun | 1 PUT |
 
-Doğrudan açılan kimlikli rotalarda geçersiz kimlik için istek yapılmaz. Geri dönüşte liste kaydırması ve filtre korunur. Yükleme sırasında ikinci gönderimin oluşmadığını doğrula. Görsel testte aynı tema, yazı ölçeği, çözünürlük ve veri kullan. Her test için çalıştırıldı, geçti, başarısız veya çalıştırılmadı sonucunu kaydet. Widget testi canlı API veya cihaz testi yerine geçmez.
+Doğrudan açılan kimlikli rotalarda (hikâye okuyucu, detay, quiz, sonuç, topluluk ayrıntısı ve rol hedefi) geçersiz kimlik için istek yapılmaz ve güvenli hata/geri dönüş gösterilir. Geri dönüşte liste kaydırması ve filtre korunur. Yükleme sırasında ikinci gönderimin oluşmadığını doğrula. Görsel testte aynı tema, yazı ölçeği, çözünürlük ve veri kullan. Her test için çalıştırıldı, geçti, başarısız veya çalıştırılmadı sonucunu kaydet. Widget testi canlı API veya cihaz testi yerine geçmez.
 
 ### Uygulama ve raporlama kapanış kontrolü
 

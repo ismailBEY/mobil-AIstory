@@ -113,3 +113,7 @@ Profil, ayar, bildirim, admin kullanıcı ve rol ekranları küçük/geniş öl�
 ## Görev 10 — auth hata akışları (2027-01-02)
 
 Geçersiz giriş ve reddedilen kayıt için iki test eklendi. Login başarısızken auth state'in gereksiz yazılması formu/y hata mesajını kaybettiriyordu; düzeltildi. Analyze temiz; 49/49 Flutter testi geçti. API fake kullanıldı, canlı kimlik doğrulama testi değil.
+
+## Görev 10 — son kapsam ve emülatör denemesi (2027-01-02)
+
+Aynı dil doğrulamasında POST yokluğu ve geçersiz hikâye kimliği için ağ çağrısı yapılmaması test edildi. 51/51 Flutter testi geçti; analyze temiz; debug APK derlendi. Bağlı Android emülatöründe yükleme boş alan nedeniyle başarısız oldu. Eski uygulama verisine müdahale edilmedi; yeni APK cihaz kabulü olarak işaretlenmedi.
