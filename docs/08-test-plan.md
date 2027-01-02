@@ -434,3 +434,7 @@ Kullanıcı emülatörde topluluk hikâyesine `Uygulama testi` yorumunu gönderd
 ## 10. adım — üretim formu dil doğrulaması — 2027-01-02
 
 Emülatörde aynı kaynak/hedef dil gönderildiğinde backend'den İngilizce hata metni geldi. Formda yerel Türkçe doğrulama eksikti. `StoryGeneratorScreen` aynı dil seçimini POST öncesinde reddedecek şekilde düzeltildi; `Hikâye ve çeviri dili farklı olmalı.` mesajı gösterilir. Boş konu ve aynı dil senaryoları fake API ile doğrulanır; `learning_views_test.dart` 39/39 geçti ve `flutter analyze --no-pub` temiz. Güncel istemci derlemesi emülatörde henüz yeniden denenmedi.
+
+## Emülatör — teslim kabul kontrolleri — 2027-01-02
+
+Kullanıcı aynı dil doğrulamasını yeniden başlatılmış uygulamada Türkçe gördü. Kitaplıkta eşleşmeyen arama boş durum gösterdi; arama temizlenince liste geri geldi. Profilde iki harfli ad kaydetme yerel uyarıyla engellendi. Admin kullanıcısı yönetim menüsünü, arama listesini ve rollerini gördü; kendi test yorumunu gizleyince yorum listeden kayboldu. Learner oturumunda Yönetim görünmedi. Canlı ağ kesintisi adımı kullanıcı isteğiyle atlandı. Tam 21 ekran/4 rol hata-boş-responsive matrisi hâlâ açık. `flutter test --no-pub` 48/48 ve `flutter analyze --no-pub` temiz.

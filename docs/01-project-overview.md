@@ -1,4 +1,4 @@
-# Proje Özeti ve Gereksinimler
+    # Proje Özeti ve Gereksinimler
 
 ## Ürün
 
@@ -74,5 +74,6 @@
 - Kullanıcıya dönük 21 ekran `04-screen-inventory.md` içinde tanımlıdır; splash ve erişim reddi rotaları ekran sayımına dahil değildir.
 - Supabase Postgres'te 22 tablo, dört rol ve 22/22 tabloda RLS doğrulandı. Render API Supabase veritabanına bağlanır.
 - Android emülatöründe giriş, Gemini ile hikâye üretimi, kitaplık ve quiz/XP akışı kullanıcı tarafından doğrulandı. Release AAB 50.2 MB üretildi ve imzası kontrol edildi.
-- Flutter testleri 47/47, backend testleri 16/16 geçti. Son CI kod koşuları Android, backend ve iOS işleri için başarılıdır.
-- Açıklar: izin kataloğundaki iki kullanılmayan izin, auth/AI rate limit ve web hedeflenirse CORS allowlist, tüm ekran/rol/hata kombinasyonlarının kabul matrisi, en güncel prompt setiyle kör yeniden üretim ve mağaza/iOS cihaz doğrulaması.
+- Flutter testleri 48/48, backend testleri 16/16 geçti. Son CI kod koşuları Android, backend ve iOS işleri için başarılıdır.
+- Emülatörde canlı admin kullanıcı arama/rol görüntüleme/moderasyon ve normal hesapta yönetim erişim kısıtı doğrulandı. Üretim formu, kitaplık araması ve profil adı doğrulamaları da kullanıcı tarafından kontrol edildi.
+- Açıklar: tam ekran/rol responsive-error-empty kabul matrisi, kullanılmayan iki izin için karar, auth/AI rate limit ve web hedeflenirse CORS allowlist, son prompt setiyle bağımsız kör yeniden üretim. Mağaza gönderimi ve iOS gerçek cihaz testi hedef kapsam dışı/opsiyoneldir.

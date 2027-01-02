@@ -23,9 +23,10 @@ Her yeni işte önce ilgili gereksinim/modül ve prompt okunur. Geliştirme sonr
 
 ## Güncel durum
 
-- Flutter analiz temiz; 47 Flutter testi ve 16 backend Node testi geçti.
+- Flutter analiz temiz; kaynak uygulamasında 48 Flutter testi ve 16 backend Node testi geçti.
 - Android debug uygulaması Render HTTPS API'ye bağlandı; kullanıcı giriş yaptı, Gemini hikâyesi üretti ve kitaplık/quiz/XP akışını doğruladı. 50.2 MB release AAB üretildi ve imzası doğrulandı.
-- Kalan işler: tüm ekranların responsive/error/empty kabul matrisi, canlı admin/moderasyon akışları, kullanılmayan iki izin için karar, auth/AI rate limit (ve web varsa CORS allowlist), güncel prompt setiyle kaynak koddan bağımsız yeniden üretim.
+- Emülatörde admin menüsü/kullanıcı arama/rol görüntüleme, yorum moderasyonu, learner menü kısıtı; boş konu, aynı dil, kitaplıkta eşleşmeyen arama ve kısa profil adı doğrulamaları kullanıcı tarafından kontrol edildi. Aynı dil mesajı Türkçeleştirildi.
+- Kalan işler: tüm ekranların responsive/error/empty ve rol kabul matrisi, kullanılmayan iki izin için karar, auth/AI rate limit (ve web varsa CORS allowlist), güncel prompt setiyle kaynak koddan bağımsız kör yeniden üretim. Canlı ağ kesintisi/tekrar deneme adımı bu turda atlandı; otomatik testlerde fake API ile kapsanıyor.
 - 2027-01-02 teknik prompt denetimi: 13 görev promptunun 14 ortak başlığı doğrulandı; API, ekran, state, rol ve modül sözleşmeleri gerçek kaynakla karşılaştırıldı. Bu belge prompt yeterlilik/izlenebilirlik durumunu belirtir, uygulamanın açık kabul işlerini kapatmaz.
 
 ## Görev 05 — Rol yönetimi
