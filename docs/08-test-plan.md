@@ -386,3 +386,7 @@ Widget testlerine profil verisinin API'den yüklenmesi, ayar seviyesinin PATCH e
 ## 10. adım — profil/ayar hata durumları — 2027-01-02
 
 Profil düzenlemede kısa kullanıcı adı için doğrulama ve PATCH yapılmaması; ayar GET hatasında tekrar deneme; ayar PATCH hatasında seçilen değerin korunması; okuma konumu GET hatasında hikâyenin yine kullanılabilir kalması test edildi. Tam doğrulama: `flutter analyze --no-pub` temiz; `flutter test --no-pub` 38/38 geçti. Hata yanıtları sahte API'den döndürüldü; Render ve Android cihazı kullanılmadı.
+
+## 10. adım — profil düzenleme akışı — 2027-01-02
+
+Profil adının başarılı güncellenip tek PATCH göndermesi ve profil rotasına dönmesi; PATCH başarısızlığında girilen adın ekranda kalması test edildi. Tam doğrulama: `flutter analyze --no-pub` temiz; `flutter test --no-pub` 40/40 geçti. API sahte adaptörle çalıştırıldı; gerçek kullanıcı hesabında ad değişimi yapılmadı.

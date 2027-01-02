@@ -412,3 +412,7 @@ Profil ekranının kimlik/öğrenme verisi GET testi, ayar seviyesinin PATCH + G
 ## Görev 10 — profil ve ayar hata senaryoları
 
 Profil düzenleme formunda kısa ad girişinin API çağrısı olmadan reddi; ayar yükleme hatası sonrası tekrar deneme; ayar kaydetme hatasında seçimin korunması; ilerleme okuma hatasında okuyucunun açık kalması eklendi. `flutter analyze --no-pub` temiz; Flutter testleri 38/38 geçti. Sahte API kullanıldı. Profil adı için başarılı kaydetme/navigasyon, tam rota matrisi, responsive görsel ölçüm ve canlı servis kontrolleri açık kaldı.
+
+## Görev 10 — profil düzenleme akışı
+
+Profil düzenleme başarı testi bir PATCH isteğini, auth session yenilemesini ve profil rotasına dönüşü doğruluyor. Başarısız PATCH testi kullanıcının girdiği adı koruyor. Toplam Flutter testi 40/40, analyze temiz. Gerçek API'de profil adı değiştirilmedi; auth/rol ve tam 21 rota hata matrisi açık kaldı.

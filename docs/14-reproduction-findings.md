@@ -89,3 +89,7 @@ Açık kalan kabul boşlukları: profil/düzenleme/ayarlar için istek sayısı 
 ## Görev 10 — profil/ayar hata davranışları (2027-01-02)
 
 Dört kabul senaryosu eklendi: profil adı sınır dışı girişte PATCH yapılmaması; ayar yükleme tekrar denemesi; başarısız ayar kaydında form değerinin kalması; okuma ilerlemesi servisi hata verse de okuyucunun kullanılabilir olması. Analyze temiz, Flutter paketi 38/38 geçti. Tam 21 rota testi ve cihaz/gerçek API kontrolü hâlâ açık.
+
+## Görev 10 — başarılı profil düzenleme (2027-01-02)
+
+Başarılı profil adı kaydı ve geri dönüş ile API hatasında form değerinin korunması için iki test eklendi. `flutter analyze --no-pub` temiz; Flutter testleri 40/40 geçti. Gerçek backend'de kullanıcı adı değiştirme/benzersizlik çatışması kontrolü ve bütün rol senaryoları ayrıca doğrulanmalı.
