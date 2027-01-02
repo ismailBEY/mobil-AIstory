@@ -390,3 +390,7 @@ Profil düzenlemede kısa kullanıcı adı için doğrulama ve PATCH yapılmamas
 ## 10. adım — profil düzenleme akışı — 2027-01-02
 
 Profil adının başarılı güncellenip tek PATCH göndermesi ve profil rotasına dönmesi; PATCH başarısızlığında girilen adın ekranda kalması test edildi. Tam doğrulama: `flutter analyze --no-pub` temiz; `flutter test --no-pub` 40/40 geçti. API sahte adaptörle çalıştırıldı; gerçek kullanıcı hesabında ad değişimi yapılmadı.
+
+## 10. adım — yönetici kullanıcı listesi — 2027-01-02
+
+Yönetici kullanıcı araması için arama terimi/page query ve ikinci GET sayısı; boş sonuç; yükleme hatası ve tekrar GET doğrulandı. Test düzeneğinde ProviderScope anahtarı benzersiz yapıldı; bir testte önceki adapter'ın yeniden kullanılması böylece engellendi. `flutter analyze --no-pub` temiz ve tüm Flutter testleri 42/42 geçti. Gerçek yönetici API hesabı kullanılmadı.

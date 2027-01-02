@@ -416,3 +416,7 @@ Profil düzenleme formunda kısa ad girişinin API çağrısı olmadan reddi; ay
 ## Görev 10 — profil düzenleme akışı
 
 Profil düzenleme başarı testi bir PATCH isteğini, auth session yenilemesini ve profil rotasına dönüşü doğruluyor. Başarısız PATCH testi kullanıcının girdiği adı koruyor. Toplam Flutter testi 40/40, analyze temiz. Gerçek API'de profil adı değiştirilmedi; auth/rol ve tam 21 rota hata matrisi açık kaldı.
+
+## Görev 10 — yönetici kullanıcı arama kabulü
+
+Kullanıcı listesi arama formunun yeni GET isteğinde `search` ve `page=1` göndermesi, boş sonuç metni ve API hatası sonrası tekrar deneme test edildi. Test sağlayıcı kapsamı testler arasında izole edildi. Analyze temiz; Flutter testleri 42/42. Canlı yönetici oturumu, rol değiştirme başarı akışı ve tüm 21 rota matrisinin kalan satırları açık.

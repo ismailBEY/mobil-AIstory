@@ -93,3 +93,7 @@ Dört kabul senaryosu eklendi: profil adı sınır dışı girişte PATCH yapıl
 ## Görev 10 — başarılı profil düzenleme (2027-01-02)
 
 Başarılı profil adı kaydı ve geri dönüş ile API hatasında form değerinin korunması için iki test eklendi. `flutter analyze --no-pub` temiz; Flutter testleri 40/40 geçti. Gerçek backend'de kullanıcı adı değiştirme/benzersizlik çatışması kontrolü ve bütün rol senaryoları ayrıca doğrulanmalı.
+
+## Görev 10 — yönetici kullanıcı listesi (2027-01-02)
+
+Arama isteği parametreleri, boş liste ve hata/tekrar deneme için otomatik kabul testleri eklendi. Testler arası fake API sağlayıcı izolasyonu da düzeltildi. `flutter analyze --no-pub` temiz ve 42/42 test geçti. Canlı admin hesabı ve tam rota matrisi ayrıca doğrulanmalı.
