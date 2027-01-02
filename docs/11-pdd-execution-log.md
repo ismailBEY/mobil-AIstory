@@ -396,3 +396,8 @@ Bağımsız üretimde profil, profil düzenleme ve kullanıcı ayarları ekranla
 - Bağımsız reproduction projesine kişisel hikâye listesi, yerel konu/seviye araması, doğrudan id ile ayrıntı yükleme, okuyucuya geçiş, paylaşımı aç/kapat ve silme onayı eklendi. Paylaşma/silme yalnız başarıdan sonra görünümü değiştirir; Vazgeç DELETE göndermez.
 - Backend hikâye listesini oturum kullanıcısına sınırlar; SQLite/Postgres için `is_shared` API yanıtında boolean'a çevrilir. Paylaşma hikâye sahipliğini kontrol edip `stories` ve `story_shares` kayıtlarını günceller. Silme de owner ile sınırlandırılmıştır.
 - Doğrulama: `flutter analyze` temiz; Flutter testleri 18/18; backend `node --check` ve `npm test` 4/4; Android debug APK derlendi. Sahte API ve geçici SQLite kullanıldı; canlı Postgres/Render ve cihaz görünümü ayrıca doğrulanmadı.
+## Görev 13 — topluluk ve keşif
+
+- Reproduction projesinde paylaşılan hikâyeler keşfi, çift dilli topluluk ayrıntısı, yorum listeleme/gönderme, yorum gizleme ve lider tablosu tamamlandı. Hikâye sahibi kapalı paylaşım yapınca keşiften çıkar. Yorum alanı yalnız learner/admin görür; gizleme yalnız editor/admin görür.
+- Backend keşif yalnız paylaşılan hikâyeleri döndürür; yorum GET yalnız görünür yorumları ve doğru alanları döndürür; POST yorum metnini 1–2000 trim sonrası doğrular; moderasyon ayrı izinle çalışır. Liderlik XP azalan ilk 10 ve sunucunun rank unvanıyla döner.
+- Doğrulama: Flutter analyze temiz; Flutter testleri 24/24; backend `node --check` ve `npm test` 4/4; Android debug APK derlendi. SQLite/test adapter kullanıldı. Gerçek kullanıcı emülatörü, Postgres/Render ve erişilebilirlik/görsel karşılaştırma bu adımda denenmedi.

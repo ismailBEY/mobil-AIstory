@@ -73,3 +73,6 @@ Bağımsız üretimde etkinlik rotası yer tutucuydu. Rapor ve test geçmişi i�
 ## Görev 12 — kitaplık karşılaştırması
 
 Kitaplık rotaları reproduction projesinde placeholder idi. Kişisel liste, kaynak metin önizlemesi, yerel filtre, detay, paylaşım ve onaylı silme eklendi. Testler filtre kombinasyonu, boş liste, yerel filtrede tek GET, başarılı/başarısız paylaşım ve silme iptalini doğruladı. Backend geçici SQLite testi kendi kayıtlarını listeler, paylaşım durumunu günceller ve hikâyeyi siler. `flutter analyze` temiz; Flutter 18/18, backend 4/4; debug APK başarılı. Postgres/Render, gerçek kullanıcı oturumu ve görsel emülatör karşılaştırması çalıştırılmadı.
+## Görev 13 — topluluk karşılaştırması
+
+Reproduction keşif, topluluk ayrıntısı, yorum ve lider tablosu ekranları başlangıçta yer tutucuydu. API/Flutter katmanları eklendi. Testlerde paylaşılan hikâye görünür, viewer yorum yazamaz, learner yorumu ekleyip yeniler, editor gizleyebilir, başarısız yorum/moderasyon görünümü korur ve leaderboard sunucu sırasını kullanır. Backend testleri share → explore → comment → moderation → viewer 403 → leaderboard akışını geçici DB ile doğruladı. Flutter analyze temiz, Flutter testleri 24/24, backend 4/4 ve debug APK başarılı. Canlı moderasyon, Postgres/Render ve cihaz görsel ölçümü açık kaldı.

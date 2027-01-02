@@ -37,10 +37,11 @@ Gerçek servis kökü `/api`'dir (uygulamada `API_BASE_URL` ile ayarlanır). JSO
 
 | Method | Path | Yetki | Gövde / çıktı |
 |---|---|---|---|
-| GET | `/stories/explore` | `story:read:public` | Açık hikâyeler |
-| GET/POST | `/stories/:id/comments` | read/create + story access | Yorum listesi/oluşturma |
-| PATCH | `/comments/:id/moderation` | `comment:moderate` | `{status:"hidden"|"visible"}` |
-| GET | `/leaderboard` | `leaderboard:read` | XP sıralaması |
+| GET | `/stories/explore` | `story:read:public` | Yalnız is_shared hikâyeler; en yeni 50, yazar adı dahil |
+| GET | `/stories/:id/comments` | `story:read:public` + own/shared story access | Yalnız görünür yorumlar: `id,story_id,user_id,body,created_at,username`; status dönmez |
+| POST | `/stories/:id/comments` | `comment:create` + own/shared story access | `{body}` trim sonrası 1–2000 karakter; HTTP 201 yorum kaydı |
+| PATCH | `/comments/:id/moderation` | `comment:moderate` | `{status:"hidden"|"visible"}`; HTTP 200 `{id,status}`, geçersiz değer 400, bulunmayan yorum 404 |
+| GET | `/leaderboard` | `leaderboard:read` | XP azalan en çok 10 kayıt; `rank` XP eşiği unvanıdır, sıra UI indeksidir |
 | GET | `/user/notifications` | `notification:read:own` | Oturum kullanıcısının en çok 100 bildirimi; `{id,type,payload_json,read_at,created_at}` dizisi, yeni kayıt önce |
 | PATCH | `/user/notifications/:id/read` | `notification:read:own` | Gövdesiz istek; HTTP 200 `{id,read:true}`; geçersiz id 400, başka kullanıcıya ait veya bulunmayan bildirim 404 |
 | GET | `/user/report` | `report:read:own` | HTTP 200 `{storiesThisWeek,quizzesThisWeek,xp,streak,level,tips}`; son 7 günde bu kullanıcıya ait oluşturulan hikâyeler ve tamamlanan quiz denemeleri |
