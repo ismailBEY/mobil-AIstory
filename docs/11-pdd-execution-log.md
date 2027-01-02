@@ -404,3 +404,7 @@ Bağımsız üretimde profil, profil düzenleme ve kullanıcı ayarları ekranla
 ## Görev 10 — otomatik kabul kapsamı devamı
 
 PDD 21 rota matrisi mevcut Flutter testleriyle tekrar karşılaştırıldı. Bağımsız projeye yedi otomatik widget kabul senaryosu eklendi: boş üretim girdisi, üretim hatası/tekrar deneme, quiz eksik yanıtı, sonuç verisi yok, keşif/lider tablosu boş ve API hatası, admin rol kaydetme hatası. Rol kaydetme hatasında seçilen checkbox'lar kayboluyordu; ekran, ilk yükleme hatası ile kaydetme hatasını ayrı ele alacak şekilde düzeltildi. `flutter analyze --no-pub` temiz ve toplam Flutter testi 31/31 geçti. PDD 21 rota matrisi bütünüyle kapanmadı; profil/düzenleme/ayar ekranları, okuyucu ilerleme sınırı ve tüm route/state kombinasyonları açık kaldı. Canlı Android/Render/model testi yapılmadı.
+
+## Görev 10 — profil, ayarlar ve okuyucu kapsamı
+
+Profil ekranının kimlik/öğrenme verisi GET testi, ayar seviyesinin PATCH + GET sonrası kalıcılık testi ve okuyucu konumunun mevcut kaydırılabilir içeriğin sonuna clamp edilmesi testi eklendi. `flutter analyze --no-pub` temiz; tam Flutter paketi 34/34 geçti. Sahte API kullanıldı. Profil düzenleme, ayar yükleme/kaydetme hata senaryoları, küçük ekran/görsel testler ve tam 21 rota matrisi açık kaldı.

@@ -81,3 +81,7 @@ Reproduction keşif, topluluk ayrıntısı, yorum ve lider tablosu ekranları ba
 Yeni kapsanan testler: üretici boş konu doğrulaması, üretim hata tekrar denemesi, eksik quiz yanıtının POST yapmaması, sonuç yok dönüş eylemi, keşif/lider tablosu boş durumları ve yükleme hataları, admin rol kaydetme hatasında seçimin korunması. Reproduction `flutter analyze --no-pub` temiz, Flutter test paketi 31/31 geçti. Test, admin rol ekranında hata mesajının formu tamamen değiştirdiğini ve seçimleri sakladığını gösterdi; kaynak ekran ayrı yükleme hatası durumu kullanacak şekilde düzeltildi.
 
 Açık kalan kabul boşlukları: profil/düzenleme/ayarlar için istek sayısı ve hata/kalıcılık kontrolleri; okuyucu konumunun üst sınıra sıkıştırılması ve API hata durumu; üretim sonrası okuyucuya yönlenmenin ayrı tekrar deneme başarı senaryosu; küçük ekran/büyük metin matrisinin yeni rotalarla genişletilmesi. Tam 21 rota kabul matrisi tamamlandı olarak raporlanmamalı. Canlı API/model ve gerçek Android cihaz/emülatör testleri sahte API widget testinden ayrıdır.
+
+## Görev 10 — profil ve okuyucu kabul senaryoları (2027-01-02)
+
+`test/acceptance_gaps_test.dart` artık profil API verisini, ayar tercihini kaydedip yeniden okumayı ve aşırı büyük kayıtlı okuyucu konumunun içerik kaydırma sınırına sıkıştırılmasını doğruluyor. Toplam Flutter widget/birim testleri 34/34 geçti, analiz temiz. Açık: profil adı düzenleme, ayar hata/yeniden deneme, okuyucunun ilerleme GET hata hali, responsive görsel kabul ve 21 rota matrisi.

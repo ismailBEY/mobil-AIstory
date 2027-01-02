@@ -378,3 +378,7 @@ Bu Gradle değişikliğinden sonraki ilk yerel build denemeleri uzun sürdü. `c
 Bağımsız reproduction projesinde `test/acceptance_gaps_test.dart` eklendi. Üretici boş konu doğrulaması (istek açılmaması), üretim hatasında tekrar deneme (ikinci POST), eksik quiz yanıtında POST yapılmaması, sonuç nesnesi olmadan güvenli geri dönüş, keşif ve lider tablosu boş durumları, iki ekranın API hatası/tekrar deneme görünümü ve admin rol kaydetme hatasında seçimlerin korunması test edildi. Son senaryodaki test, hata halinde rol seçiminin ekrandan kaybolduğunu ortaya çıkardı; `AdminUserRolesScreen` yükleme hatası ile kaydetme hatasını ayıracak şekilde düzeltildi.
 
 Doğrulama: `flutter analyze --no-pub` temiz; `flutter test --no-pub` 31/31 geçti. Bu sayı tüm PDD matrisinin tamamlandığı anlamına gelmez. Profil/düzenleme/ayar rotalarının davranış matrisi, okuyucu ilerleme sınırı, kayıt isteği hata hali, test/cihaz görsel kontrolleri ve tam 21 rota için başarı-boş-hata-tekrar deneme permütasyonları henüz tamamlanmadı. Canlı Android/Render/model testi bu widget testlerine dahil değildir.
+
+## 10. adım — profil, ayarlar ve okuyucu kabulü — 2027-01-02
+
+Widget testlerine profil verisinin API'den yüklenmesi, ayar seviyesinin PATCH edilip GET ile yeniden yüklenmesi ve okuyucunun kayıtlı konumu mevcut kaydırma aralığına sıkıştırması eklendi. Sahte API gerçek kullanıcı/Render verisini kullanmaz. Tam doğrulama: `flutter analyze --no-pub` temiz; `flutter test --no-pub` 34/34 geçti. Bu sonuç, profil düzenleme ekranı ve tüm 21 rota için tam durum matrisi kapsamını kanıtlamaz.
