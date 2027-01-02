@@ -390,3 +390,9 @@ Bağımsız üretimde profil, profil düzenleme ve kullanıcı ayarları ekranla
 - Bağımsız üretimde `/activity` yer tutucusunu sunucu raporu ve son testlerle değiştirdim. Özet sırası: son 7 günde oluşturulan hikâyeler, tamamlanan quizler, XP, seri. Son en çok 10 deneme konu/tarih/puanla gösterilir; boş geçmişte metrikler görünür kalır.
 - Backend sayımı oturum kullanıcısı üzerinden `stories.created_at` ve `quiz_attempts.completed_at` ile yapar; okuma konumu hikâye sayısını etkilemez. Rapor ve quiz geçmişi `report:read:own` izniyle korunur.
 - Doğrulama: Flutter analyze temiz; görev rapor testleri 4/4, tüm Flutter testleri 13/13, backend `node --check` ve `npm test` 4/4 geçti. Android debug APK derlendi. Test API yanıtları sahtedir; canlı Postgres/Render ve oturumlu emülatör testi yapılmadı.
+
+## Görev 12 — kişisel kitaplık
+
+- Bağımsız reproduction projesine kişisel hikâye listesi, yerel konu/seviye araması, doğrudan id ile ayrıntı yükleme, okuyucuya geçiş, paylaşımı aç/kapat ve silme onayı eklendi. Paylaşma/silme yalnız başarıdan sonra görünümü değiştirir; Vazgeç DELETE göndermez.
+- Backend hikâye listesini oturum kullanıcısına sınırlar; SQLite/Postgres için `is_shared` API yanıtında boolean'a çevrilir. Paylaşma hikâye sahipliğini kontrol edip `stories` ve `story_shares` kayıtlarını günceller. Silme de owner ile sınırlandırılmıştır.
+- Doğrulama: `flutter analyze` temiz; Flutter testleri 18/18; backend `node --check` ve `npm test` 4/4; Android debug APK derlendi. Sahte API ve geçici SQLite kullanıldı; canlı Postgres/Render ve cihaz görünümü ayrıca doğrulanmadı.

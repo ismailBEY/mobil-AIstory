@@ -22,9 +22,11 @@ Gerçek servis kökü `/api`'dir (uygulamada `API_BASE_URL` ile ayarlanır). JSO
 | Method | Path | Yetki | Gövde / çıktı |
 |---|---|---|---|
 | POST | `/stories/generate` | `story:create` | `{level,topic,sourceLanguage,targetLanguage}`; konu trim sonrası 1–160 karakter, diller farklı. HTTP 201 `{id,user_id,level,topic,source_language,target_language,source_text,translated_text,structured_content}`. `structured_content`: title, 12–15 `{source,target}` cümle çifti, beş quiz sorusu ve `info:{summary,keyPoints[3]}`. Başarılı üretim +50 XP verir |
-| GET | `/stories` | `story:read:own` | Kullanıcının hikâyeleri |
-| GET/PATCH/DELETE | `/stories/:id` | public-read + owner kontrol / update-own / delete-own | Ayrıntı, topic güncelleme, silme |
-| PATCH | `/stories/:id/share` | `story:share` + owner kontrol | `{isShared:boolean}` |
+| GET | `/stories` | `story:read:own` | Oturum kullanıcısının hikâyeleri; id,topic,level,iki dil/metin,structured_content,is_shared:boolean,created_at |
+| GET | `/stories/:id` | `story:read:public` + own/shared erişim | Hikâye ayrıntısı; structured_content ayrıştırılmış nesne/null, is_shared boolean. Gizli yabancı hikâye 404 |
+| PATCH | `/stories/:id` | `story:update:own` + owner | `{topic}`; 200 `{id,topic}`; geçersiz topic 400, başka kullanıcıya ait veya yok 404 |
+| DELETE | `/stories/:id` | `story:delete:own` + owner | 200 `{message,changes:1}`; geçersiz id 400, başka kullanıcıya ait veya yok 404 |
+| PATCH | `/stories/:id/share` | `story:share` + owner | `{isShared:boolean}`; 200 `{message,changes:1}`; geçersiz tür/id 400, başka kullanıcıya ait veya yok 404 |
 | GET | `/stories/:id/questions` | `story:read:public` + own/shared story access | `id,question,language,options[{id,label}]`; doğru seçenek yok |
 | POST | `/stories/:id/quiz-attempts` | `quiz:submit` + own/shared story access | Tam beş `{questionId,optionId}`; backend puanlar. HTTP 201 `{attemptId,score,total,percent,xpEarned}`; 5 soruda XP `floor(correct * 20 / 5)`, 0–20 |
 | GET | `/user/quiz-attempts` | `report:read:own` | Kullanıcının test geçmişi |

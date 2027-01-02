@@ -70,3 +70,6 @@ Bağımsız üretimde `/notifications` ilk başta yer tutucuydu. Bildirim listes
 ## Görev 09 — raporlama karşılaştırması
 
 Bağımsız üretimde etkinlik rotası yer tutucuydu. Rapor ve test geçmişi için iki istek birlikte yükleniyor; rapor özet metrikleri son 7 günlük kişisel hikâye üretimi ve quiz tamamlanması, XP/seri/seviye sunucu yanıtından alınır. En yeni 10 test konusu/tarihi/puanı gösterilir. Okuma ilerlemesi üretim sayısını değiştirmez. Boş geçmiş ve iki isteğin birinde hata senaryoları widget testinde; backend haftalık sayaç ve geçmişi API testinde doğrulandı. Flutter analyze temiz, backend testleri geçti. Canlı Postgres/Render ve oturumlu emülatör akışı ayrıca doğrulanmadı.
+## Görev 12 — kitaplık karşılaştırması
+
+Kitaplık rotaları reproduction projesinde placeholder idi. Kişisel liste, kaynak metin önizlemesi, yerel filtre, detay, paylaşım ve onaylı silme eklendi. Testler filtre kombinasyonu, boş liste, yerel filtrede tek GET, başarılı/başarısız paylaşım ve silme iptalini doğruladı. Backend geçici SQLite testi kendi kayıtlarını listeler, paylaşım durumunu günceller ve hikâyeyi siler. `flutter analyze` temiz; Flutter 18/18, backend 4/4; debug APK başarılı. Postgres/Render, gerçek kullanıcı oturumu ve görsel emülatör karşılaştırması çalıştırılmadı.
