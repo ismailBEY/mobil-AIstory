@@ -428,3 +428,7 @@ Kullanıcı listesi arama formunun yeni GET isteğinde `search` ve `page=1` gön
 ## Görev 10 — yönetici rol kaydı
 
 Admin rol ekranında seçilen learner/viewer rol kodlarının PUT gövdesi, başarı sonrası listeye dönüş ve boş seçimde istek gönderilmemesi test edildi. Önceki API hata senaryosunda seçimin korunması da devam ediyor. Analyze temiz; Flutter testleri 44/44. Gerçek admin hesabı ve tam rota matrisi açık.
+
+## Görev 10 — bildirim boş ve hata kabulü
+
+Bildirim yok durumunun görünmesi ve GET hatasından tekrar denemede ikinci isteğin gönderilmesi widget testiyle doğrulandı. Flutter analyze temiz; test paketi 45/45 geçti. Push sağlayıcı/canlı cihaz doğrulaması kapsam dışı ve bekliyor.

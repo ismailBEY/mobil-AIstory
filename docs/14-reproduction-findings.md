@@ -101,3 +101,7 @@ Arama isteği parametreleri, boş liste ve hata/tekrar deneme için otomatik kab
 ## Görev 10 — yönetici rol kabul akışı (2027-01-02)
 
 Rol kaydının başarılı PUT/geri dönüşü ve boş rol seçiminde PUT yapılmaması için iki test eklendi. Başarısız PUT senaryosu seçimin korunduğunu denetliyor. Flutter analyze temiz; test paketi 44/44 geçti. Canlı admin hesabı ile sunucu rol güncellemesi test edilmedi.
+
+## Görev 10 — bildirim durumları (2027-01-02)
+
+Boş bildirim listesi ile yükleme hatası/tekrar denemesi senaryoları eklendi. Analyze temiz, Flutter testleri 45/45. Bu, push bildirimin cihazda alındığını kanıtlamaz; canlı push testi açık.

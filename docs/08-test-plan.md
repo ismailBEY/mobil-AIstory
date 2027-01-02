@@ -402,3 +402,7 @@ Yönetici kullanıcı araması için arama terimi/page query ve ikinci GET sayı
 ## 10. adım — yönetici rol güncellemesi — 2027-01-02
 
 Rol güncelleme başarı akışı seçili rol kodlarını tek PUT ile gönderip kullanıcı listesine döner; tüm rolleri kaldırma eylemi istek oluşturmadan engellenir. Hatalı PUT'ta seçimin korunması da ayrı testlidir. `flutter analyze --no-pub` temiz; tam Flutter paketi 44/44 geçti. API sahte adaptörle doğrulandı; canlı yönetici hesabı kullanılmadı.
+
+## 10. adım — bildirim boş/hata durumu — 2027-01-02
+
+Bildirim listesinde boş veri metni, ilk GET hatası ve tekrar deneme isteği doğrulandı. `flutter analyze --no-pub` temiz; `flutter test --no-pub` 45/45 geçti. Fake API kullanıldı. Bu ekran için canlı push notification doğrulaması yapılmadı.
