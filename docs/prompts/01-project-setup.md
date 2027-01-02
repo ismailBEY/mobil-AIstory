@@ -16,6 +16,8 @@ Başlangıç görevi. 02 veri temelini, 03 oturumu, 04–09 ve 12–13 özellikl
 
 AuthState: status loading/signedOut/signedIn, user nullable. User: id int, username String, roles List<String>, xp int, streak int, preferred_level String. Rota kimlikleri URL içinde String olur.
 
+`main()` içinde `WidgetsFlutterBinding.ensureInitialized()` çağrısını `ProviderScope` öncesinde yap. Ortak Dio istemcisi `API_BASE_URL` değerini `String.fromEnvironment` ile alır; değer sonundaki `/` karakterini tekilleştir. Varsayılan Android emülatör adresi `http://10.0.2.2:5000/api/`, web adresi `http://localhost:5000/api/` olur. İstek yolları başında `/` olmadan (`health`, `auth/login`) verilir; `/api/health` tam adresi korunmalıdır. Token anahtarı `auth_token` ve secure storage provider ortak tek tanımdır.
+
 ## Ekranlar ve kullanıcı akışları
 
 ### /splash
@@ -43,6 +45,8 @@ Tema #F7F7F2 zemin, #236B4A vurgu, #16251F metin. Alan dolgusu #F6F7F4, 16 dp k�
 ## API ve veri iletişimi
 
 GET /api/health → {"status":"ok"}. Özellik istekleri ortak istemciden geçer. Bağlantı yoksa ortak hata paneli ve Tekrar dene göster.
+
+Uygulama açılış testi yalnızca HTTP 200 görmeyi değil, Dio'nun oluşturduğu tam URI'nin `.../api/health` olduğunu da doğrular. `/api` önekini düşüren veya iki kez ekleyen istek kabul edilmez. `GoRouter` provider yeniden üretildiğinde eski router `ref.onDispose` ile kapatılır. `HomeShell` auth provider'ını izler; menü sabit local auth değerinden türetilmez. `/dashboard` başlangıç rotasıdır; oturum `loading` iken `/splash`, oturumsuzken `/login` gösterilir.
 
 ## Roller ve erişim
 
@@ -80,6 +84,8 @@ Başlangıç görevi. 02 veri temelini, 03 oturumu, 04–09 ve 12–13 özellikl
 | Oturum yok | Uygulamayı aç | /login görünür. |
 | learner ve viewer ayrı oturumlar | Alt menüyü aç | learner 5, viewer 3 hedef görür. |
 | /library/12 | Geri dön ve sekme seç | Kitaplık seçili kalır; geri dönüş listeye gider. |
+| API_BASE_URL `http://host/api/` | health isteği gönder | Oluşan URI `http://host/api/health` olur; `/api` kaybolmaz ve yinelenmez. |
+| Auth state değişir | signedOut → signedIn | Router yeniden yönlendirir, eski router dispose edilir ve özel ekran açılır. |
 
 ### Uygulama ayrıntısı
 

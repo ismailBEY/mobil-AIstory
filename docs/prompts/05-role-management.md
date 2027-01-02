@@ -32,11 +32,13 @@ Kartta rol adı, açıklama, izin listesi. Mevcut roller işaretli gelir.
 
 ## İş kuralları
 
-Doğrudan rota extra olmadan açılırsa kullanıcıyı sayfalı listede id ile bul. Hedef bulunmadan kaydetmeyi açma. En az bir rol seçilir. Başarıda listeyi önceki aramayla yenile, hatada seçimi koru.
+Doğrudan rota extra olmadan açılırsa `GET admin/users?page=N&limit=100` çağrısıyla sayfaları sırayla tara; hedef id bulunursa dur, son sayfada (100'den az satır) bulunamazsa kullanıcı bulunamadı durumunu göster. Hedef bulunmadan kaydetmeyi açma. En az bir rol seçilir. Başarıda liste ekranına dönüp önceki aramayı yeniden yükle, hatada seçimi koru.
 
 ## API ve veri iletişimi
 
-GET /api/admin/users?page=1&limit=50&search=deniz → {"page":1,"limit":50,"users":[{"id":12,"username":"deniz","roles":"learner"}]}. GET /api/admin/roles → code, name, description, permissions dizisi. PUT /api/admin/users/12/roles {"roleCodes":["learner","editor"]} → {"userId":12,"roles":["learner","editor"]}.
+GET `/api/admin/users?page=1&limit=50&search=deniz` → HTTP 200 `{ "page":1,"limit":50,"users":[{"id":12,"username":"deniz","email":"deniz@example.com","created_at":"2027-01-02T00:00:00Z","roles":"learner,editor"}] }`. `roles` stringi virgülle ayrılır. Sınırlar: page en az 1; limit varsayılan 20, 1–100 arası; search trim edilip en çok 80 karakter kullanılır; sistem id=0 listelenmez. GET `/api/admin/roles` → HTTP 200 rol dizisi; her satırda code,name,description,permissions:String[] bulunur. PUT `/api/admin/users/12/roles` `{ "roleCodes":["learner","editor"] }` → HTTP 200 `{ "userId":12,"roles":["learner","editor"] }`.
+
+Endpoint yolları `API_BASE_URL` sonundaki `/api/` altında `admin/users`, `admin/roles` ve `admin/users/:id/roles` biçiminde başında slash olmadan çağrılır. Rol atama tek DB transaction içinde önce hedef kullanıcının mevcut rollerini siler, sonra tüm yeni rolleri `assigned_by` ile ekler.
 
 ## Roller ve erişim
 
@@ -44,7 +46,7 @@ Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-auth
 
 ### Bu göreve özel rol sınırı
 
-Yalnız admin yönetim rotalarını görür. user:read, role:read ve role:assign izinlerini ayrı uygula. Yönetici kendi admin rolünü kaldıramaz (409).
+Yalnız admin yönetim rotalarını görür. `user:read`, `role:read` ve `role:assign` izinlerini ayrı uygula; UI route guard sunucu denetiminin yerine geçmez. Yönetici kendi admin rolünü kaldıramaz (409). Atanan role code'lar bilinmeyen veya boşsa 400; hedef kullanıcı yoksa 404; yetki yoksa 403; token yok/geçersizse 401.
 ## Doğrulama ve hata davranışı
 
 Liste yükleniyor → sonuç veya boş. Rol ekranı hedef ve katalog hazır olmadan kaydedilemez. Yerel seçim → kaydediliyor → başarıda geri dönüş. Hata halinde seçim korunur.
@@ -72,6 +74,11 @@ Liste yükleniyor → sonuç veya boş. Rol ekranı hedef ve katalog hazır olma
 | İki rol seçili | Kaydet ve yeniden aç | İki rol kalıcı görünür. |
 | Boş seçim | Kaydet | İstek yok, uyarı görünür. |
 | Kayıt başarısız | Kaydet | Seçimler korunur. |
+| learner token | `/api/admin/users` çağır | 403; kullanıcı listesi dönmez. |
+| admin token, kendi id'si ve roleCodes içinde admin yok | PUT rol atama | 409; mevcut atama değişmeden kalır. |
+| admin token, bilinmeyen role code | PUT rol atama | 400; mevcut roller transaction ile değişmez. |
+| admin token, var olmayan kullanıcı id | PUT rol atama | 404; rol tablosu değişmez. |
+| Katalog veya kullanıcı yüklenemedi | Rol ekranı aç | Retry görünür; kullanıcı hedefi ve katalog gelmeden seçim/kayıt açılmaz. |
 
 ### Uygulama ayrıntısı
 

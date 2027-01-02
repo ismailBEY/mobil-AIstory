@@ -59,7 +59,7 @@ AuthController kullanıcı özetini, kitaplık ve hikâye modülleri kısa yol h
 
 ## Mimari ve kodlama kuralları
 
-DashboardScreen ConsumerWidget olarak authControllerProvider izler. ScreenFrame ve kaydırılabilir ListView kullan. Kısa yollar için ortak görünümlü kartlar oluştur; sekme geçişinde context.go, ek ayrıntıda context.push kullan.
+`lib/src/screens/learning_screens.dart` içinde DashboardScreen ConsumerWidget olarak authControllerProvider izler. ScreenFrame ve kaydırılabilir ListView kullan. `_ActionCard` ortak kısa yol kartını oluşturur; sekme geçişinde context.go, ek sayfalarda context.push kullan.
 
 ## Test senaryoları
 

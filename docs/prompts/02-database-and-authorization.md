@@ -16,7 +16,7 @@ Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözle
 
 users → stories 1:N; users ↔ roles ve roles ↔ permissions N:N. user_settings kullanıcı başına 1:1. comprehension_questions → question_options 1:N. quiz_attempts → quiz_answers 1:N. reading_progress ve bookmarks kullanıcı/hikâye çifti başına tek satırdır. Tam alan listesi docs/03-database-design.md içindedir.
 
-Veritabanı seçimi ortam değişkeniyle yapılır: yerel geliştirme için SQLite; uzak/production ortamı için Postgres. `DB_DRIVER=postgres` olduğunda `DATABASE_URL` sunucuda kullanılır. Flutter istemcisine DB bağlantısı veya servis anahtarı verilmez. Postgres migration'ları `supabase/migrations/` altında; doğrulama sorguları `supabase/verification/` altında tutulur. Her iki sürücü de aynı iş kurallarını ve foreign key davranışını sağlamalıdır.
+Veritabanı seçimi ortam değişkeniyle yapılır: açıkça `DB_DRIVER=postgres` ise Postgres; `DB_DRIVER` belirtilmemiş ve `DATABASE_URL` varsa Postgres; diğer yerel durumda SQLite kullanılır. `DB_DRIVER=postgres` olduğunda `DATABASE_URL` zorunludur ve yalnız backend ortamında kullanılır. Flutter istemcisine DB bağlantısı veya servis anahtarı verilmez. Postgres migration'ları `supabase/migrations/` altında; doğrulama sorguları `supabase/verification/` altında tutulur. Her iki sürücü de aynı iş kurallarını ve foreign key davranışını sağlamalıdır.
 
 ## Ekranlar ve kullanıcı akışları
 
@@ -28,7 +28,7 @@ Başlangıç sonucu sunucu günlüğünde görülür.
 
 ## İş kuralları
 
-docs/03-database-design.md içindeki 18 uygulama tablosunu ilişkileriyle kur. user_roles ve role_permissions birleşik tekil, bookmarks ve reading_progress kullanıcı/hikâye çifti tekildir. Dört rolü tekrar çalıştırmada çoğaltma. Eski veri geçişinde önce/sonra satır sayısını kaydet. Legacy tabloları koru.
+docs/03-database-design.md içindeki 18 uygulama tablosunu, schema_migrations tablosunu ve üç legacy tabloyu tam kolon/constraint tanımlarıyla kur; toplam 22 tablo olmalıdır. `legacy_payload` veya eksik kolonlu JSON ikamesi kullanma. `user_roles`, `role_permissions` ve `bookmarks` için belgelenmiş composite primary key'leri aynen kullan; gereksiz `id` ekleme. `reading_progress(user_id,story_id)` unique olur. Dört rol, 21 izin ve 42 rol-izin bağlantısını `03-database-design.md`'deki tam seed matrisiyle idempotent oluştur. Eski veri geçişinde önce/sonra satır sayısını kaydet; legacy tabloları koru ve kullanıcı, hikâye, çeviri, paylaşım, ayar ve rol backfill kurallarını uygula.
 
 ## API ve veri iletişimi
 
@@ -40,7 +40,7 @@ Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-auth
 
 ### Bu göreve özel rol sınırı
 
-Dört rolü ve izinleri docs/05-authentication-authorization.md ile server/db.js eşleşecek şekilde idempotent seed et. Rol atamalarında birleşik tekilliği koru; kullanılmayan izinleri çalışan özellik gibi sunma.
+Dört rolü ve izinleri docs/03-database-design.md içindeki tam katalog/matrisle eşleşecek şekilde idempotent seed et; 05-authentication-authorization.md aynı kataloğu özetler. Özgün `server/db.js` kodunu kaynak kabul etme. Rol atamalarında birleşik tekilliği koru; kullanılmayan izinleri çalışan özellik gibi sunma.
 ## Doğrulama ve hata davranışı
 
 Başlatma bekliyor → şema hazır → servis hazır. Geçiş hata verirse hazır durumu yayınlanmaz. Tekrar çalıştırmada aynı başlangıç kayıtları korunur.
@@ -70,6 +70,8 @@ Başlatma bekliyor → şema hazır → servis hazır. Geçiş hata verirse haz�
 | Aynı DB | İkinci kez başlat | Rol sayısı değişmez. |
 | Eski örnek DB | Geçişi çalıştır | Kullanıcı ve hikâye sayıları korunur. |
 | Aynı kullanıcı ve hikâye | Konumu iki kez kaydet | Tek ilerleme satırı kalır. |
+| Boş veritabanı | Migration ve seed çalıştır | 22 tablo, 4 rol, 21 izin, 42 bağlantı ve tüm 22 tabloda RLS (Postgres) doğrulanır. |
+| Eski veritabanı | Geçişi iki kez çalıştır | Kullanıcı/hikâye/ilişki satırları korunur; backfill ve seed çoğalmaz. |
 
 ### Uygulama ayrıntısı
 

@@ -20,3 +20,43 @@
 ## Sonraki deneme
 
 Yalnızca belgelerle yeni bir klasör oluştur. Başlangıçta okunan kaynakları kaydet. Önce derleme ve widget testlerini, ardından ayrı test veritabanıyla canlı akışları çalıştır. Model doğrulama hatasında başarısız koşulu ve süreyi kaydet. Aynı cihazda ekran görüntülerini karşılaştır. Başarısız ve çalıştırılmayan kontrolleri ayrı raporla. Bu belge yeni bir test sonucu içermez.
+
+## Yeni bağımsız üretim karşılaştırması: görev 01–03
+
+Bu bölüm, yalnızca PDD belgeleriyle oluşturulan `ing_hikaye_pdd_reproduction` projesinin ilk üç görevi tamamlandıktan sonra kaynak uygulama ve backend sözleşmeleriyle yapılan karşılaştırmayı kaydeder. Kaynak kodu yalnız karşılaştırma kanıtı olarak incelendi; yeni proje üretiminde kaynak olarak kullanılmadı.
+
+| Alan | Yeniden üretimde görülen fark | Güncellenen belge / önlem |
+|---|---|---|
+| API URL birleştirme | Dio çağrısında `/auth/login` gibi başında slash olan path kullanılmış. Base URL `/api` ile bitiyorsa URI çözümlemesi `/api` segmentini düşürebilir; mobil uçtan uca istek doğrulanmamıştı. | Prompt 01 ve 03: base URL sonunda slash, path başında slash yok; tam URI kabul testi eklendi. |
+| DB şeması | Tablo sayıları doğru görünse de bazı legacy tablolar `legacy_payload` ile temsil edilmiş ve gerçek kolon/constraint/backfill ayrıntıları eksikti. | `03-database-design.md` ve prompt 02: tam legacy kolonları, key'ler, backfill, 22 tablo/4 rol/21 izin/42 bağlantı kontrolleri açık yazıldı. |
+| Seed matrisi | Üretilen rol/izin sayıları hedefe yaklaşmış olsa da prompt yalnızca kaynak dosyaya eşleşmeyi istiyordu; belgelerden bağımsız üretimde bu dosya yoktur. | `03-database-design.md`, `05-authentication-authorization.md`, prompt 02: katalog ve rol matrisi belgeye alındı; source-code bağı kaldırıldı. |
+| Kayıt varsayılanları | Üretimde xp 0, `Turkish`, bcrypt cost 12 kullanılmış; kaynak backend xp 100, `Türkçe`, bcrypt cost 10 kullanıyor. | Prompt 03: başlangıç profili ve dil sabitlendi. Prompt 02 / DB belgesi: eski parola geçişi cost 10 ve hash tekrarını önleme kuralı. |
+| Auth sözleşmesi | JWT claim/ömür, HTTP statusları, yanıt alanları, yinelenen hesap ve login hata biçimleri eksik tanımlı kaldı; üretimde farklı status/claim/ömür kullanıldı. | Prompt 03 ve `06-api-contracts.md`: register 201, login 200, hata 400/401/403, `{error}`, JWT `{id,username}`/`1d` ve alanlar eklendi. |
+| Login ekranı | Üretim 68×68 dp ikon kutusu yerine geniş şerit ve farklı ikon/renk kullandı. | Prompt 03 ve authentication modülü: 68×68, #E5F0E8, 22 dp, `auto_stories_rounded` ve boşluklar eşitlendi. |
+| Login yükleniyor durumu | Prompt'un bir kısmı login gönderimini global `loading` ile birleştiriyordu; router splash'e atabilir. Üretim local busy kullandı. | Prompt 03: başlangıç session restore ile form gönderim busy'si ayrıldı. |
+| Session restore | Yeni üretim transient ağ hatasında tokenı koruyup retry sundu; kaynak controller tüm hatalarda tokenı siliyor. Bu, kullanıcıyı geçici ağ sorununda oturumdan çıkarabilir. | Yeni üretim için retry şartı korundu; authentication modülünde kaynakla fark ve kaynak bug'ı açıkça kaydedildi. |
+| Üretim doğrulaması | Flutter analyze/widget testleri, backend testleri ve Android debug build geçti; Postgres migration iki kez test edildi. Flutter→Render canlı auth çağrısının final URI'si/akışı bu testlerle kanıtlanmadı. | Prompt 01/03 kabul ölçütleri tam URI ve istek sayısı doğrulaması ister. Canlı testler sonuç raporunda ayrı tutulmalı. |
+
+Bu güncellemeler görev 01–03 için üretim belirsizliğini azaltır. API entegrasyonunun, farklı cihaz/ortam dağıtımının ve sonraki görevlerin doğruluğunu tek başına kanıtlamaz.
+
+## Yeni bağımsız üretim karşılaştırması: görev 04
+
+Görev 04 promptundan bağımsız projede profil ve ayarlar akışı üretildi; daha sonra kaynak uygulama ve backend endpointleriyle karşılaştırıldı.
+
+| Alan | Yeniden üretim sonucu | Belge karşılığı |
+|---|---|---|
+| Profil | `/auth/me` ile profil/rol/istatistik alanları yükleniyor; learner/admin için düzenleme ve ayarlar, tüm roller için çıkış gösteriliyor. | Prompt 04 ve user-management modülünde profile payload, rol bazlı görünürlük ve API hataları netleştirildi. |
+| Profil düzenleme | Username trim ve 3–32 doğrulaması, PATCH sonrası `/auth/me` yenilemesi uygulandı. | 400/409 yanıtları, taslağın korunması ve başarılı yanıt sonrası yenileme kabul koşullarına eklendi. |
+| Ayarlar | Snake_case GET alanları camelCase PATCH alanlarına çevriliyor; PATCH sonrası GET tekrarlanıyor; tema tercihi uygulama provider'ını yeniliyor. | Boolean/0-1 uyumluluğu, tam endpoint yolu, alan kilidi, re-fetch ve tema yenileme ayrıntıları yazıldı. |
+| Görev 02'den taşınan şema | Bağımsız üretimin user şeması profil istatistikleri ve tercih kopyasını taşımıyordu. Görev 04 çalışması sırasında SQLite ve Postgres kullanıcı/ayar şeması genişletildi. Üç legacy tablo artık kaynakla aynı kolon ve constraint'lere sahip; `legacy_payload` kalmadı. | Prompt 02'nin tam kolon/constraint şeması normatif tutuldu; legacy tablo kolonları ve satır ekleme testi geçmiştir; Postgres migration çalıştırması aşağıdaki execution log'da ayrı durum olarak tutulur. |
+| Doğrulama | Flutter analyze temiz, önceki 4 widget testi geçti. Backend testleri settings GET/PATCH/reload, partial update, profil güncelleme/yenileme ve 401'i geçti (2/2 suite). | Prompt 04 test matrisi genişletildi; ek hesap ekranı widget testleri ve gerçek emülatör/rol akışları hâlâ açık. |
+
+Görev 04 promptları güncellendi ve üç legacy tablo şema farkı reproduction projesinde kapatıldı. Görsel eşleşme, Android'de oturumlu canlı ayar değişimi ve viewer/editor/admin rol varyantları doğrulanmış sayılmaz.
+
+## Görev 05 — rol yönetimi farkları
+
+İlk üretimde rol ekranının `extra` verisi olmadan doğrudan açılması sadece ilk kullanıcı sayfasını arıyordu; PDD'de rota kimliğinin tek başına yeterli olması gerekiyor. Bağımsız üretim tüm 100'lük sayfaları son kısa sayfaya kadar tarayacak şekilde düzeltildi. Rol güncellemesinden geri dönünce liste de yenileniyor. Kaynak prompt ve rol modülüne bu kabul davranışı yazıldı. API izin, sayfalama ve transaction testleri geçti. `flutter build apk --debug` başarılıdır. Gerçek admin oturumuyla cihaz akışı ve role özel widget testi henüz gözlenmedi.
+
+## Görev 06 — dashboard karşılaştırması
+
+İlk bağımsız proje ana sayfası yer tutucuydu. Dashboard, kaynak uygulamadaki oturum özeti ve kart sırasını kullanarak tamamlandı; rol görünürlüğü ve hızlı yol navigasyonu eklendi. PDD'deki yöntem sözleşmesi kaynak widget yapısına göre `_ActionCard` olarak hizalandı. Dashboard ayrı API çağrısı yapmıyor. Widget testleri learner ve viewer durumlarını ve etkinlik rotası dönüşünü doğruladı. Görsel fark ölçümü ve admin/editor cihaz akışları açık kaldı.

@@ -13,9 +13,9 @@ Kayıt olan herkese `learner` atanır. Admin rolü public API üzerinden atanama
 
 ## İzin kataloğu
 
-`story:create`, `story:read:own`, `story:read:public`, `story:update:own`, `story:delete:own`, `story:share`, `quiz:submit`, `bookmark:manage:own`, `progress:manage:own`, `comment:create`, `comment:moderate`, `profile:read:own`, `profile:update:own`, `notification:read:own`, `report:read:own`, `user:read`, `user:update`, `role:read`, `role:assign`, `story:moderate`.
+`story:create`, `story:read:own`, `story:read:public`, `story:update:own`, `story:delete:own`, `story:share`, `quiz:submit`, `bookmark:manage:own`, `progress:manage:own`, `comment:create`, `comment:moderate`, `profile:read:own`, `profile:update:own`, `notification:read:own`, `report:read:own`, `user:read`, `user:update`, `role:read`, `role:assign`, `story:moderate`, `leaderboard:read` (21 izin).
 
-Gerçek başlangıç atamaları `server/db.js` içindeki `permissionsByRole` tablosuyla tanımlıdır. `story:moderate` ve `user:update` katalogda seed edilir, fakat mevcut HTTP rotalarında kullanılmaz. Bunları çalışan özellik gibi göstermeyin. Admin'in sahiplik filtresini geçebildiği varsayılmamalıdır; hikâye sorguları hâlâ owner/shared koşulunu uygular.
+Tam başlangıç rol/izin matrisi [veritabanı tasarımında](03-database-design.md) normatiftir: admin 21, editor 4, learner 15, viewer 2 bağlantı; toplam 42. Bu belge ve görev promptları aynı listeyi kullanır. `story:moderate` ve `user:update` katalogda seed edilir, fakat mevcut HTTP rotalarında kullanılmaz. Bunları çalışan özellik gibi göstermeyin. Admin'in sahiplik filtresini geçebildiği varsayılmamalıdır; hikâye sorguları hâlâ owner/shared koşulunu uygular.
 
 ## Akışlar
 

@@ -14,15 +14,15 @@ Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözle
 
 ## Veri modelleri ve ilişkiler
 
-SessionUser: id int, username String, email String, roles List<String>, xp int, streak int. AuthState: status, user nullable, error nullable. Yerel oturum değeri auth_token anahtarındadır.
+SessionUser: `id:int`, `username:String`, `email:String?`, `roles:List<String>`, `xp:int`, `level:int`, `streak:int`, `preferredLevel:String`, `nativeLanguage:String`. AuthState: `status:AuthStatus`, `user:SessionUser?`, `error:String?`. Yerel oturum değeri `auth_token` anahtarındadır. Yeni kayıt varsayılanları `preferredLevel=A1`, `nativeLanguage=Türkçe`, `level=1`, `streak=0`, `xp=100`, role `learner` olur.
 
 ## Ekranlar ve kullanıcı akışları
 
 ### /login
 
-`SafeArea → SingleChildScrollView → ConstrainedBox(440) → Form → Column`
+`SafeArea → Center → SingleChildScrollView → ConstrainedBox(maxWidth:440) → Form → Column`
 
-68 dp tam genişlik kitap şeridi, ortalı 34 dp ikon. 28 dp sonra 34 sp iki satır başlık İngilizceyi / hikâyelerle keşfet. 12 dp sonra 15 sp açıklama.
+Üstte 68×68 dp açık yeşil (`#E5F0E8`) kitap alanı, 22 dp köşe ve ortalı 34 dp `auto_stories_rounded` ikon bulunur. Ardından 28 dp boşluk ve 34 sp, 800 ağırlık, 1.08 satır yüksekliği, -1.1 harf aralıklı iki satır başlık `İngilizceyi / hikâyelerle keşfet`. Açıklama 15 sp, 1.45 satır yüksekliği, blueGrey 600 olur; başlık-açıklama arası 12 dp, açıklama-sonraki alan arası 30 dp.
 
 ### Giriş alanları
 
@@ -38,11 +38,13 @@ Kayıt modunda başlık `Yeni bir sayfa aç.`, açıklama `Hesabını oluştur, 
 
 ## İş kuralları
 
-Başlık ağırlığı 800, satır yüksekliği 1.08, harf aralığı -1.1. Açıklama 1.45 satır yüksekliği ve blueGrey 600. Şerit 22 dp köşe. Kullanıcı adı 3–32, parola 6–128 karakter. Gönderim sırasında düğme ve form geçişi kapalı. Başarılı kayıtta parola temizlenir. Oturum yüklenirken splash göster, ağ hatasında yeniden deneme sun.
+Başlık ağırlığı 800, satır yüksekliği 1.08, harf aralığı -1.1. Açıklama 1.45 satır yüksekliği ve blueGrey 600. Kitap alanı 22 dp köşe. Kullanıcı adı 3–32, e-posta geçerli biçimde, parola 6–128 karakter olmalıdır. Gönderim sırasında düğme ve form geçişi kapalı. Başarılı kayıtta parola temizlenir. Yalnız uygulama açılışındaki oturum kontrolü router durumunu `loading` yapıp splash gösterir; kullanıcı giriş gönderirken formun yerel `busy` durumu kullanılır ve ekran splash'e yönlendirilmez. Ağ hatasında yeniden deneme sun.
 
 ## API ve veri iletişimi
 
-POST /api/auth/register {"username":"deniz","email":"deniz@example.com","password":"example123","nativeLanguage":"Turkish"} → başarı. POST /api/auth/login {"username":"deniz","password":"example123"} → {"token":"<oturum>","user":{"id":7,"username":"deniz","roles":["learner"]}}. GET /api/auth/me → kullanıcı ve roller.
+POST /api/auth/register `{ "username":"deniz", "email":"deniz@example.com", "password":"example123", "nativeLanguage":"Türkçe" }` → HTTP 201 `{ "message":"User registered successfully", "userId":7, "roles":["learner"] }`; token dönmez. POST `/api/auth/login` `{ "username":"deniz", "password":"example123" }` → HTTP 200 `{ "token":"<oturum>", "user":{ "id":7, "username":"deniz", "email":"deniz@example.com", "xp":100, "level":1, "preferred_level":"A1", "native_language":"Türkçe", "streak":0, "roles":["learner"] } }`. Login username veya e-posta kabul eder. GET `/api/auth/me` JWT ile `id,username,email,xp,level,streak,native_language,preferred_level,avatar,created_at,roles` döndürür. Token JWT `{id,username}` claim'leriyle bir gün geçerlidir.
+
+API istemcisinin base URL'si `/api/` ile bitiyorsa istek yollarında baştaki `/` kullanılmaz: `auth/login`, `auth/register`, `auth/me`. Testte gerçek oluşturulan URI'nin `/api/auth/login` ve benzerleri olduğu doğrulanır. Register/login isteğine daha önce saklanmış Bearer token eklenmez.
 
 ## Roller ve erişim
 
@@ -50,7 +52,7 @@ Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-auth
 
 ### Bu göreve özel rol sınırı
 
-Register yalnız learner rolünü verir. Login kullanıcı adı veya e-posta kabul eder. Token auth_token anahtarıyla secure storage içinde saklanır; login/register çağrısına eski token eklenmez. Çıkış tokenı siler.
+Register yalnız learner rolünü verir. Login kullanıcı adı veya e-posta kabul eder. Token `auth_token` anahtarıyla `flutter_secure_storage` içinde saklanır. Çıkış tokenı siler. Kayıt doğrulama ve yinelenen username/email HTTP 400; hatalı giriş HTTP 400; eksik/geçersiz/sona ermiş token HTTP 401 döndürür. API hata gövdesi `{ "error":"..." }` biçimindedir. Formda Türkçe ve alanı koruyan hata göster.
 ## Doğrulama ve hata davranışı
 
 Form boş → yerel doğrulama → gönderiliyor → başarı veya hata. Hata halinde alanlar korunur. Oturum geri yüklemede bağlantı hatası yeniden denemeye, geçersiz oturum girişe gider.
@@ -79,6 +81,8 @@ Form boş → yerel doğrulama → gönderiliyor → başarı veya hata. Hata ha
 | Geçerli giriş | Gönder ve uygulamayı yeniden aç | /dashboard açılır, oturum geri yüklenir. |
 | Bağlantı hatası | Giriş gönder | Form korunur ve hata görünür. |
 | Çıkış | Çıkış yap ve geri dön | /login görünür, özel ekran açılmaz. |
+| API base URL `https://host/api/` | Login isteği gönder | Tam URI `https://host/api/auth/login` olur. |
+| /auth/me geçici ağ hatası | Uygulamayı yeniden aç | Token silinmez, oturum doğrulanana veya kullanıcı yeniden deneyene kadar splash/retry görünür. |
 
 ### Uygulama ayrıntısı
 
@@ -104,7 +108,7 @@ GET /api/auth/me için kısaltılmış örnek yanıt
   "roles": [
     "learner"
   ],
-  "xp": 0,
+  "xp": 100,
   "streak": 0
 }
 ```

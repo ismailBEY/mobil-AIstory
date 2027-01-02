@@ -27,3 +27,11 @@ Her yeni işte önce ilgili gereksinim/modül ve prompt okunur. Geliştirme sonr
 - Android debug uygulaması Render HTTPS API'ye bağlandı; kullanıcı giriş yaptı, Gemini hikâyesi üretti ve kitaplık/quiz/XP akışını doğruladı. 50.2 MB release AAB üretildi ve imzası doğrulandı.
 - Kalan işler: tüm ekranların responsive/error/empty kabul matrisi, canlı admin/moderasyon akışları, kullanılmayan iki izin için karar, auth/AI rate limit (ve web varsa CORS allowlist), güncel prompt setiyle kaynak koddan bağımsız yeniden üretim.
 - 2027-01-02 teknik prompt denetimi: 13 görev promptunun 14 ortak başlığı doğrulandı; API, ekran, state, rol ve modül sözleşmeleri gerçek kaynakla karşılaştırıldı. Bu belge prompt yeterlilik/izlenebilirlik durumunu belirtir, uygulamanın açık kabul işlerini kapatmaz.
+
+## Görev 05 — Rol yönetimi
+
+Kaynak belgeler: `modules/role-management.md`, `05-authentication-authorization.md`, `06-api-contracts.md`, `15-coding-standards.md`, `prompts/05-role-management.md`. Bağımsız çıktı: reproduction `lib/src/screens/admin_screens.dart`, `lib/src/app_router.dart`, `server/server.js`, `server/auth.test.js`. Flutter analyze ve 4 widget testi, backend syntax check ve 2 test, Android debug APK geçti. Emülatörde canlı admin akışı ve role özel widget coverage bekliyor.
+
+## Görev 06 — Ana sayfa
+
+Kaynak belgeler: `modules/dashboard.md`, `prompts/06-dashboard.md`, `05-authentication-authorization.md`, `15-coding-standards.md`. Bağımsız çıktı: `lib/src/screens/learning_screens.dart`, `lib/src/app_router.dart`, `test/widget_test.dart`. Flutter analyze temiz; Flutter widget testleri 6/6 geçti. Dashboard oturum verisini kullanır ve ayrı API isteği yapmaz. Android emülatörde rol çeşitleri ve görsel ölçüm ayrıca doğrulanmadı.

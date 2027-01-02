@@ -8,12 +8,12 @@ Gerçek servis kökü `/api`'dir (uygulamada `API_BASE_URL` ile ayarlanır). JSO
 
 | Method | Path | Yetki | Gövde / çıktı |
 |---|---|---|---|
-| POST | `/auth/register` | Public | `{username,email,password,nativeLanguage}`; varsayılan learner oluşturur |
-| POST | `/auth/login` | Public | `{username,password}`; JWT ve roles içeren user döner |
-| GET | `/auth/me` | JWT | Oturum kullanıcısı ve rolleri |
+| POST | `/auth/register` | Public | `{username,email,password,nativeLanguage}`; HTTP 201 `{message,userId,roles}` döner, token üretmez; varsayılan learner oluşturur |
+| POST | `/auth/login` | Public | `{username,password}`; username veya email kabul eder; HTTP 200 `{token,user}` döner. JWT `{id,username}` claim'li ve `1d` ömürlüdür |
+| GET | `/auth/me` | JWT | Oturum kullanıcısı: `id,username,email,xp,level,streak,native_language,preferred_level,avatar,created_at,roles` |
 | GET | `/user/stats` | `profile:read:own` | XP, seri ve kullanıcı tercihi |
-| GET/PATCH | `/user/settings` | profile read/update | `preferredLevel`, `nativeLanguage`, `theme`, `notificationsEnabled` |
-| PATCH | `/user/profile` | `profile:update:own` | `{username?,avatar?}`; `{message}` döner |
+| GET/PATCH | `/user/settings` | `profile:read:own` / `profile:update:own` | GET snake_case `user_id,preferred_level,native_language,notifications_enabled,theme`; PATCH camelCase `preferredLevel,nativeLanguage,theme,notificationsEnabled`; 200 `{message}` |
+| PATCH | `/user/profile` | `profile:update:own` | `{username?,avatar?}`; HTTP 200 başarı, geçersiz username 400, yinelenen username 409 |
 | PATCH/DELETE | `/user/profile-picture` | JWT | `{avatar}` ile güncelle / sil; `{message}` döner |
 | PATCH | `/user/change-password` | JWT + mevcut parola | Hash'li parola değişimi |
 
@@ -47,9 +47,9 @@ Gerçek servis kökü `/api`'dir (uygulamada `API_BASE_URL` ile ayarlanır). JSO
 
 | Method | Path | Yetki | İş |
 |---|---|---|---|
-| GET | `/admin/users?page=&limit=&search=` | `user:read` | page varsayılan 1, limit 20 (1–100); `{page,limit,users}`; `users[].roles` comma-separated string'dir |
-| GET | `/admin/roles` | `role:read` | Rol ve izin kataloğu |
-| PUT | `/admin/users/:id/roles` | `role:assign` | Kullanıcı rol setini değiştir |
+| GET | `/admin/users?page=&limit=&search=` | `user:read` | page varsayılan 1, limit 20 (1–100); search trim/slice 80; `{page,limit,users}`; `users[].roles` comma-separated string'dir; id=0 dışarıda |
+| GET | `/admin/roles` | `role:read` | Rol ve izin kataloğu; `permissions` string dizisidir |
+| PUT | `/admin/users/:id/roles` | `role:assign` | `{roleCodes:string[]}`; tüm rol kümesini transaction içinde değiştirir; kendi admin rolünü kaldırma 409 |
 
 ## Güvenlik ve doğrulama notları
 
@@ -58,6 +58,7 @@ Gerçek servis kökü `/api`'dir (uygulamada `API_BASE_URL` ile ayarlanır). JSO
 - 401 oturum yok/bozuk, 403 izin yok, 404 kaynak yok veya sahip değil, 400 alan doğrulaması hatasıdır.
 - Hatalar `{ "error": "..." }` biçimindedir; bazı yanıtlarda `permission` gibi ek alanlar bulunabilir. İstemci tek sabit hata metnine bağlı varsayılmaz.
 - Kayıt `201` ile `{message,userId,roles}` döner; token üretmez. Giriş `200` ile `{token,user}` döner. Yeni kullanıcıya `learner` atanır.
+- Kayıt varsayılanları `preferred_level=A1`, `native_language=Türkçe`, `xp=100`, `level=1`, `streak=0` olur. Hatalı alan, yinelenen username/email ve geçersiz giriş HTTP 400, kimlik doğrulama hatası HTTP 401, izin hatası HTTP 403 döndürür. Hata biçimi `{error}`'dır.
 - Profil adı/avatar güncellemesi `/user/profile`; profil resmi için ayrıca `/user/profile-picture` PATCH/DELETE rotaları vardır.
 - Quiz gönderiminde sunucu tüm soruların bir kez cevaplandığını ve seçeneğin ilgili soruya ait olduğunu denetler. Sonuçta `attemptId,score,total,percent,xpEarned` alanları bulunur.
 - `/user/report` içindeki `storiesThisWeek` son yedi günde oluşturulan hikâye sayısıdır; okunan hikâye sayısı değildir.

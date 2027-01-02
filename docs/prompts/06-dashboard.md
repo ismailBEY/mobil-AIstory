@@ -65,7 +65,7 @@ Oturum yüklenirken splash gösterilir. Oturum hazır olduğunda kartları role 
 | Dosya | Sınıf veya yöntem sözleşmesi | Sorumluluk |
 |---|---|---|
 | `lib/src/screens/learning_screens.dart` | `DashboardScreen.build(BuildContext context, WidgetRef ref) → Widget` | authControllerProvider kullanıcı durumunu izler. |
-| `lib/src/screens/learning_screens.dart` | `_buildQuickActionCard(String title, String subtitle, IconData icon, String route) → Widget` | Başlık, açıklama, ikon ve hedefi tek kartta birleştirir. |
+| `lib/src/screens/learning_screens.dart` | `_ActionCard({required icon, title, subtitle, onTap}) → Widget` | Başlık, açıklama, ikon ve dokunma davranışını tek kartta birleştirir. |
 
 İmzalar yeni üretim için hedef sözleşmedir. Aynı sorumluluktaki yöntemleri ilgili sınıfta tut; ayrı bir global durum oluşturma. Widget geçici form durumunu, Riverpod ortak oturum durumunu yönetir. Asenkron işlem tamamlandığında widget hâlâ bağlıysa görünümü güncelle. Controller kaynaklarını dispose et.
 

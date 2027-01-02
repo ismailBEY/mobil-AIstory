@@ -38,7 +38,7 @@ Aramada limit 50 kullan. Rol ekranında rol kataloğu ve kullanıcı bilgisi yü
 
 ## API ve veri iletişimi
 
-GET /api/admin/users?search=deniz&limit=50 yanıtında users dizisi bulunur. GET /api/admin/roles rol dizisini döndürür. PUT /api/admin/users/12/roles gövdesi {roleCodes:["learner","editor"]}. Geçersiz rol 400, bulunamayan kullanıcı 404, kendi admin rolünü kaldırma 409 döndürür.
+GET /api/admin/users?page=1&limit=50&search=deniz yanıtı {page,limit,users} biçimindedir; users[].roles comma-separated String'dir. Varsayılan page=1/limit=20; limit 1–100 arasında, search trim ve 80 karakterle sınırlıdır. GET /api/admin/roles her rol için permissions:String[] döndürür. PUT /api/admin/users/12/roles {roleCodes:["learner","editor"]} gövdesi alır ve {userId,roles} döndürür. Geçersiz rol 400, bulunamayan kullanıcı 404, yetkisiz rol 403, kendi admin rolünü kaldırma 409 döndürür. Rol değişikliği tek transaction'dır.
 
 ### Örnek seçim
 - Hedef kullanıcı 12 için learner seçili gelsin. editor seçilince gönderilen gövde {"roleCodes":["learner","editor"]} olsun.
@@ -51,7 +51,7 @@ Yalnızca admin mobil yönetim rotalarını görür. Sunucu kullanıcı okuma, r
 
 ## Doğrulama ve hata davranışı
 
-Aramada sonuç yoksa Kullanıcı bulunamadı ve ölçütü değiştirme açıklaması göster. Yükleme ve hata/tekrar dene durumlarını ayır. Boş seçimde En az bir rol seç. mesajı göster. Kayıt hatasında seçimleri koru.
+Aramada sonuç yoksa Kullanıcı bulunamadı ve ölçütü değiştirme açıklaması göster. Yükleme ve hata/tekrar dene durumlarını ayır. Boş seçimde En az bir rol seç. mesajı göster. Kayıt hatasında seçimleri koru. Rol hedefi rota `:id` alanından alınır; `extra` yoksa `limit=100` ile sayfaları sırayla dolaş ve son kısa sayfada id bulunamazsa hata göster. Katalog/yükleme hatasında kaydetme açılmaz. Rol ekranından dönünce kullanıcı listesi yenilenir.
 
 ## Modüller arası ilişkiler
 
@@ -88,7 +88,7 @@ Bu modülün görevi [görev promptu](../prompts/05-role-management.md) ile yür
 **Sorumluluk:** admin_screens.dart içinde AdminUsersScreen ve AdminUserRolesScreen. Kullanıcı listesi ve rol seçimi ayrı durum tutar.
 **Yöntemler:** loadUsers, loadRoles, loadTargetUser, saveRoles. Arama Enter veya ileri düğmesiyle uygulanır. Rol ekranında extra yoksa sayfalı listeden id eşleşmesini bul.
 **Görünüm:** Arama alanı ve ileri düğmesi üstte. Satırda avatar, ad, e-posta, roller ve ok. Rol kartında CheckboxListTile, ad, açıklama ve izinler bulunur.
-**Akış:** GET /admin/roles ve /admin/users sonrası mevcut rolleri seç. Kaydet tüm roleCodes dizisini PUT /admin/users/:id/roles yoluna gönderir. Boş seçim gönderilmez.
+**Akış:** Kullanıcı listesi GET `/admin/users?page=1&limit=50&search={trimmedSearch}` ile yüklenir. Rol ekranı GET `/admin/roles` ve (rota `extra` yoksa) GET `/admin/users?page=N&limit=100` çağrılarıyla katalog ve hedefi bulur; `users[].roles` comma-separated string parse edilir. Kaydet tüm `roleCodes` dizisini tek PUT `/admin/users/:id/roles` çağrısında gönderir. API başarı verirse önceki listeye dön ve arama listesini yenile. Boş seçim gönderilmez.
 **Kabul:** Doğrudan id açılışı, değişiklik sonrası yeniden yükleme ve başarısız kayıtta seçimin korunması doğrulanır.
 
 ## İzlenebilirlik kaydı

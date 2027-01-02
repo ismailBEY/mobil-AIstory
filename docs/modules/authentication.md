@@ -12,7 +12,7 @@ Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inv
 
 ## Veri modelleri ve ilişkiler
 
-AuthState status loading/signedOut/signedIn, nullable user ve error taşır. Kullanıcı haritasında id, username, email, roles, xp ve streak bulunur. Oturum değeri mobil depoda auth_token anahtarıyla tutulur. Kayıt isteği username,email,password,nativeLanguage; giriş username,password alanlarını kullanır.
+AuthState status loading/signedOut/signedIn, nullable user ve error taşır. Kullanıcı haritasında id, username, email, roles, xp, level, preferred_level, native_language ve streak bulunur. Oturum değeri mobil depoda auth_token anahtarıyla tutulur. Kayıt isteği username,email,password,nativeLanguage; giriş username,password alanlarını kullanır. Yeni kullanıcı `preferred_level=A1`, `native_language=Türkçe`, `xp=100`, `level=1`, `streak=0` ile learner rolü alır.
 
 ## Ekranlar ve kullanıcı akışları
 
@@ -27,12 +27,12 @@ Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. Sc
 
 ### Ekran sözleşmesi
 - /register ve /login aynı LoginScreen bileşenini kullanır. SafeArea → Center → SingleChildScrollView → ConstrainedBox (440) → Form → Column sırasını izle.
-- Üstte 68×68 açık yeşil, 22 köşe yarıçaplı kitap alanı ve 34 boyutunda kitap simgesi bulunur. Başlıktan önce 28, açıklamadan sonra 30 boşluk bırak.
+- Üstte 68×68 dp `#E5F0E8` kitap alanı, 22 dp köşe yarıçapı ve 34 dp `auto_stories_rounded` simgesi bulunur. Başlıktan önce 28, başlık ve açıklama arasında 12, açıklamadan sonraki form alanına kadar 30 dp boşluk bırak.
 - Başlık 34 boyut, 800 ağırlık, 1.08 satır yüksekliği; açıklama 15 boyut ve 1.45 satır yüksekliğindedir. Alanlar arasında 14 boşluk bulunur.
 - Kayıtta sırasıyla Kullanıcı adı, E-posta, Şifre; girişte Kullanıcı adı veya e-posta, Şifre alanlarını göster. Şifre ilk açılışta gizlidir.
 - Ana düğmeden önce 22 boşluk, altında 12 boşluk ve diğer forma geçiş bağlantısı bulunur. Form doğrulanmadan istek gönderme.
 ### Durum örneği
-Kayıt başarılı → giriş ekranı → kullanıcı giriş yapar → ana sayfa. Kayıtta hata → aynı alanlar ve hata metni görünür. Giriş beklemesi sırasında oturum durumu loading olur.
+Kayıt başarılı → giriş ekranı → kullanıcı giriş yapar → ana sayfa. Kayıtta hata → aynı alanlar ve hata metni görünür. Uygulama başlangıcındaki restore `loading` olur; form gönderiminde LoginScreen yerel `busy` kullanır ve router splash'e yönlendirilmez.
 
 ## İş kuralları
 
@@ -53,7 +53,7 @@ Kayıt ve giriş oturumsuz açılır. Başarılı girişte roller kullanıcı ya
 
 ## Doğrulama ve hata davranışı
 
-Gönderimde butonu devre dışı bırak ve beyaz ilerleme simgesi göster. Yinelenen kullanıcı adı/e-posta ve geçersiz giriş için Türkçe mesaj göster. Bağlantı yoksa sunucu adresini kontrol etmeyi belirt. Başarısız kayıtta formu koru. Açılışta oturum geri yüklenemezse girişe dön.
+Gönderimde butonu devre dışı bırak ve beyaz ilerleme simgesi göster. Yinelenen kullanıcı adı/e-posta ve geçersiz giriş için Türkçe mesaj göster. Bağlantı yoksa sunucu adresini kontrol etmeyi belirt. Başarısız kayıtta formu koru. Açılışta /auth/me 401 döndürürse tokenı temizleyip girişe dön; geçici ağ/5xx hatasında tokenı koruyup yeniden deneme göster.
 
 ## Modüller arası ilişkiler
 
@@ -89,7 +89,7 @@ Bu modülün görevi [görev promptu](../prompts/03-authentication.md) ile yür�
 
 **Sorumluluk:** auth_repository.dart istek ve yerel oturum işlemlerini, auth_controller.dart durumu, login_screen.dart formu yönetir.
 **Yöntemler:** restoreSession, login, register, logout ve özel _submitForm adlarını kullan veya mevcut eşdeğerlerini koru. Durum loading/signedOut/signedIn olarak ayrılır.
-**Görünüm:** 440 dp azami form, tam genişlikte 68 dp kitap şeridi, 34 dp ortalı ikon, 22 dp köşe. Başlık 34 sp, 1.08 satır yüksekliği, -1.1 harf aralığı. Giriş açıklaması 15 sp, 1.45 satır yüksekliği ve blueGrey 600. Alanlar 14 dp aralıklı, düğme 54 dp.
+**Görünüm:** 440 dp azami form, 68×68 dp kitap alanı, 34 dp ortalı ikon, 22 dp köşe. Başlık 34 sp, 1.08 satır yüksekliği, -1.1 harf aralığı. Giriş açıklaması 15 sp, 1.45 satır yüksekliği ve blueGrey 600. Alanlar 14 dp aralıklı, düğme 54 dp.
 **Akış:** Kayıtta kullanıcı adı, e-posta, şifre; girişte kullanıcı adı veya e-posta ve şifre. Başarılı kayıt /login açar. Yeniden açılışta /auth/me sonucu beklenir. Bağlantı hatasında yeniden deneme sun. Çıkışta /login açılır.
 **Kabul:** Boş form, yinelenen e-posta, başarılı giriş ve uygulama yeniden açılışını ayrı doğrula.
 
@@ -97,7 +97,7 @@ Bu modülün görevi [görev promptu](../prompts/03-authentication.md) ile yür�
 
 ### Yeniden üretim için davranış sözleşmesi
 
-Oturum açılışında güvenli depodan token oku ve /auth/me yanıtını bekle. Başarısız doğrulamada tokenı temizle. Kayıt sonrası girişe dön. Form hatasında alanları koru.
+Oturum açılışında güvenli depodan token oku ve `/auth/me` yanıtını bekle. Sunucunun 401 döndürmesi veya tokenın açıkça geçersiz olması halinde tokenı temizle ve login göster. Geçici bağlantı/5xx hatasında tokenı silme; retry göster ve doğrulama bitmeden özel ekran açma. Kaynak uygulamanın mevcut controller'ı tüm hatalarda tokenı temizliyor; bu, istenen davranıştan sapmadır ve yeni üretimde tekrarlanmamalıdır. Kayıt sonrası girişe dön. Form hatasında alanları koru. Login gönderim busy durumu router'ın uygulama başlangıç `loading` durumundan ayrı olmalıdır.
 
 Görev 03 / Kimlik doğrulama. Gereksinimi, kullanılan promptu, değişen dosyaları ve gerçekten çalıştırılan kontrolleri docs/07-pdd-traceability.md ile docs/11-pdd-execution-log.md içinde ilişkilendir. Planlanan senaryoları geçmiş test sonucu gibi kaydetme.
 

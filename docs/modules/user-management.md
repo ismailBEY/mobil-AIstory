@@ -12,7 +12,7 @@ Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inv
 
 ## Veri modelleri ve ilişkiler
 
-Profil id, username, email, roles, xp, preferred_level, streak alanlarını okur. user_settings preferred_level, native_language, theme, notifications_enabled alanlarını taşır. İsteklerde camelCase preferredLevel, nativeLanguage, notificationsEnabled kullanılır; theme system/light/dark değeridir.
+Profil `/api/auth/me` içinden id, username, email, roles, xp, level, streak, preferredLevel/preferred_level, nativeLanguage/native_language, avatar ve created_at alanlarını okur. `user_settings` preferred_level, native_language, theme, notifications_enabled alanlarını taşır. İsteklerde camelCase preferredLevel, nativeLanguage, notificationsEnabled kullanılır; theme system/light/dark değeridir. `notifications_enabled` SQLite yanıtında 0/1, Postgres JSON yanıtında boolean olabilir.
 
 ## Ekranlar ve kullanıcı akışları
 
@@ -28,7 +28,7 @@ Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. Sc
 ### Ekran sözleşmesi
 - Profilde baş harf avatarı, kullanıcı adı ve e-posta ortalıdır. İstatistik kartı dört ListTile içerir. Bağlantılar kart şeklinde ve sağ ok ikonludur.
 - Profili düzenle ekranında tek kullanıcı adı alanı ve Değişiklikleri kaydet düğmesi bulunur. Başarılı kayıtta geri dön, hata halinde ekranda kal.
-- Ayarlarda dört kontrolü dikey sırada göster. Seviye, ana dil ve tema açılır liste; bildirim tercihi SwitchListTile olsun.
+- Ayarlarda dört kontrolü dikey sırada göster. Seviye, ana dil ve tema açılır liste; bildirim tercihi SwitchListTile olsun. İlk GET bitene kadar kontroller kapalıdır. PATCH sürerken düğme ve kontroller devre dışı kalır. Başarılı PATCH'ten sonra GET ile yeniden yükle; hata halinde yerel taslağı koru.
 ### Örnek durum
 GET settings içinde preferred_level=B1, native_language=Turkish, theme=dark, notifications_enabled=1 geldiğinde kontroller B1, Turkish, Koyu ve açık görünür. Kaydederken aynı değerler camelCase alanlarla gönderilir.
 
@@ -38,7 +38,7 @@ Kullanıcı adını trim sonrası 3–32 karakter doğrula. Seviye A1,A2,B1,B2,C
 
 ## API ve veri iletişimi
 
-GET /api/auth/me profil ve rolleri döndürür. PATCH /api/user/profile {username:"deniz"} alır. GET /api/user/settings snake_case alanları döndürür. PATCH /api/user/settings {preferredLevel:"B1",nativeLanguage:"Turkish",theme:"system",notificationsEnabled:true} gönderir.
+GET /api/auth/me profil ve rolleri döndürür. PATCH /api/user/profile {username:"deniz"} alır; 200 başarı, 400 geçersiz ad, 409 yinelenen addır. GET /api/user/settings snake_case alanları döndürür; notifications_enabled SQLite'ta 0/1, Postgres'te bool olabilir. PATCH /api/user/settings {preferredLevel:"B1",nativeLanguage:"Turkish",theme:"system",notificationsEnabled:true} gönderir ve 200 {message:"Settings updated"} döndürür. Korumalı endpointlerde 401 oturum, 403 izin, 500 sunucu hatasıdır.
 
 ### Profil düzenleme örneği
 - /auth/me yanıtındaki username alanını metin kutusuna yerleştir. En fazla 32 karakter girilebilsin.

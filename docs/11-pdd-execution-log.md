@@ -350,3 +350,27 @@ Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört 
 - Ortak ekran/durum sözleşmeleri ile dashboard, reporting ve community modüllerindeki çelişkiler giderildi. Bozuk `undefined` modül başlığı kaldırıldı.
 - `git diff --check` ve 13 prompt için zorunlu başlık kontrolü geçti. Uygulama kodu değişmedi; bu dokümantasyon turunda Flutter/backend testleri çalıştırılmadı. Önceden kaydedilmiş 47 Flutter ve 16 backend testi sonucu bu değişikliklerin testi değildir.
 - Açık proje işleri aynı kaldı: tüm ekranların tam hata/boş/responsive kabul matrisi, canlı admin/moderasyon doğrulaması, kullanılmayan izin kararları, rate limit/CORS güvenliği ve güncel promptlarla kör yeniden üretim.
+
+## Görev 04 prompt karşılaştırması
+
+Bağımsız üretimde profil, profil düzenleme ve kullanıcı ayarları ekranları ile ilgili API uçları karşılaştırıldı. Prompt 04 ve kullanıcı yönetimi modülüne GET/PATCH JSON alan adları, HTTP status/hata davranışı, viewer/editor sınırı, API URL birleştirme, oturum yenilemesi ve PATCH sonrası yeniden yükleme koşulları işlendi. Görev 02 bağımsız çıktısında profil için gereken kullanıcı/ayar kolonlarının eksik olduğu görüldüğünden reproduction şeması ve Postgres migration tamamlandı; legacy tablo ikameleri ayrı açık bulgu olarak korundu. Kaynak uygulama kodu bu turda değiştirilmedi. Bağımsız proje: Flutter analyze temiz, mevcut Flutter testleri 4/4, backend testleri 2/2, Android debug APK build başarılı. Oturumlu gerçek emülatör testi ve hesap ekranlarına özel widget testleri çalıştırılmadı.
+
+## Görev 02 legacy tablo karşılaştırması — 2027-01-02
+
+- Üç placeholder tablo reproduction projesinde SQLite ve Postgres şemalarında kaynakla aynı gerçek kolon/constraint'lerle değiştirildi.
+- `npm test` 2/2 geçti; `node --check server.js` ve `node --check db.js` temiz. Migration geçici PostgreSQL 16 üzerinde iki kez çalıştı; 22 tablo, 4 rol, 21 izin, 42 rol-izin bağlantısı ve 22 RLS tablosu görüldü.
+- Bu çalışma reproduction veritabanı farkını kapattı. Gerçek eski kullanıcı veritabanı dosyasında legacy veri aktarımı doğrulanmadı.
+
+## Görev 05 rol yönetimi karşılaştırması — 2027-01-02
+
+- Bağımsız projede admin kullanıcı listesi, rol kataloğu ve rol atama API'leri ile Flutter kullanıcı/rol ekranları eklendi. Rol ataması tüm rol setini transaction içinde değiştiriyor; admin kendi admin rolünü kaldıramıyor.
+- `extra` olmadan açılan rol rotası hedef kullanıcıyı 100 kayıtlık sayfaları tarayarak buluyor; rol ekranından dönünce arama listesi yenileniyor. Bu davranış prompt ve modül belgesine işlendi.
+- Reproduction doğrulaması: `flutter analyze` temiz; Flutter testleri 4/4; backend `node --check server.js` ve `npm test` 2/2 geçti; `flutter build apk --debug` başarılı.
+- Emülatörde giriş yapmış admin ile gerçek kullanıcı arama/rol güncelleme akışı ve bu ekranlara özel widget testi henüz doğrulanmadı.
+
+## Görev 06 dashboard karşılaştırması — 2027-01-02
+
+- Dashboard ekranı oturum kullanıcısından ad, XP, seri, seviye ve rol alacak biçimde `learning_screens.dart` içinde üretildi. Kaynak uygulamadaki başlık, metinler, ilerleme kartı, kart sırası/ikonları ve go/push navigasyonu eşleştirildi.
+- Dashboard için ayrı API isteği veya XP hesabı eklenmedi. learner/admin beş eylem; viewer/editor yalnız keşif ve lider tablosu eylemlerini görür. Boş ad/XP/seri/seviye varsayılanları uygulandı.
+- Reproduction doğrulaması: `flutter analyze` temiz; widget testleri 6/6 geçti. Testler learner görünümünü, viewer kart filtresini ve etkinlik kartı yönlendirme/geri dönüşünü kapsıyor. Backend değişmedi; APK bu adımda yeniden derlenmedi.
+- Farklı cihaz boyutlarında görsel ölçüm ve admin/editor emülatör oturumları doğrulanmadı.

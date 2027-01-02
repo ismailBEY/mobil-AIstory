@@ -14,7 +14,7 @@ Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözle
 
 ## Veri modelleri ve ilişkiler
 
-User: id int, username ve email String, roles List<String>, xp ve streak int. Settings: preferred_level ve native_language String, theme system/light/dark, notifications_enabled 0/1 veya bool. PATCH alanları camelCase olur.
+User: id, username, email, roles, xp, level, streak, preferred_level, native_language, avatar ve created_at alanları taşır. Settings: user_id, preferred_level, native_language, theme ve notifications_enabled taşır. GET yanıtları snake_case, PATCH gövdeleri camelCase'tir; `notifications_enabled` SQLite'ta 0/1, Postgres'te bool olabilir.
 
 ## Ekranlar ve kullanıcı akışları
 
@@ -38,11 +38,13 @@ Seviye A1–C1, dil Turkish/English/Spanish/French/German. Tema Sistem/Açık/Ko
 
 ## İş kuralları
 
-learner/admin düzenleme bağlantılarını görür. Profil adını trim sonrası 3–32 doğrula. Tema tercihini saklama ile tema uygulamasını ayrı ele al. Kaydetme sürerken ikinci isteği engelle. Başarıda Ayarlar kaydedildi. mesajı göster.
+learner/admin düzenleme bağlantılarını görür; viewer/editor profil özetini ve çıkış bağlantısını görür. Profil adını trim sonrası 3–32 doğrula. Ayar PATCH başarılı olduktan sonra GET ile yeniden yükle ve tema sağlayıcısını yenile. Kaydetme sürerken kontrolleri ve düğmeyi kilitle. Başarıda Ayarlar kaydedildi. mesajını göster.
 
 ## API ve veri iletişimi
 
-GET /api/user/settings → {"preferred_level":"B1","native_language":"Turkish","theme":"dark","notifications_enabled":1}. PATCH /api/user/settings {"preferredLevel":"B1","nativeLanguage":"Turkish","theme":"dark","notificationsEnabled":true}. PATCH /api/user/profile {"username":"deniz"} → başarı, ardından GET /api/auth/me.
+GET `/api/auth/me` → `{ "id":7, "username":"deniz", "email":"deniz@example.com", "xp":100, "level":1, "streak":0, "preferredLevel":"A1", "nativeLanguage":"Türkçe", "roles":["learner"] }`. GET `/api/user/settings` → HTTP 200 `{ "user_id":7, "preferred_level":"B1", "native_language":"Turkish", "theme":"dark", "notifications_enabled":1 }`; Postgres Boolean `true/false` döndürebilir. PATCH `/api/user/settings` `{ "preferredLevel":"B1", "nativeLanguage":"Turkish", "theme":"dark", "notificationsEnabled":true }` → HTTP 200 `{ "message":"Settings updated" }`. PATCH `/api/user/profile` `{ "username":"deniz" }` → HTTP 200 `{ "message":"Profile updated" }`; ardından GET `/api/auth/me` ile oturum kullanıcısını yenile.
+
+`API_BASE_URL` `/api/` ile biter. Dio istek path'leri başında slash olmadan `auth/me`, `user/settings`, `user/profile` olmalı; gerçek URI'de `/api` segmentinin kaybolmadığını doğrula.
 
 ## Roller ve erişim
 
@@ -50,7 +52,7 @@ Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-auth
 
 ### Bu göreve özel rol sınırı
 
-Profil ve ayarlar yalnız learner/admin ekranlarında düzenlenir. Her istek oturum sahibinin kaydını değiştirir; avatar yollarını API sözleşmesindeki gerçek rotalardan seç.
+Profil ve ayarlar yalnız learner/admin ekranlarında düzenlenir. viewer/editor profili okuyabilir ancak düzenleme ve ayar bağlantıları gösterilmez. API, authenticated kullanıcının kendi kaydını `request.authUserId` üzerinden hedefler; istemciden userId kabul edip başka hesap güncelleme. Avatar düzenleme bu görevde yoktur; yalnız avatar URL/base64 alanı gelirse güvenli biçimde göster veya baş harf avatarına dön.
 ## Doğrulama ve hata davranışı
 
 Ayarlar yükleniyor → form hazır → değiştirildi → kaydediliyor. Başarıda sunucu değerlerini yeniden al. Hata halinde değiştirilen alanları koru. Profil düzenlemesi başarıda geri döner.
@@ -77,13 +79,17 @@ Ayarlar yükleniyor → form hazır → değiştirildi → kaydediliyor. Başar�
 | Ad ab | Kaydet | Alan hatası, PATCH yok. |
 | B1 ve Koyu | Kaydet, ekranı yeniden aç | B1 ve Koyu seçili. |
 | Profil kaydı başarısız | Kaydet | Taslak korunur, geri dönülmez. |
+| Ayarlar PATCH başarılı | Tekrar yükle | PATCH sonrası GET yapılır; sunucu değerleri kontrollerde görünür. |
+| Profil PATCH 409 | Aynı kullanıcı adı | Türkçe hata gösterilir, taslak kalır ve geri dönülmez. |
+| viewer/editor profili | Profil aç | Özet ve Çıkış yap görünür; düzenleme/ayar bağlantıları görünmez. |
+| Oturum yok veya izinsiz | Ayar GET/PATCH isteği | 401/403 döner, özel kullanıcı verisi yanıtlanmaz. |
 
 ### Uygulama ayrıntısı
 
-SettingsScreen ilk GET tamamlanana kadar kontrolleri açmaz. Dropdown initialValue sunucudan gelir. Kaydet düğmesi yalnız PATCH sırasında kilitlenir. Yeniden açılışta GET sonucu esas alınır. Profilde geri dönüş iptal ise PATCH gönderilmez.
+SettingsScreen ilk GET tamamlanana kadar kontrolleri açmaz. Dropdown initialValue sunucudan gelir. Kaydet düğmesi ve dört kontrol yalnız PATCH sırasında kilitlenir. PATCH başarı verince GET ile yeniden yükle, ardından Ayarlar kaydedildi. göster. Yeniden açılışta GET sonucu esas alınır. Profilde geri dönüş/iptal PATCH göndermez.
 
 ### Profil ve ayar durum sözleşmesi
-Settings alanları preferredLevel:String, nativeLanguage:String, theme:String, notificationsEnabled:bool. GET yanıtı snake_case alanlarından dönüştürülür. SettingsScreen.loadSettings() → Future<Settings>, saveSettings(Settings settings) → Future<void>. EditProfileScreen.saveProfile(String username) → Future<void>. Oturum yenilemesi authControllerProvider üzerinden yapılır.
+Settings alanları preferredLevel:String, nativeLanguage:String, theme:String, notificationsEnabled:bool. GET yanıtı snake_case alanlarından dönüştürülür. SettingsScreen.loadSettings() → Future<void>, saveSettings() → Future<void>. EditProfileScreen.saveProfile(String username) → Future<void>. Oturum yenilemesi authControllerProvider üzerinden yapılır.
 İlk yüklemede form kapalıdır. Başarılı yüklemede seçiciler sunucu değerleriyle doldurulur. Kullanıcı değişikliği yalnız yerel taslağı günceller. Kaydet sırasında düğme kapanır. Başarıda ayarlar tekrar GET ile okunur. Hata halinde taslak ve seçimler korunur.
 Profilde kaydetme başarılıysa /auth/me ile kullanıcı yenilenir ve önceki ekrana dönülür. Geri tuşuyla iptal PATCH üretmez. B1, dark ve kapalı bildirim seçimiyle yeniden açılışta üç değer de korunmalıdır.
 
