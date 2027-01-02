@@ -406,3 +406,7 @@ Rol güncelleme başarı akışı seçili rol kodlarını tek PUT ile gönderip 
 ## 10. adım — bildirim boş/hata durumu — 2027-01-02
 
 Bildirim listesinde boş veri metni, ilk GET hatası ve tekrar deneme isteği doğrulandı. `flutter analyze --no-pub` temiz; `flutter test --no-pub` 45/45 geçti. Fake API kullanıldı. Bu ekran için canlı push notification doğrulaması yapılmadı.
+
+## 10. adım — responsive widget kabulü — 2027-01-02
+
+Profil, ayarlar, bildirimler, admin kullanıcı listesi ve rol yönetimi ekranları 320×640 ve 800×1000 mantıksal pikselde, 1,5× metin ölçeğiyle açıldı. Widget exception/taşma kontrolü iki ölçüde geçti. `flutter analyze --no-pub` temiz; `flutter test --no-pub` 47/47 geçti. Bu test ekran yerleşimini widget düzeyinde doğrular; gerçek Android/iOS cihazında görsel karşılaştırma değildir.

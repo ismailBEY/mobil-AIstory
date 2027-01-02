@@ -105,3 +105,7 @@ Rol kaydının başarılı PUT/geri dönüşü ve boş rol seçiminde PUT yapıl
 ## Görev 10 — bildirim durumları (2027-01-02)
 
 Boş bildirim listesi ile yükleme hatası/tekrar denemesi senaryoları eklendi. Analyze temiz, Flutter testleri 45/45. Bu, push bildirimin cihazda alındığını kanıtlamaz; canlı push testi açık.
+
+## Görev 10 — hesap ve yönetim ekranı responsive kontrolü (2027-01-02)
+
+Profil, ayar, bildirim, admin kullanıcı ve rol ekranları küçük/geniş ölçüde büyük metinle açıldı; beş ekranın ikişer ölçüde kontrolü geçti. `flutter analyze --no-pub` temiz; 47/47 Flutter testi geçti. Bu bir widget yerleşim kontrolüdür; emülatörde/cihazda görsel inceleme hâlâ ayrı yapılmalı.

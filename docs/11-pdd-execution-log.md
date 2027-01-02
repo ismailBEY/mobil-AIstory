@@ -432,3 +432,7 @@ Admin rol ekranında seçilen learner/viewer rol kodlarının PUT gövdesi, baş
 ## Görev 10 — bildirim boş ve hata kabulü
 
 Bildirim yok durumunun görünmesi ve GET hatasından tekrar denemede ikinci isteğin gönderilmesi widget testiyle doğrulandı. Flutter analyze temiz; test paketi 45/45 geçti. Push sağlayıcı/canlı cihaz doğrulaması kapsam dışı ve bekliyor.
+
+## Görev 10 — responsive ekran kabulü
+
+Beş hesap/yönetim ekranı iki ekran boyutu (320×640, 800×1000) ve 1,5× yazı ölçeğinde widget test edildi; hata/overflow görülmedi. Analyze temiz; tüm Flutter testleri 47/47 geçti. Bu, diğer rotaları/platformları veya cihaz üstündeki görsel karşılaştırmayı doğrulamaz.
