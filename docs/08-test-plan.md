@@ -398,3 +398,7 @@ Yönetici kullanıcı araması için arama terimi/page query ve ikinci GET sayı
 ## Prompt 10 test standardı — 2027-01-02
 
 `docs/prompts/10-testing.md` içine 21 rota için senaryo-durum eşleştirme kaydı, her testte bağımsız API/ProviderScope fixture'ı, başarı/hata/retry istek sayısı ve form korunumu kontrolleri eklendi. Raporun kapsam dışı kalanları ve canlı/cihaz doğrulamasını ayrı göstermesi netleştirildi. Bu prompt düzenlemesi yeni test sonucu değildir; mevcut 42/42 test sayısını değiştirmez.
+
+## 10. adım — yönetici rol güncellemesi — 2027-01-02
+
+Rol güncelleme başarı akışı seçili rol kodlarını tek PUT ile gönderip kullanıcı listesine döner; tüm rolleri kaldırma eylemi istek oluşturmadan engellenir. Hatalı PUT'ta seçimin korunması da ayrı testlidir. `flutter analyze --no-pub` temiz; tam Flutter paketi 44/44 geçti. API sahte adaptörle doğrulandı; canlı yönetici hesabı kullanılmadı.

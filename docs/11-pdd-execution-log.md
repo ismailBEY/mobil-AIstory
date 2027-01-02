@@ -424,3 +424,7 @@ Kullanıcı listesi arama formunun yeni GET isteğinde `search` ve `page=1` gön
 ## Görev 10 — test promptu kapanış standardı
 
 `prompts/10-testing.md` kabul matrisi için test adı/fixture/istek/sonuç eşleme tablosu zorunlu hale getirildi. Test state'i ve adapter'ı senaryolar arasında paylaşılmıyor; hata sonrası taslak/seçim, çağrı adedi ve retry kontrol ediliyor. Açık kalan senaryo ve canlı/cihaz kanıtı ayrı raporlanıyor. Bu doküman işi testleri çalıştırmış sayılmaz; güncel Flutter paketi 42/42 ve analyze temiz olarak ayrı kaydedilmiştir.
+
+## Görev 10 — yönetici rol kaydı
+
+Admin rol ekranında seçilen learner/viewer rol kodlarının PUT gövdesi, başarı sonrası listeye dönüş ve boş seçimde istek gönderilmemesi test edildi. Önceki API hata senaryosunda seçimin korunması da devam ediyor. Analyze temiz; Flutter testleri 44/44. Gerçek admin hesabı ve tam rota matrisi açık.

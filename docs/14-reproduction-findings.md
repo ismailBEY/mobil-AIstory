@@ -97,3 +97,7 @@ Başarılı profil adı kaydı ve geri dönüş ile API hatasında form değerin
 ## Görev 10 — yönetici kullanıcı listesi (2027-01-02)
 
 Arama isteği parametreleri, boş liste ve hata/tekrar deneme için otomatik kabul testleri eklendi. Testler arası fake API sağlayıcı izolasyonu da düzeltildi. `flutter analyze --no-pub` temiz ve 42/42 test geçti. Canlı admin hesabı ve tam rota matrisi ayrıca doğrulanmalı.
+
+## Görev 10 — yönetici rol kabul akışı (2027-01-02)
+
+Rol kaydının başarılı PUT/geri dönüşü ve boş rol seçiminde PUT yapılmaması için iki test eklendi. Başarısız PUT senaryosu seçimin korunduğunu denetliyor. Flutter analyze temiz; test paketi 44/44 geçti. Canlı admin hesabı ile sunucu rol güncellemesi test edilmedi.
