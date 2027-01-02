@@ -422,3 +422,7 @@ Aynı kaynak/çeviri dili seçildiğinde üretim POST'u yapılmadığı; geçers
 ## 10. adım — kitaplık silme dönüşü — 2027-01-02
 
 Hikâye silmeyi onayladıktan sonra `/library` rotasına dönüldüğü, liste için ikinci GET çağrısı yapıldığı ve silinen kaydın görünmediği regresyon testi eklendi. Önce test başarısız oldu: route state'i koruduğu için kitaplık eski listeyi gösteriyordu. `LibraryScreen` route extra reload signal'ı ile yeniden yükleniyor. `flutter analyze --no-pub` temiz; Flutter testleri 52/52; debug APK yeniden derlendi. Emülatör install depolama yetersizliğinden hâlâ mümkün değil.
+
+## Android emülatör kullanıcı akışı — 2027-01-02
+
+Kullanıcı tarafından Android emülatöründe gözle doğrulandı: mevcut oturumla uygulama açıldı; AI hikâyesi üretildi ve İngilizce/Türkçe metin göründü; beş soruluk quiz açıldı, gönderildi ve sonuç/XP ekranı geldi; hikâye Kitaplığım'da listelendi; hikâye toplulukla paylaşıldı ve Keşfet listesinde göründü; topluluk hikâyesi ayrıntısı ile Profil, Ayarlar, Bildirimler ve Öğrenme raporu ekranları açıldı. Bu smoke kontrol tam etkileşim, yorum gönderimi, admin rotaları veya bütün hata/boş durumlarını kapsamıyor. Uygulama daha önce kullanıcı tarafından oluşturulmuş Android emülatöründe açıldı; test hesabı/gerçek servis senaryosu dışında başka hesaplara dokunulmadı.

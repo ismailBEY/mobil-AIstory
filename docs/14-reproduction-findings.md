@@ -121,3 +121,7 @@ Aynı dil doğrulamasında POST yokluğu ve geçersiz hikâye kimliği için ağ
 ## Görev 10 — kitaplık silme liste yenileme (2027-01-02)
 
 Başarılı silme sonrasında route geri dönüşünün eski kitaplık listesini bıraktığı görüldü ve düzeltildi. Kitaplık tekrar GET yapar ve silinen kayıt kaybolur. Flutter testleri 52/52; analyze ve debug APK build başarılı. Emülatör depolama engeli nedeniyle gerçek cihaz kontrolü bekliyor.
+
+## Android emülatör canlı akışı (2027-01-02)
+
+Kullanıcı emülatörde hikâye üretimi ve iki dil, beş soruluk quiz, sonuç/XP, kitaplık, topluluğa paylaşım/Keşfet, topluluk detay, profil, ayarlar, bildirimler ve öğrenme raporu ekranlarını açıp doğruladı. Bu yalnızca temel ekran/akış smoke kontrolü; tam 21 rota, yorum postu/moderasyon, hata/boş durumları veya farklı cihaz ölçülerinin canlı kabulü olarak raporlanmamalı. Otomatik 52 testin sonucu değişmedi.

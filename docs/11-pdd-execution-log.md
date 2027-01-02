@@ -448,3 +448,7 @@ Login ve register hata yanıtları için hata metni ve form alanı korunumu doğ
 ## Görev 10 — kitaplık silme kabulü
 
 Onaylı DELETE sonrası kitaplık dönüşü, liste GET yenilemesi ve silinen hikâyenin görünmemesi test edildi. Test ilk olarak stale parent route state nedeniyle başarısız oldu; router reload signal akışı düzeltildi. Analyze temiz; 52/52 Flutter testi; debug APK build başarılı. Emülatöre yükleme yetersiz alan nedeniyle açık.
+
+## Android emülatör akışı — canlı smoke kontrolü
+
+Kullanıcıyla emülatörde yapılan gözlem: giriş oturumu geri yüklendi; hikâye İngilizce ve Türkçe göründü; quiz soruları açıldı, sonuç ve XP geldi; kitaplıkta hikâye bulundu; paylaşım açıldı ve hikâye Keşfet'te listelendi. Topluluk detayının, Profil, Ayarlar, Bildirimler ve Öğrenme raporu ekranlarının açılışı görüldü. Bu kontrol 21 rota matrisinin tam geçişi değildir; yorum gönderme, admin işlemleri, hata/empty haller ve cihaz ailesi karşılaştırması ayrı kalır. Otomatik test sayısı 52/52 olarak değişmedi.
