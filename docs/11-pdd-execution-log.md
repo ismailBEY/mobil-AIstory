@@ -444,3 +444,7 @@ Login ve register hata yanıtları için hata metni ve form alanı korunumu doğ
 ## Görev 10 — aynı dil, hatalı kimlik ve Android build
 
 Üretici aynı hikâye/çeviri dili seçildiğinde generation endpoint çağırmıyor; geçersiz reader ID de herhangi bir API isteği başlatmıyor. Analyze temiz ve Flutter testi 51/51. Android debug APK başarıyla derlendi; bağlı emulator-5554 depolama yetersizliği nedeniyle yükleme başarısız oldu (`INSTALL_FAILED_INSUFFICIENT_STORAGE`). Bu nedenle yeni APK'nın gerçek ekrandaki kontrolü bekliyor ve tam 21 rota matrisi kapanmadı.
+
+## Görev 10 — kitaplık silme kabulü
+
+Onaylı DELETE sonrası kitaplık dönüşü, liste GET yenilemesi ve silinen hikâyenin görünmemesi test edildi. Test ilk olarak stale parent route state nedeniyle başarısız oldu; router reload signal akışı düzeltildi. Analyze temiz; 52/52 Flutter testi; debug APK build başarılı. Emülatöre yükleme yetersiz alan nedeniyle açık.

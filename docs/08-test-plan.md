@@ -418,3 +418,7 @@ Geçersiz kimlik bilgisiyle giriş ve API reddiyle kayıt test edildi; hata mesa
 ## 10. adım — kalan doğrulama turu — 2027-01-02
 
 Aynı kaynak/çeviri dili seçildiğinde üretim POST'u yapılmadığı; geçersiz hikâye kimliğinde reader API çağrısı çıkmadığı test edildi. Flutter analyze temiz, test paketi 51/51 geçti. `flutter build apk --debug --no-pub --dart-define=API_BASE_URL=https://ing-hikaye-api.onrender.com/api` başarılı oldu. ADB bağlı emulator-5554'e yeni APK yükleme `INSTALL_FAILED_INSUFFICIENT_STORAGE` ile reddedildi; mevcut uygulama/verisi kaldırılmadı. APK cihaz ekranında yeni sürüm olarak doğrulanmış değildir.
+
+## 10. adım — kitaplık silme dönüşü — 2027-01-02
+
+Hikâye silmeyi onayladıktan sonra `/library` rotasına dönüldüğü, liste için ikinci GET çağrısı yapıldığı ve silinen kaydın görünmediği regresyon testi eklendi. Önce test başarısız oldu: route state'i koruduğu için kitaplık eski listeyi gösteriyordu. `LibraryScreen` route extra reload signal'ı ile yeniden yükleniyor. `flutter analyze --no-pub` temiz; Flutter testleri 52/52; debug APK yeniden derlendi. Emülatör install depolama yetersizliğinden hâlâ mümkün değil.

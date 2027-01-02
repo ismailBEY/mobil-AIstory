@@ -117,3 +117,7 @@ Geçersiz giriş ve reddedilen kayıt için iki test eklendi. Login başarısız
 ## Görev 10 — son kapsam ve emülatör denemesi (2027-01-02)
 
 Aynı dil doğrulamasında POST yokluğu ve geçersiz hikâye kimliği için ağ çağrısı yapılmaması test edildi. 51/51 Flutter testi geçti; analyze temiz; debug APK derlendi. Bağlı Android emülatöründe yükleme boş alan nedeniyle başarısız oldu. Eski uygulama verisine müdahale edilmedi; yeni APK cihaz kabulü olarak işaretlenmedi.
+
+## Görev 10 — kitaplık silme liste yenileme (2027-01-02)
+
+Başarılı silme sonrasında route geri dönüşünün eski kitaplık listesini bıraktığı görüldü ve düzeltildi. Kitaplık tekrar GET yapar ve silinen kayıt kaybolur. Flutter testleri 52/52; analyze ve debug APK build başarılı. Emülatör depolama engeli nedeniyle gerçek cihaz kontrolü bekliyor.

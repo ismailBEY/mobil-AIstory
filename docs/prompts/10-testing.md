@@ -124,7 +124,7 @@ Aşağıdaki her satır ayrı test senaryosu olur. İstek sayıları belirtilen 
 | /stories/:id/result | Sonuç yokken doğrudan aç | Quiz veya ana sayfaya dönüş | 0 |
 | /library | Boş listeyle aç | Hikâye oluştur eylemi | 1 GET |
 | /library/search | cat ve A2 seç | Yalnız eşleşenler, geri dönüşte filtre korunur | Yerel filtre 0 |
-| /library/:id | Silme onayını iptal et, paylaş | İptalde kayıt kalır, başarıda paylaşım değişir | İptal 0, paylaşım 1 PATCH |
+| /library/:id | Silme onayını iptal et, paylaş, ardından silmeyi onayla | İptalde kayıt kalır; paylaşım başarılı olur; silme sonrası kitaplığa dönülür, liste yenilenir ve kayıt kaybolur | İptal 0, paylaşım 1 PATCH, silme 1 DELETE + dönüşte 1 GET |
 | /explore | Listeyi yenile | Paylaşılan kayıtlar görünür | 1 GET |
 | /explore/:id | Yorum gönderimi hata versin | Taslak korunur, hata görünür | 1 POST |
 | /leaderboard | Boş listeyi aç | Boş sıralama mesajı | 1 GET |
