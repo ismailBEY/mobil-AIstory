@@ -115,3 +115,5 @@ Hikâye sağlayıcısı ortama göre seçilir: yerel geliştirmede Ollama, Rende
 ## Sağlayıcı kabul sözleşmesi
 
 Görev 07 içindeki ortak sağlayıcı sözleşmesini uygula. Yerel Ollama ve uzak Gemini için aynı 12–15 eşleşmiş cümle, beş farklı anlama sorusu, her soruda dört farklı seçenek, tek doğru seçenek ve hedef dilde özet ile üç bilgi maddesi beklenir. Biçim doğrulaması ile anlamsal kalite gözlemini ayrı kaydet. Biçim hatasında en çok bir tekrar yap, zaman aşımını ayrı sonuç olarak kaydet. Tam örnek [API belgesindedir](../16-api-examples.md).
+
+Üretim ayarları yalnız backend ortam değişkenlerinden okunur: `STORY_PROVIDER=ollama|gemini`; Ollama için `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS`; Gemini için `GEMINI_API_KEY`, isteğe bağlı `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS`. Mobil uygulama anahtar veya sağlayıcı URL'si taşımaz. Başarılı üretim hikâye, 5 soru ve seçenekleri transaction ile kaydeder ve 50 XP verir. Quiz tamamlanınca sunucu puanı hesaplar; beş soruda XP `floor(correct * 20 / 5)` olur. 4/5 = 16 XP, 5/5 = 20 XP.

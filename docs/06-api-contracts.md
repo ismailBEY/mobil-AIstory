@@ -21,12 +21,12 @@ Gerçek servis kökü `/api`'dir (uygulamada `API_BASE_URL` ile ayarlanır). JSO
 
 | Method | Path | Yetki | Gövde / çıktı |
 |---|---|---|---|
-| POST | `/stories/generate` | `story:create` | level/topic/language; saklanan hikâye ve çeviri döner |
+| POST | `/stories/generate` | `story:create` | `{level,topic,sourceLanguage,targetLanguage}`; konu trim sonrası 1–160 karakter, diller farklı. HTTP 201 `{id,user_id,level,topic,source_language,target_language,source_text,translated_text,structured_content}`. `structured_content`: title, 12–15 `{source,target}` cümle çifti, beş quiz sorusu ve `info:{summary,keyPoints[3]}`. Başarılı üretim +50 XP verir |
 | GET | `/stories` | `story:read:own` | Kullanıcının hikâyeleri |
 | GET/PATCH/DELETE | `/stories/:id` | public-read + owner kontrol / update-own / delete-own | Ayrıntı, topic güncelleme, silme |
 | PATCH | `/stories/:id/share` | `story:share` + owner kontrol | `{isShared:boolean}` |
 | GET | `/stories/:id/questions` | `story:read:public` + own/shared story access | `id,question,language,options[{id,label}]`; doğru seçenek yok |
-| POST | `/stories/:id/quiz-attempts` | `quiz:submit` + own/shared story access | Her soruya bir `{questionId,optionId}`; backend puan/XP döner |
+| POST | `/stories/:id/quiz-attempts` | `quiz:submit` + own/shared story access | Tam beş `{questionId,optionId}`; backend puanlar. HTTP 201 `{attemptId,score,total,percent,xpEarned}`; 5 soruda XP `floor(correct * 20 / 5)`, 0–20 |
 | GET | `/user/quiz-attempts` | `report:read:own` | Kullanıcının test geçmişi |
 | GET/PUT | `/stories/:id/progress` | `progress:manage:own` + own/shared story access | Okuma konumunu sakla/oku |
 | GET/POST/DELETE | `/user/bookmarks` | `bookmark:manage:own` | Yer imi listele/ekle/sil |
@@ -61,6 +61,8 @@ Gerçek servis kökü `/api`'dir (uygulamada `API_BASE_URL` ile ayarlanır). JSO
 - Kayıt varsayılanları `preferred_level=A1`, `native_language=Türkçe`, `xp=100`, `level=1`, `streak=0` olur. Hatalı alan, yinelenen username/email ve geçersiz giriş HTTP 400, kimlik doğrulama hatası HTTP 401, izin hatası HTTP 403 döndürür. Hata biçimi `{error}`'dır.
 - Profil adı/avatar güncellemesi `/user/profile`; profil resmi için ayrıca `/user/profile-picture` PATCH/DELETE rotaları vardır.
 - Quiz gönderiminde sunucu tüm soruların bir kez cevaplandığını ve seçeneğin ilgili soruya ait olduğunu denetler. Sonuçta `attemptId,score,total,percent,xpEarned` alanları bulunur.
+- Story provider sunucuda `STORY_PROVIDER=ollama|gemini` ile seçilir. Ollama: `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS`; Gemini: `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS`. AI anahtarı mobil istemciye gönderilmez. Sağlayıcı çıktısı doğrulanamazsa API 502; provider ayarı yoksa 503; zaman aşımında 504 ve `{error}` döner.
+- Hikâye üretimi ve quiz XP transaction içinde kalıcılaştırılır. Quiz 4/5 ise yüzde 80 ve 16 XP; 5/5 ise yüzde 100 ve 20 XP.
 - `/user/report` içindeki `storiesThisWeek` son yedi günde oluşturulan hikâye sayısıdır; okunan hikâye sayısı değildir.
 - `/words`, `/vocabulary` ve Word Mastery API rotaları mobil backend'den kaldırılmıştır; eski SQLite tabloları ve kayıtları ise yedekli veri koruması için kalır.
 - Sunucu entegrasyon testi `/api/auth/*`, rol engeli, ayar okuma/yazma ve kelimesiz rapor yanıtını doğrular.

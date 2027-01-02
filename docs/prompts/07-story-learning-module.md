@@ -54,7 +54,7 @@ Konu trim sonrası 1–160, diller farklı. Sorular ayrıntı, olay sırası, ne
 
 ## API ve veri iletişimi
 
-POST /api/stories/generate {"level":"A2","topic":"A lost cat","sourceLanguage":"English","targetLanguage":"Turkish"} → {"id":12,"source_text":"The cat ran.","translated_text":"Kedi koştu.","structured_content":{"title":"The cat","info":{"summary":"A cat ran.","keyPoints":["One","Two","Three"]}}}. GET /api/stories/12 → hikâye. GET /api/stories/12/questions → [{"id":31,"question":"Kedi ne yaptı?","options":[{"id":41,"label":"Koştu"}]}] örnek kısaltılmıştır. GET progress → last_position. PUT progress {"lastPosition":120,"completed":false}. POST quiz-attempts {"answers":[{"questionId":31,"optionId":41}]} → {"attemptId":9,"score":4,"total":5,"percent":80,"xpEarned":20}. POST /api/user/bookmarks {"storyId":12}.
+POST /api/stories/generate {"level":"A2","topic":"A lost cat","sourceLanguage":"English","targetLanguage":"Turkish"} → HTTP 201 `{id,user_id,level,topic,source_language,target_language,source_text,translated_text,structured_content}`; structured_content 12–15 sentence pairs, 5 quiz questions and info summary/keyPoints[3] içerir. Generation success +50 XP verir. GET /api/stories/12 → hikâye. GET /api/stories/12/questions → 5 soru, her birinde 4 `{id,label}` seçenek ve doğru cevap alanı yok. GET progress → `{last_position,completed}`. PUT progress `{lastPosition:120,completed:false}`. POST quiz-attempts beş ayrı `{questionId,optionId}` gerektirir → `{attemptId:9,score:4,total:5,percent:80,xpEarned:16}`. Quiz XP `floor(score*20/5)`, 0–20. POST /api/user/bookmarks `{storyId:12}`.
 
 ## Roller ve erişim
 
@@ -92,7 +92,7 @@ Form hazır → üretim bekliyor → okuyucu veya hata. Okuyucuda konum yükleni
 | Boş konu veya aynı dil | Üret | Alan uyarısı, POST yok. |
 | Kaydedilmiş konum | Okuyucuyu yeniden aç | Konum sınırlar içinde uygulanır. |
 | 4/5 yanıt | Testi tamamla | POST yok, eksik yanıt mesajı. |
-| 5/5 yanıt | Gönder | Sunucu sonucu gösterilir. |
+| 5/5 yanıt | Gönder | Sunucu sonucu gösterilir; 4 doğru cevap yüzde 80 ve 16 XP verir. |
 | Model hata veya zaman aşımı | Üret | Hata ve tekrar dene görünür; çift üretim başlatılmaz. |
 
 ### Uygulama ayrıntısı

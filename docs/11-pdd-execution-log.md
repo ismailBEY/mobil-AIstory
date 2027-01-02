@@ -374,3 +374,9 @@ Bağımsız üretimde profil, profil düzenleme ve kullanıcı ayarları ekranla
 - Dashboard için ayrı API isteği veya XP hesabı eklenmedi. learner/admin beş eylem; viewer/editor yalnız keşif ve lider tablosu eylemlerini görür. Boş ad/XP/seri/seviye varsayılanları uygulandı.
 - Reproduction doğrulaması: `flutter analyze` temiz; widget testleri 6/6 geçti. Testler learner görünümünü, viewer kart filtresini ve etkinlik kartı yönlendirme/geri dönüşünü kapsıyor. Backend değişmedi; APK bu adımda yeniden derlenmedi.
 - Farklı cihaz boyutlarında görsel ölçüm ve admin/editor emülatör oturumları doğrulanmadı.
+
+## Görev 07 — Hikâye öğrenme akışı
+
+- Bağımsız üretimde hikâye üretme formu, çift dilli okuyucu, öğrenme bilgisi, yer imi, kalıcı okuma konumu, beş soruluk quiz ve sonuç ekranı tamamlandı. Backend üretim, soru seçenekleri, ilerleme, bookmark ve quiz-attempt uçlarını ekledi; cevap anahtarı soru GET yanıtından çıkarıldı.
+- Ollama/Gemini seçimi backend ortam değişkenlerine taşındı. Model çıktısı 12–15 cümle çifti, beş soru/dört seçenek ve üç öğrenme maddesi yönünden doğrulanıyor. Üretim +50 XP; quiz XP `floor(correct * 20 / 5)` (4/5 için 16, 5/5 için 20) olarak transaction içinde veriliyor.
+- `npm test` 4/4, `flutter analyze` temiz ve `flutter test` 7/7 geçti. Testler deterministik provider kullanır; canlı model çağrısı, model anlam/çeviri kalitesi, Render ve Postgres bu görevde test edilmedi.

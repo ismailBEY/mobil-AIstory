@@ -60,3 +60,7 @@ Görev 04 promptları güncellendi ve üç legacy tablo şema farkı reproductio
 ## Görev 06 — dashboard karşılaştırması
 
 İlk bağımsız proje ana sayfası yer tutucuydu. Dashboard, kaynak uygulamadaki oturum özeti ve kart sırasını kullanarak tamamlandı; rol görünürlüğü ve hızlı yol navigasyonu eklendi. PDD'deki yöntem sözleşmesi kaynak widget yapısına göre `_ActionCard` olarak hizalandı. Dashboard ayrı API çağrısı yapmıyor. Widget testleri learner ve viewer durumlarını ve etkinlik rotası dönüşünü doğruladı. Görsel fark ölçümü ve admin/editor cihaz akışları açık kaldı.
+
+## Görev 07 — hikâye öğrenme karşılaştırması
+
+İlk bağımsız üretimde hikâye akışı bulunmuyordu. Flutter'a üretim formu/bekleme, 12–15 çift dilli cümleli okuyucu, özet ve üç öğrenme maddesi, bookmark, ilerleme ve beş soruluk quiz/sonuç akışları eklendi. Backend provider adapter'ı Ollama/Gemini arasında seçilebilir; testte dış servise bağımlı olmayan fake provider kullanılıyor. Hikâye +50 XP, quiz 0–20 XP (`floor(correct*20/5)`) kazandırıyor. Yanıt anahtarı istemciye verilmez. Doğrulama: Flutter analyze temiz, Flutter testleri 7/7, backend testleri 4/4. Canlı model servisi, üretim veritabanı/Postgres ve gerçek cihazda uzun model yanıtları doğrulanmadı; anlamsal kalitenin elle örneklenmesi sonraki iş olarak kalır.
