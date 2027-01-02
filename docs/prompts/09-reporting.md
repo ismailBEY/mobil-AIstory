@@ -6,6 +6,8 @@ Haftalık öğrenme özeti ve son testleri göster. Sayımı sunucu yapar.
 
 ## Referanslar ve bağlam
 
+Kesinlik, normatif kaynak önceliği ve doğrulama dili için docs/12-prompt-standard.md kurallarını uygula.
+
 Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözleşmeleri](../17-screen-contracts.md), [durum sözleşmeleri](../18-state-contracts.md) ve [üretim sırası](../19-production-sequence.md) belgelerini kullan. Göreve ait rota, veri ve durum ayrıntılarını bu belgedeki kapsamla sınırla.
 
 Önce [gereksinim belgesi](../modules/reporting.md), [kod standardı](../15-coding-standards.md), [UI/UX](../10-ui-ux-guidelines.md), [API](../06-api-contracts.md), [rota envanteri](../04-screen-inventory.md) ve [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) oku.
@@ -68,7 +70,7 @@ Yalnız learner/admin kendi rapor ve quiz geçmişini görür. Viewer/editor iç
 
 ### Uygulama ayrıntısı
 
-prettyDate UTC zamanını cihazın yerel saat dilimine dönüştürür. Örnek 2026-12-31T10:00:00Z için yerel takvim gününü dd.MM.yyyy biçiminde göster. Rapor ve geçmiş Future.wait ile yüklenebilir. Başarısızlıkta önceki veri varsa hata bildirimiyle koru.
+prettyDate UTC zamanını cihazın yerel saat dilimine dönüştürür. Örnek 2026-12-31T10:00:00Z için yerel takvim gününü dd.MM.yyyy biçiminde göster. Rapor ve quiz geçmişi GET isteklerini aynı yükleme turunda paralel başlat; `Future.wait` ile ikisi tamamlanınca tek `ReportData` üret. İsteklerden biri başarısızsa önceki `ReportData` varsa koru, hata bildirimi göster ve Tekrar dene ile iki GET isteğini yeniden başlat.
 
 ### Rapor durum sözleşmesi
 ReportSummary alanları storiesThisWeek:int, quizzesThisWeek:int, xp:int, streak:int, level:int. QuizAttempt alanları topic:String?, score:int, totalQuestions:int, completedAt:DateTime?. loadReport() → Future<ReportData> iki GET sonucunu birleştirir.

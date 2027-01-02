@@ -6,6 +6,8 @@ Birim, widget, API ve Android kabul testlerini ayrı düzenle. Gerçek kullanıc
 
 ## Referanslar ve bağlam
 
+Kesinlik, normatif kaynak önceliği ve doğrulama dili için docs/12-prompt-standard.md kurallarını uygula.
+
 Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözleşmeleri](../17-screen-contracts.md), [durum sözleşmeleri](../18-state-contracts.md) ve [üretim sırası](../19-production-sequence.md) belgelerini kullan. Göreve ait rota, veri ve durum ayrıntılarını bu belgedeki kapsamla sınırla.
 
 Önce [gereksinim belgesi](../08-test-plan.md), [kod standardı](../15-coding-standards.md), [UI/UX](../10-ui-ux-guidelines.md), [API](../06-api-contracts.md), [rota envanteri](../04-screen-inventory.md) ve [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) oku.
@@ -116,7 +118,7 @@ Aşağıdaki her satır ayrı test senaryosu olur. İstek sayıları belirtilen 
 |---|---|---|---|
 | /login | Boş formu gönder; sonra geçerli biçimde alanları doldurup geçersiz kimlik bilgisiyle gönder | Boşta alan uyarısı/0 istek; hatada hata mesajı ve kullanıcı adı kalır, login ekranı açık kalır | İlk 0, hatalı giriş 1 |
 | /register | Geçerli alanları doldur; başarısız kayıt yanıtı al, sonra başarılı kayıt yanıtı al | Hata halinde alanlar korunur ve hata görünür; başarıda login ekranına geç | Her gönderimde 1 kayıt |
-| /dashboard | İstatistik hatasıyla aç | Kısa yollar kullanılabilir | Açılış isteği 1 |
+| /dashboard | Auth snapshot istatistik alanları eksikken aç | Dashboard varsayılanları (XP=0, streak=0, level=A1) ile açılır; ayrı istatistik isteği yapılmaz | Ek GET yok |
 | /stories/generate | Boş konu veya aynı dil ile gönder; geçersiz girdi için generation endpoint çağrısını say | Alan uyarısı, bekleme açılmaz | 0 |
 | /stories/generating | Geçerli taslakla aç, hata al, tekrar dene | Hata ve tekrar düğmesi, başarıda okuyucu | İlk 1, tekrar 1 |
 | /stories/:id/read | Konum 120, sınır 80 ile aç | İki dil ve bilgi kartı, konum 80 | Hikâye ve konum GET toplam 2 |

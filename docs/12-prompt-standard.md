@@ -20,6 +20,11 @@ Her görev, bağımsız uygulanabilir bir teknik sözleşme olmalıdır. Ortak k
 14. İzlenebilirlik kaydı: gereksinim, görev, dosya ve gerçek test sonucu.
 
 ## Yazım kuralları
+- Her gereksinim tek bir gözlenebilir uygulama davranışı ve kabul sonucu belirtir. Sayı, alan adı, rota, rol, izin, varsayılan ve başarı/hata kodu açık yazılır.
+- `gerekirse`, `uygun şekilde`, `benzeri`, `tercihen`, `yaklaşık` gibi seçimi uygulayıcıya bırakan ifadeleri kullanma. Ortam bağımlı davranışta koşulu ve her koşuldaki sonucu ayrı belirt.
+- Bir davranış bu görevde uygulanmayacaksa açıkça kapsam dışı de. Gerçekten koşullu davranışta koşulu (ör. `API_BASE_URL` yoksa) ve görünen sonucu tanımla; koşul gerçekleştiğinde hangi seçeneğin seçileceğini modele bırakma.
+- Referanslar arasında çelişki varsa sessizce seçim yapma: alan/ilişki için `03-database-design.md`, endpoint/JSON için `06-api-contracts.md` ve `16-api-examples.md`, ekran için `04-screen-inventory.md` ve `17-screen-contracts.md`, durum için `18-state-contracts.md`, görev sırası için `19-production-sequence.md` normatiftir. Çelişen görev/modül metnini uygulamadan önce aynı değişiklikte düzelt ve izlenebilirlikte kaydet.
+- Tamamlandı, doğrulandı, geçti ifadelerini yalnızca komut veya gözlem kaydı varsa kullan. Planlanan, otomatik testte geçen, canlı serviste geçen ve cihazda gözlenen sonuçları ayrı etiketle.
 - Önerilen yöntem imzaları Dart türlerini ve asenkron dönüşü, Node yöntemleri parametre ve dönüş biçimini belirtir. Sözleşme örnekleri uygulama kodu yerine geçmez.
 - Widget ağacında sıralamayı ve ölçüleri belirt. dp yerleşim, sp yazı boyutudur. Ekran dışına taşma ve klavye durumunu tanımla.
 - API örneklerinde gerçek alan adlarını koru. Örnek kimlikler temsilidir. Liste, nesne ve eksik alan durumlarını ayır.

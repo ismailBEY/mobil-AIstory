@@ -8,6 +8,8 @@
 
 [Modül, ortak standartlar, API, rota ve veri belgeleri. Ön koşul görevleri.]
 
+Yazım kesinliği ve çelişki çözümünde `docs/12-prompt-standard.md` bağlayıcıdır. Koşullu davranışın her koşuldaki sonucu yazılır; belirsiz seçim eklenmez. Kanıtlanmayan doğrulama tamamlandı diye raporlanmaz.
+
 ## Veri modelleri ve ilişkiler
 
 [Alan, tür, nullable, varsayılan, ilişki ve örnek.]

@@ -6,7 +6,7 @@ Kaynak olarak yalnızca docs/ altındaki ortak belgeleri, modülleri ve görev p
 
 ## Öncelik ve çelişki
 
-Görevdeki açık kabul koşulları ilgili modülün ayrıntılarını tamamlar. Yeni görevlerde docs/12-prompt-standard.md ve docs/15-coding-standards.md uygulanır. Alan ve rota adlarında docs/06-api-contracts.md ve docs/04-screen-inventory.md esas alınır. Bir çelişki sonucu değiştiriyorsa sessizce seçim yapma, çelişkiyi ve seçimi kaydet. Yeni özellik ekleme. Aynı davranış için eski tekrarlı açıklamalar varsa bu sözleşme ve görevdeki son kabul koşullarını uygula.
+Yeni görevlerde `docs/12-prompt-standard.md` içindeki normatif öncelik sırası uygulanır: veri/ilişkiler için `03-database-design.md`; API ve JSON için `06-api-contracts.md` ile `16-api-examples.md`; rota ve ekran için `04-screen-inventory.md` ile `17-screen-contracts.md`; state için `18-state-contracts.md`; görev sırası için `19-production-sequence.md`. `15-coding-standards.md` tüm kod kararları için bağlayıcıdır. Görev promptu ve modül belgesi bu sözleşmeleri ayrıntılandırır, değiştiremez. Çelişki varsa kod üretimini durdur; iki belgeyi ve izlenebilirlik kaydını aynı değişiklikte düzelt, sonra devam et. Daha yeni veya daha ayrıntılı yazılmış olması tek başına bir çelişkiyi çözme gerekçesi değildir. Yeni özellik ekleme.
 
 ## Ekran karşılaştırması
 

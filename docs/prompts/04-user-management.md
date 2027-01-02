@@ -6,6 +6,8 @@ Profil ve öğrenme tercihlerini göster ve düzenle. Rol ataması 05 kapsamınd
 
 ## Referanslar ve bağlam
 
+Kesinlik, normatif kaynak önceliği ve doğrulama dili için docs/12-prompt-standard.md kurallarını uygula.
+
 Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözleşmeleri](../17-screen-contracts.md), [durum sözleşmeleri](../18-state-contracts.md) ve [üretim sırası](../19-production-sequence.md) belgelerini kullan. Göreve ait rota, veri ve durum ayrıntılarını bu belgedeki kapsamla sınırla.
 
 Önce [gereksinim belgesi](../modules/user-management.md), [kod standardı](../15-coding-standards.md), [UI/UX](../10-ui-ux-guidelines.md), [API](../06-api-contracts.md), [rota envanteri](../04-screen-inventory.md) ve [bağımsız üretim sözleşmesini](../13-independent-reproduction.md) oku.
@@ -14,7 +16,7 @@ Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözle
 
 ## Veri modelleri ve ilişkiler
 
-User: id, username, email, roles, xp, level, streak, preferred_level, native_language, avatar ve created_at alanları taşır. Settings: user_id, preferred_level, native_language, theme ve notifications_enabled taşır. GET yanıtları snake_case, PATCH gövdeleri camelCase'tir; `notifications_enabled` SQLite'ta 0/1, Postgres'te bool olabilir.
+User: id, username, email, roles, xp, level, streak, preferred_level, native_language, avatar ve created_at alanları taşır. Settings: user_id, preferred_level, native_language, theme ve notifications_enabled taşır. GET yanıtları snake_case, PATCH gövdeleri camelCase'tir. `notifications_enabled` SQLite GET yanıtında 0/1, PostgreSQL GET yanıtında boolean olur; Dart modeli ikisini bool'a normalize eder. PATCH gövdesi her iki sürücüde de JSON boolean gönderir.
 
 ## Ekranlar ve kullanıcı akışları
 
