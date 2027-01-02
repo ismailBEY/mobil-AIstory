@@ -394,3 +394,7 @@ Profil adının başarılı güncellenip tek PATCH göndermesi ve profil rotası
 ## 10. adım — yönetici kullanıcı listesi — 2027-01-02
 
 Yönetici kullanıcı araması için arama terimi/page query ve ikinci GET sayısı; boş sonuç; yükleme hatası ve tekrar GET doğrulandı. Test düzeneğinde ProviderScope anahtarı benzersiz yapıldı; bir testte önceki adapter'ın yeniden kullanılması böylece engellendi. `flutter analyze --no-pub` temiz ve tüm Flutter testleri 42/42 geçti. Gerçek yönetici API hesabı kullanılmadı.
+
+## Prompt 10 test standardı — 2027-01-02
+
+`docs/prompts/10-testing.md` içine 21 rota için senaryo-durum eşleştirme kaydı, her testte bağımsız API/ProviderScope fixture'ı, başarı/hata/retry istek sayısı ve form korunumu kontrolleri eklendi. Raporun kapsam dışı kalanları ve canlı/cihaz doğrulamasını ayrı göstermesi netleştirildi. Bu prompt düzenlemesi yeni test sonucu değildir; mevcut 42/42 test sayısını değiştirmez.

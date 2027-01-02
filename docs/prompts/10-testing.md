@@ -137,3 +137,11 @@ Aşağıdaki her satır ayrı test senaryosu olur. İstek sayıları belirtilen 
 | /admin/users/:id/roles | Rol seç ve kaydet | Listeye dön, hata halinde seçim korunsun | 1 PUT |
 
 Doğrudan açılan kimlikli rotalarda geçersiz kimlik için istek yapılmaz. Geri dönüşte liste kaydırması ve filtre korunur. Yükleme sırasında ikinci gönderimin oluşmadığını doğrula. Görsel testte aynı tema, yazı ölçeği, çözünürlük ve veri kullan. Her test için çalıştırıldı, geçti, başarısız veya çalıştırılmadı sonucunu kaydet. Widget testi canlı API veya cihaz testi yerine geçmez.
+
+### Uygulama ve raporlama kapanış kontrolü
+
+21 satırın her biri için test dosyası, test adı, fixture, istek sayısı ve sonuçtan oluşan bir eşleştirme kaydı oluştur. Bir senaryo birden fazla durumu kapsıyorsa her durumu (success, empty, error, retry) ayrı sonuç olarak kaydet; bir testin geçmesi tüm ekran durumlarının geçtiği anlamına gelmez. Henüz yazılmayan testleri `çalıştırılmadı` olarak işaretle ve envanterde bırak.
+
+Her testte yeni API adapter'ı ve bağımsız kullanıcı/rol fixture'ı kullan; ProviderScope veya eşdeğer durum konteynerini testler arasında paylaşma. Başarılı eylemde istek gövdesini ve tekrar yükleme isteğini doğrula. Başarısız eylemde girilen metin/seçim korunmasını, hata mesajını ve istenmeyen ikinci çağrı oluşmadığını doğrula. Retry eyleminden sonra çağrı sayısının tam olarak bir arttığını kontrol et.
+
+Kabul testi bir ürün hatası bulursa önce beklenen davranışın ilgili ekran/API sözleşmesinde yazılı olduğunu doğrula; düzeltmeyi ve regresyon testini aynı görev kapsamında yap. Sonuç raporunda değişen üretim ve test dosyalarını, analyze/test komutları ile sayısal sonucu, kapsanmayan rota/durumları, canlı API ve cihaz kontrollerini ayrı belirt. `docs/07-pdd-traceability.md`, `docs/08-test-plan.md`, `docs/11-pdd-execution-log.md` ve gerekiyorsa `docs/14-reproduction-findings.md` sonuçlarla güncellenir. Sadece belgeye yazmak otomatik testin veya canlı kabul kontrolünün yerine geçmez.

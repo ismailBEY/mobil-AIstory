@@ -420,3 +420,7 @@ Profil düzenleme başarı testi bir PATCH isteğini, auth session yenilemesini 
 ## Görev 10 — yönetici kullanıcı arama kabulü
 
 Kullanıcı listesi arama formunun yeni GET isteğinde `search` ve `page=1` göndermesi, boş sonuç metni ve API hatası sonrası tekrar deneme test edildi. Test sağlayıcı kapsamı testler arasında izole edildi. Analyze temiz; Flutter testleri 42/42. Canlı yönetici oturumu, rol değiştirme başarı akışı ve tüm 21 rota matrisinin kalan satırları açık.
+
+## Görev 10 — test promptu kapanış standardı
+
+`prompts/10-testing.md` kabul matrisi için test adı/fixture/istek/sonuç eşleme tablosu zorunlu hale getirildi. Test state'i ve adapter'ı senaryolar arasında paylaşılmıyor; hata sonrası taslak/seçim, çağrı adedi ve retry kontrol ediliyor. Açık kalan senaryo ve canlı/cihaz kanıtı ayrı raporlanıyor. Bu doküman işi testleri çalıştırmış sayılmaz; güncel Flutter paketi 42/42 ve analyze temiz olarak ayrı kaydedilmiştir.
