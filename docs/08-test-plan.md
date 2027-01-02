@@ -382,3 +382,7 @@ Doğrulama: `flutter analyze --no-pub` temiz; `flutter test --no-pub` 31/31 geç
 ## 10. adım — profil, ayarlar ve okuyucu kabulü — 2027-01-02
 
 Widget testlerine profil verisinin API'den yüklenmesi, ayar seviyesinin PATCH edilip GET ile yeniden yüklenmesi ve okuyucunun kayıtlı konumu mevcut kaydırma aralığına sıkıştırması eklendi. Sahte API gerçek kullanıcı/Render verisini kullanmaz. Tam doğrulama: `flutter analyze --no-pub` temiz; `flutter test --no-pub` 34/34 geçti. Bu sonuç, profil düzenleme ekranı ve tüm 21 rota için tam durum matrisi kapsamını kanıtlamaz.
+
+## 10. adım — profil/ayar hata durumları — 2027-01-02
+
+Profil düzenlemede kısa kullanıcı adı için doğrulama ve PATCH yapılmaması; ayar GET hatasında tekrar deneme; ayar PATCH hatasında seçilen değerin korunması; okuma konumu GET hatasında hikâyenin yine kullanılabilir kalması test edildi. Tam doğrulama: `flutter analyze --no-pub` temiz; `flutter test --no-pub` 38/38 geçti. Hata yanıtları sahte API'den döndürüldü; Render ve Android cihazı kullanılmadı.

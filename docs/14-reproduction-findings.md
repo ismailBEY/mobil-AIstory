@@ -85,3 +85,7 @@ Açık kalan kabul boşlukları: profil/düzenleme/ayarlar için istek sayısı 
 ## Görev 10 — profil ve okuyucu kabul senaryoları (2027-01-02)
 
 `test/acceptance_gaps_test.dart` artık profil API verisini, ayar tercihini kaydedip yeniden okumayı ve aşırı büyük kayıtlı okuyucu konumunun içerik kaydırma sınırına sıkıştırılmasını doğruluyor. Toplam Flutter widget/birim testleri 34/34 geçti, analiz temiz. Açık: profil adı düzenleme, ayar hata/yeniden deneme, okuyucunun ilerleme GET hata hali, responsive görsel kabul ve 21 rota matrisi.
+
+## Görev 10 — profil/ayar hata davranışları (2027-01-02)
+
+Dört kabul senaryosu eklendi: profil adı sınır dışı girişte PATCH yapılmaması; ayar yükleme tekrar denemesi; başarısız ayar kaydında form değerinin kalması; okuma ilerlemesi servisi hata verse de okuyucunun kullanılabilir olması. Analyze temiz, Flutter paketi 38/38 geçti. Tam 21 rota testi ve cihaz/gerçek API kontrolü hâlâ açık.

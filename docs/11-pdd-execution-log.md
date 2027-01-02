@@ -408,3 +408,7 @@ PDD 21 rota matrisi mevcut Flutter testleriyle tekrar karşılaştırıldı. Ba�
 ## Görev 10 — profil, ayarlar ve okuyucu kapsamı
 
 Profil ekranının kimlik/öğrenme verisi GET testi, ayar seviyesinin PATCH + GET sonrası kalıcılık testi ve okuyucu konumunun mevcut kaydırılabilir içeriğin sonuna clamp edilmesi testi eklendi. `flutter analyze --no-pub` temiz; tam Flutter paketi 34/34 geçti. Sahte API kullanıldı. Profil düzenleme, ayar yükleme/kaydetme hata senaryoları, küçük ekran/görsel testler ve tam 21 rota matrisi açık kaldı.
+
+## Görev 10 — profil ve ayar hata senaryoları
+
+Profil düzenleme formunda kısa ad girişinin API çağrısı olmadan reddi; ayar yükleme hatası sonrası tekrar deneme; ayar kaydetme hatasında seçimin korunması; ilerleme okuma hatasında okuyucunun açık kalması eklendi. `flutter analyze --no-pub` temiz; Flutter testleri 38/38 geçti. Sahte API kullanıldı. Profil adı için başarılı kaydetme/navigasyon, tam rota matrisi, responsive görsel ölçüm ve canlı servis kontrolleri açık kaldı.
