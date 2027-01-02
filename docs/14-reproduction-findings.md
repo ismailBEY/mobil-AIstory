@@ -64,3 +64,6 @@ Görev 04 promptları güncellendi ve üç legacy tablo şema farkı reproductio
 ## Görev 07 — hikâye öğrenme karşılaştırması
 
 İlk bağımsız üretimde hikâye akışı bulunmuyordu. Flutter'a üretim formu/bekleme, 12–15 çift dilli cümleli okuyucu, özet ve üç öğrenme maddesi, bookmark, ilerleme ve beş soruluk quiz/sonuç akışları eklendi. Backend provider adapter'ı Ollama/Gemini arasında seçilebilir; testte dış servise bağımlı olmayan fake provider kullanılıyor. Hikâye +50 XP, quiz 0–20 XP (`floor(correct*20/5)`) kazandırıyor. Yanıt anahtarı istemciye verilmez. Doğrulama: Flutter analyze temiz, Flutter testleri 7/7, backend testleri 4/4. Canlı model servisi, üretim veritabanı/Postgres ve gerçek cihazda uzun model yanıtları doğrulanmadı; anlamsal kalitenin elle örneklenmesi sonraki iş olarak kalır.
+## Görev 08 — bildirimler karşılaştırması
+
+Bağımsız üretimde `/notifications` ilk başta yer tutucuydu. Bildirim listesi, type fallback mesajları, tarih, çek-yenile ve PATCH sonrası yeniden yükleme eklendi. Backend story/quiz başarı olaylarını kullanıcı tercihi açıkken yazar; kapalı tercih sessizce atlar, notification insert hatası öğrenme sonucunu bozmadan loglanır. Flutter analyze temiz, Flutter testleri 9/9, backend testleri 4/4 ve Android debug build başarılı. Dış servis emülatör akışı, Postgres ve push bildirimleri bu görevde doğrulanmadı.

@@ -39,7 +39,8 @@ Gerçek servis kökü `/api`'dir (uygulamada `API_BASE_URL` ile ayarlanır). JSO
 | GET/POST | `/stories/:id/comments` | read/create + story access | Yorum listesi/oluşturma |
 | PATCH | `/comments/:id/moderation` | `comment:moderate` | `{status:"hidden"|"visible"}` |
 | GET | `/leaderboard` | `leaderboard:read` | XP sıralaması |
-| GET/PATCH | `/user/notifications[/:id/read]` | `notification:read:own` | Kullanıcıya ait en çok 100 bildirim / okundu işaretleme |
+| GET | `/user/notifications` | `notification:read:own` | Oturum kullanıcısının en çok 100 bildirimi; `{id,type,payload_json,read_at,created_at}` dizisi, yeni kayıt önce |
+| PATCH | `/user/notifications/:id/read` | `notification:read:own` | Gövdesiz istek; HTTP 200 `{id,read:true}`; geçersiz id 400, başka kullanıcıya ait veya bulunmayan bildirim 404 |
 | GET | `/user/report` | `report:read:own` | Haftalık hikâye/test, XP ve seri özeti |
 | GET | `/health` | Public | Servis sağlık kontrolü |
 
@@ -63,6 +64,7 @@ Gerçek servis kökü `/api`'dir (uygulamada `API_BASE_URL` ile ayarlanır). JSO
 - Quiz gönderiminde sunucu tüm soruların bir kez cevaplandığını ve seçeneğin ilgili soruya ait olduğunu denetler. Sonuçta `attemptId,score,total,percent,xpEarned` alanları bulunur.
 - Story provider sunucuda `STORY_PROVIDER=ollama|gemini` ile seçilir. Ollama: `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS`; Gemini: `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS`. AI anahtarı mobil istemciye gönderilmez. Sağlayıcı çıktısı doğrulanamazsa API 502; provider ayarı yoksa 503; zaman aşımında 504 ve `{error}` döner.
 - Hikâye üretimi ve quiz XP transaction içinde kalıcılaştırılır. Quiz 4/5 ise yüzde 80 ve 16 XP; 5/5 ise yüzde 100 ve 20 XP.
+- Başarılı story insert ve quiz attempt sonrasında `story_generated` / `quiz_completed` bildirimi oluşturulur; payload `message` ve `storyId` / `attemptId` taşır. `notifications_enabled=false` ise bildirim atlanır. Bildirim yazımı ana öğrenme işlemini başarısız kılmaz; hata sunucu loguna yazılır.
 - `/user/report` içindeki `storiesThisWeek` son yedi günde oluşturulan hikâye sayısıdır; okunan hikâye sayısı değildir.
 - `/words`, `/vocabulary` ve Word Mastery API rotaları mobil backend'den kaldırılmıştır; eski SQLite tabloları ve kayıtları ise yedekli veri koruması için kalır.
 - Sunucu entegrasyon testi `/api/auth/*`, rol engeli, ayar okuma/yazma ve kelimesiz rapor yanıtını doğrular.

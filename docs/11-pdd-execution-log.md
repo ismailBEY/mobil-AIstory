@@ -380,3 +380,8 @@ Bağımsız üretimde profil, profil düzenleme ve kullanıcı ayarları ekranla
 - Bağımsız üretimde hikâye üretme formu, çift dilli okuyucu, öğrenme bilgisi, yer imi, kalıcı okuma konumu, beş soruluk quiz ve sonuç ekranı tamamlandı. Backend üretim, soru seçenekleri, ilerleme, bookmark ve quiz-attempt uçlarını ekledi; cevap anahtarı soru GET yanıtından çıkarıldı.
 - Ollama/Gemini seçimi backend ortam değişkenlerine taşındı. Model çıktısı 12–15 cümle çifti, beş soru/dört seçenek ve üç öğrenme maddesi yönünden doğrulanıyor. Üretim +50 XP; quiz XP `floor(correct * 20 / 5)` (4/5 için 16, 5/5 için 20) olarak transaction içinde veriliyor.
 - `npm test` 4/4, `flutter analyze` temiz ve `flutter test` 7/7 geçti. Testler deterministik provider kullanır; canlı model çağrısı, model anlam/çeviri kalitesi, Render ve Postgres bu görevde test edilmedi.
+## Görev 08 — uygulama içi bildirimler
+
+- Bağımsız üretimde bildirim yer tutucusu, kişiye ait en çok 100 satırı listeleyen ekranla değiştirildi. payload_json nesne/JSON metni olarak ayrıştırılır; bozuk veya boş içerik tür bazlı mesaja düşer. Okundu eylemi PATCH sonrası GET ile doğrulanır; satır hatada okunmamış kalır.
+- Başarılı hikâye ve quiz işlemlerinde ayar açıksa `story_generated` / `quiz_completed` olayı yazılır. Tercih kapalıysa bildirim oluşturulmaz. Bildirim yazma hatası ana öğrenme işlemini geri almaz ve loglanır. Push bildirimi kapsam dışıdır.
+- Doğrulama: `flutter analyze` temiz; Flutter 9/9; backend `node --check` ve `npm test` 4/4; Android debug APK derlendi. Fake API kullanılmıştır; Render/Postgres ve gerçek emülatörde oturumlu bildirim akışı henüz doğrulanmadı.
