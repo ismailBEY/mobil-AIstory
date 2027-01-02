@@ -385,3 +385,8 @@ Bağımsız üretimde profil, profil düzenleme ve kullanıcı ayarları ekranla
 - Bağımsız üretimde bildirim yer tutucusu, kişiye ait en çok 100 satırı listeleyen ekranla değiştirildi. payload_json nesne/JSON metni olarak ayrıştırılır; bozuk veya boş içerik tür bazlı mesaja düşer. Okundu eylemi PATCH sonrası GET ile doğrulanır; satır hatada okunmamış kalır.
 - Başarılı hikâye ve quiz işlemlerinde ayar açıksa `story_generated` / `quiz_completed` olayı yazılır. Tercih kapalıysa bildirim oluşturulmaz. Bildirim yazma hatası ana öğrenme işlemini geri almaz ve loglanır. Push bildirimi kapsam dışıdır.
 - Doğrulama: `flutter analyze` temiz; Flutter 9/9; backend `node --check` ve `npm test` 4/4; Android debug APK derlendi. Fake API kullanılmıştır; Render/Postgres ve gerçek emülatörde oturumlu bildirim akışı henüz doğrulanmadı.
+## Görev 09 — öğrenme raporu
+
+- Bağımsız üretimde `/activity` yer tutucusunu sunucu raporu ve son testlerle değiştirdim. Özet sırası: son 7 günde oluşturulan hikâyeler, tamamlanan quizler, XP, seri. Son en çok 10 deneme konu/tarih/puanla gösterilir; boş geçmişte metrikler görünür kalır.
+- Backend sayımı oturum kullanıcısı üzerinden `stories.created_at` ve `quiz_attempts.completed_at` ile yapar; okuma konumu hikâye sayısını etkilemez. Rapor ve quiz geçmişi `report:read:own` izniyle korunur.
+- Doğrulama: Flutter analyze temiz; görev rapor testleri 4/4, tüm Flutter testleri 13/13, backend `node --check` ve `npm test` 4/4 geçti. Android debug APK derlendi. Test API yanıtları sahtedir; canlı Postgres/Render ve oturumlu emülatör testi yapılmadı.

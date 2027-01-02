@@ -67,3 +67,6 @@ Görev 04 promptları güncellendi ve üç legacy tablo şema farkı reproductio
 ## Görev 08 — bildirimler karşılaştırması
 
 Bağımsız üretimde `/notifications` ilk başta yer tutucuydu. Bildirim listesi, type fallback mesajları, tarih, çek-yenile ve PATCH sonrası yeniden yükleme eklendi. Backend story/quiz başarı olaylarını kullanıcı tercihi açıkken yazar; kapalı tercih sessizce atlar, notification insert hatası öğrenme sonucunu bozmadan loglanır. Flutter analyze temiz, Flutter testleri 9/9, backend testleri 4/4 ve Android debug build başarılı. Dış servis emülatör akışı, Postgres ve push bildirimleri bu görevde doğrulanmadı.
+## Görev 09 — raporlama karşılaştırması
+
+Bağımsız üretimde etkinlik rotası yer tutucuydu. Rapor ve test geçmişi için iki istek birlikte yükleniyor; rapor özet metrikleri son 7 günlük kişisel hikâye üretimi ve quiz tamamlanması, XP/seri/seviye sunucu yanıtından alınır. En yeni 10 test konusu/tarihi/puanı gösterilir. Okuma ilerlemesi üretim sayısını değiştirmez. Boş geçmiş ve iki isteğin birinde hata senaryoları widget testinde; backend haftalık sayaç ve geçmişi API testinde doğrulandı. Flutter analyze temiz, backend testleri geçti. Canlı Postgres/Render ve oturumlu emülatör akışı ayrıca doğrulanmadı.
