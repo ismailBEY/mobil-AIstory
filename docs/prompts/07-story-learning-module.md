@@ -50,7 +50,7 @@ Tekrar dene yeni quiz açar. Sonuç doğrudan açılır ve sonuç yoksa güvenli
 
 ## İş kuralları
 
-Konu trim sonrası 1–160, diller farklı. Sorular ayrıntı, olay sırası, neden, çıkarım ve ana fikri kapsar. GET progress sonrası yerleşim bitince konumu mevcut kaydırma sınırına kırp. Quiz açılmadan completed=true kaydı başarılı olmalı. Eski kayıtta info yoksa kartı gizle. Yer imi başarısında geri bildirim göster.
+Konu trim sonrası 1–160, diller farklı olmalı. Boş konuda Bir konu gir.; aynı dil seçilince Hikâye ve çeviri dili farklı olmalı. mesajlarını Türkçe göster ve API POST'u başlatma. Sorular ayrıntı, olay sırası, neden, çıkarım ve ana fikri kapsar. GET progress sonrası yerleşim bitince konumu mevcut kaydırma sınırına kırp. Quiz açılmadan completed=true kaydı başarılı olmalı. Eski kayıtta info yoksa kartı gizle. Yer imi başarısında geri bildirim göster.
 
 ## API ve veri iletişimi
 
@@ -89,7 +89,8 @@ Form hazır → üretim bekliyor → okuyucu veya hata. Okuyucuda konum yükleni
 | Başlangıç | Eylem | Beklenen sonuç |
 |---|---|---|
 | A2 ve farklı diller | Üret | Tek istek, başarıda okuyucu. |
-| Boş konu veya aynı dil | Üret | Alan uyarısı, POST yok. |
+| Konu boş veya aynı diller | Üret | Türkçe doğrulama mesajı; üretim POST'u yok. |
+| Konu boş veya aynı diller | Üret | İlgili Türkçe doğrulama mesajı; üretim POST'u yok. |
 | Kaydedilmiş konum | Okuyucuyu yeniden aç | Konum sınırlar içinde uygulanır. |
 | 4/5 yanıt | Testi tamamla | POST yok, eksik yanıt mesajı. |
 | 5/5 yanıt | Gönder | Sunucu sonucu gösterilir; 4 doğru cevap yüzde 80 ve 16 XP verir. |

@@ -430,3 +430,7 @@ Kullanıcı tarafından Android emülatöründe gözle doğrulandı: mevcut otur
 ## Android emülatör — yorum, bildirim ve ayar kalıcılığı — 2027-01-02
 
 Kullanıcı emülatörde topluluk hikâyesine `Uygulama testi` yorumunu gönderdi; yorum listede göründü. Okunmamış bildirimde `Okundu` eylemi sonrası düğmenin kaybolduğu doğrulandı. Öğrenme seviyesi A1'den B1'e alınıp kaydedildi; Ayarlar ekranı yeniden açıldığında B1 korundu; kullanıcı başlangıç değerini A1 olarak geri kaydedip bildirdi. Bu, tek test hesabında bu üç akışı doğrular; diğer kullanıcı/rol permütasyonları ve tam ekran matrisi değildir.
+
+## 10. adım — üretim formu dil doğrulaması — 2027-01-02
+
+Emülatörde aynı kaynak/hedef dil gönderildiğinde backend'den İngilizce hata metni geldi. Formda yerel Türkçe doğrulama eksikti. `StoryGeneratorScreen` aynı dil seçimini POST öncesinde reddedecek şekilde düzeltildi; `Hikâye ve çeviri dili farklı olmalı.` mesajı gösterilir. Boş konu ve aynı dil senaryoları fake API ile doğrulanır; `learning_views_test.dart` 39/39 geçti ve `flutter analyze --no-pub` temiz. Güncel istemci derlemesi emülatörde henüz yeniden denenmedi.

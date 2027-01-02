@@ -16,7 +16,7 @@ stories kaydı id,user_id,level,topic,source_language,target_language,source_tex
 
 ## Ekranlar ve kullanıcı akışları
 
-/stories/generate başlığı Hikâye üret. 20 padding ile açıklama, İngilizce seviyesi A1/A2/B1/B2/C1, Hikâye konusu (160 sınırı, Örn. İstanbul’da kaybolan bir kedi), Hikâye dili ve Çeviri dili seçimleri yer alır. Varsayılanlar A1, English, Turkish. Kaynak seçenekleri English,Spanish,French,German,Italian; hedef Turkish,English,Spanish,French,German. Hikâye oluştur düğmesi /stories/generating ekranını açar. Bekleme metni Yapay zekâ hikâyeni hazırlıyor… olsun. Başarıda /stories/:id/read açılır.
+/stories/generate başlığı Hikâye üret. 20 padding ile açıklama, İngilizce seviyesi A1/A2/B1/B2/C1, Hikâye konusu (160 sınırı, Örn. İstanbul’da kaybolan bir kedi), Hikâye dili ve Çeviri dili seçimleri yer alır. Varsayılanlar A1, English, Turkish. Kaynak seçenekleri English,Spanish,French,German,Italian; hedef Turkish,English,Spanish,French,German. Hikâye oluştur düğmesi /stories/generating ekranını açar. Konu boşsa Bir konu gir.; diller aynıysa Hikâye ve çeviri dili farklı olmalı. Türkçe doğrulama mesajı göster ve üretim API isteği gönderme. Bekleme metni Yapay zekâ hikâyeni hazırlıyor… olsun. Başarıda /stories/:id/read açılır.
 
 Ortak görünüm için Material 3, #F7F7F2 arka plan ve #236B4A vurgu kullan. ScreenFrame başlığı ve gövdeyi düzenler. Ağ çağrısında yükleniyor, boş, hata ve başarı durumlarını ayrı göster. Metinleri kaydırılabilir tut, ikon düğmelerine açıklama ekle.
 
@@ -55,7 +55,7 @@ learner/admin üretim, test ve kişisel ilerleme kontrollerini görür. Özel hi
 
 ## Doğrulama ve hata davranışı
 
-Boş konuda Bir konu gir. mesajı göster. Üretim hatasında ErrorPanel ve aynı istekle Tekrar dene sun. Okuyucu yükleme hatasını yeniden dene ile göster. Konum kaydı başarısızsa mesaj ver. Testte tüm sorular yanıtlanmadan Devam etmeden önce her soruyu yanıtla. mesajı göster. Gönderim sırasında butonu kilitle.
+Boş konuda Bir konu gir.; aynı kaynak/hedef dilde Hikâye ve çeviri dili farklı olmalı. mesajını göster. Her iki durumda üretim isteği gönderme. Üretim hatasında ErrorPanel ve aynı istekle Tekrar dene sun. Okuyucu yükleme hatasını yeniden dene ile göster. Konum kaydı başarısızsa mesaj ver. Testte tüm sorular yanıtlanmadan Devam etmeden önce her soruyu yanıtla. mesajı göster. Gönderim sırasında butonu kilitle.
 
 ## Modüller arası ilişkiler
 
@@ -67,7 +67,7 @@ StoryGeneratorScreen, StoryGeneratingScreen, StoryReaderScreen, StoryQuizScreen,
 
 ## Test senaryoları
 
-A2 ve farklı dillerle üret → okuyucu. Boş konu veya aynı diller → doğrulama hatası. Üretim hatası → tekrar dene. Konumu kaydet ve yeniden aç → konum geri gelir. Eksik cevap → gönderim yok. Tam cevap → /stories/:id/result ve sunucu puanı. Yer imi → başarı mesajı.
+A2 ve farklı dillerle üret → okuyucu. Boş konu veya aynı diller → Türkçe doğrulama hatası ve üretim POST'u yok. Üretim hatası → tekrar dene. Konumu kaydet ve yeniden aç → konum geri gelir. Eksik cevap → gönderim yok. Tam cevap → /stories/:id/result ve sunucu puanı. Yer imi → başarı mesajı.
 
 ## Kabul ölçütleri
 

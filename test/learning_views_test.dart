@@ -162,6 +162,26 @@ void main() {
     expect(find.text('A1'), findsOneWidget);
   });
 
+  testWidgets('story generator rejects identical languages in Turkish', (
+    tester,
+  ) async {
+    final requests = <RequestOptions>[];
+    await tester.pumpWidget(
+      testView(const StoryGeneratorScreen(), {}, requests: requests),
+    );
+    await tester.enterText(find.byType(TextField), 'A lost cat');
+    await tester.tap(find.byType(DropdownButtonFormField<String>).at(2));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Hikâye oluştur'));
+    await tester.pump();
+
+    expect(find.text('Hikâye ve çeviri dili farklı olmalı.'), findsOneWidget);
+    expect(requests, isEmpty);
+  });
+
   testWidgets('sharing updates the detail after a successful response', (
     tester,
   ) async {

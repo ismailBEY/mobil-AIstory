@@ -209,6 +209,10 @@ class _StoryGeneratorScreenState extends State<StoryGeneratorScreen> {
               showMessage(context, 'Bir konu gir.');
               return;
             }
+            if (_sourceLanguage == _targetLanguage) {
+              showMessage(context, 'Hikâye ve çeviri dili farklı olmalı.');
+              return;
+            }
             context.push(
               '/stories/generating',
               extra: {
