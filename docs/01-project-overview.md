@@ -76,4 +76,5 @@
 - Android emülatöründe giriş, Gemini ile hikâye üretimi, kitaplık ve quiz/XP akışı kullanıcı tarafından doğrulandı. Release AAB 50.2 MB üretildi ve imzası kontrol edildi.
 - Flutter testleri 48/48, backend testleri 16/16 geçti. Son CI kod koşuları Android, backend ve iOS işleri için başarılıdır.
 - Emülatörde canlı admin kullanıcı arama/rol görüntüleme/moderasyon ve normal hesapta yönetim erişim kısıtı doğrulandı. Üretim formu, kitaplık araması ve profil adı doğrulamaları da kullanıcı tarafından kontrol edildi.
-- Açıklar: tam ekran/rol responsive-error-empty kabul matrisi, kullanılmayan iki izin için karar, auth/AI rate limit ve web hedeflenirse CORS allowlist, son prompt setiyle bağımsız kör yeniden üretim. Mağaza gönderimi ve iOS gerçek cihaz testi hedef kapsam dışı/opsiyoneldir.
+- Ek doğrulama: tüm ekran×rol×durum×boyut kombinasyonlarının matrisi ve son promptlarla kör yeniden üretim henüz yapılmadı; bunlar temel teslim maddelerine ek kanıttır. Canlı internet kesintisi testi atlandı, fake API hata/tekrar deneme testleri geçti.
+- Ek sertleştirme: kullanılmayan iki izin için karar, auth/AI rate limit ve web hedeflenirse CORS allowlist. Mağaza gönderimi ve iOS gerçek cihaz testi hedef kapsam dışı/opsiyoneldir.
