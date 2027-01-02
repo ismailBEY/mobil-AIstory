@@ -6,7 +6,7 @@ En az 15 şartını aşmak için 21 ayrı rota uygulanmıştır. Ayrı görünü
 |---:|---|---|---|
 | 1 | `/login` | Public | Giriş |
 | 2 | `/register` | Public | Hesap oluşturma |
-| 3 | `/dashboard` | Auth | Son etkinlik ve hızlı başlangıç |
+| 3 | `/dashboard` | Auth | Oturum özeti ve role göre hızlı eylemler |
 | 4 | `/stories/generate` | `story:create` | Seviye/konu/dil formu |
 | 5 | `/stories/generating` | `story:create` | Üretim/loading/iptal durumu |
 | 6 | `/stories/:id/read` | Sahip veya herkese açık hikâye | Çift dilli okuyucu ve okuma konumu |

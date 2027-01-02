@@ -26,6 +26,11 @@ Her görev, bağımsız uygulanabilir bir teknik sözleşme olmalıdır. Ortak k
 - Her durum değişiminin sahibi ve tetikleyicisi tanımlanır. Başarısız işlemde korunacak veri belirtilir.
 - Ortak kuralları bağlantıyla paylaş. Göreve özgü davranışları ilgili promptta açıkla. Aynı sözleşmeyi tekrar etme.
 - Testin çalıştırılması ile planlanmasını ayır. Canlı API, örnek veri ve görsel kontrol sonuçlarını ayrı kaydet.
+- Aynı izin/API/tema sözleşmesini her görevde kopyalama; ortak belgeye bağlan ve yalnız göreve özgü rol/eylemleri belirt.
+- Uygulanmış davranış ile yeniden üretim için zorunlu hedefi ayır. Hedef henüz kodda yoksa `açık fark` olarak yaz; tamamlandı gibi sunma.
+- Her endpoint grubu için başarı HTTP kodu/JSON şekli ile ortak 400/401/403/404/5xx hata biçimini ver; endpoint'in özel hata kodu varsa ayrıca göster. Yanıt alan adları gerçek backend'le aynı olmalı.
+- Sürücü, AI sağlayıcısı, secret konumu, cihaz adresi ve deploy ortamını ayır. İstemciye DB credential veya AI key koyma.
+- Bir değişiklik ortak sözleşmeyi etkilerse ilgili modül, görev promptu, API/ekran/state sözleşmesi ve izlenebilirlik satırını aynı turda güncelle.
 
 ## Şablon
 Yeni görevlerde docs/prompts/_template.md kullanılır. Modül belgeleri kapsamı ve bağımlılıkları taşır. Görev promptu uygulama sözleşmesini taşır. Çelişkilerde docs/13-independent-reproduction.md içindeki öncelik kuralı uygulanır.
@@ -43,3 +48,12 @@ Yeni görevlerde docs/prompts/_template.md kullanılır. Modül belgeleri kapsam
 ## Ortak sözleşme bağlantıları
 
 Her görev ve modül docs/16-api-examples.md, docs/17-screen-contracts.md, docs/18-state-contracts.md ve docs/19-production-sequence.md belgelerine bağlanır. Örnek JSON alanları, ekran ağacı, durum sahibi ve görev ön koşulları birbiriyle uyumlu tutulur. Yeni bir davranış eklendiğinde ilgili görev ve modül birlikte güncellenir.
+
+## Projeye ait sabit teknik kararlar
+
+- Mobil: Flutter/Dart, Material 3 (`material_ui`), Riverpod, Dio, Flutter Secure Storage ve GoRouter. Tema/rota/state ayrıntısı ortak sözleşmelerde tanımlanır.
+- Backend: Node.js/Express; JWT Bearer ve merkezi izin middleware'i. SQLite yerel kullanım, Postgres uzak/üretim kullanımı içindir; veri API'si istemciye açılmaz.
+- Hikâye üretimi backend'de seçilir: `STORY_PROVIDER=ollama|gemini`. Ollama için `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS`; Gemini için `GEMINI_API_KEY` ve isteğe bağlı `GEMINI_MODEL`. Flutter yalnız `/api` servisini çağırır.
+- Uzak teslim: Render web service + Supabase Postgres. `DATABASE_URL`, JWT secret ve model key yalnız backend secret ortamında tutulur. Flutter `API_BASE_URL` alır.
+- İçerik: 12–15 kaynak/hedef cümle çifti, beş farklı anlama sorusu, her soruda dört seçenek/tek doğru cevap, hedef dilde kısa özet ve üç bilgi maddesi. Vocabulary cards ve sentence-structure/grammar kategori ekranları kapsam dışıdır.
+- Test kanıtı ortamla etiketlenir: otomatik test, yerel servis, canlı API/model, Android emülatör, release signature ve mağaza yüklemesi birbirinin yerine geçmez.

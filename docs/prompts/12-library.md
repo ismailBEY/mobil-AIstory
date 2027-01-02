@@ -46,8 +46,11 @@ GET /api/stories → [{"id":12,"topic":"A lost cat","level":"A2","source_text":"
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+learner/admin kişisel kitaplığa erişir. Paylaşım ve silme hikâye sahibiyle sınırlıdır; admin rolü gizli hikâye owner/shared sorgu kuralını atlamaz.
 ## Doğrulama ve hata davranışı
 
 Liste yükleniyor → kaynak liste hazır. Arama veya seviye değişimi → yerel filtre → sonuç veya eşleşme yok. Paylaşım ve silmede bekleme → başarıda yenile, hatada mevcut görünüm.

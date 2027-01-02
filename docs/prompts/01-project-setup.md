@@ -46,8 +46,11 @@ GET /api/health → {"status":"ok"}. Özellik istekleri ortak istemciden geçer.
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+Bu görevde signed-out kullanıcı /login ve /register görür. learner/admin için beş alt sekme; viewer/editor için Ana Sayfa, Keşfet ve Profil göster. Route guard backend izninin yerine geçmez.
 ## Doğrulama ve hata davranışı
 
 Router oturum değişiminde yeniden değerlendirilir. loading → splash, signedOut → login, signedIn → dashboard. Sekme değişimi yeni oturum oluşturmaz.

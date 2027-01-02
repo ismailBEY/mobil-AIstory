@@ -34,8 +34,11 @@ Widget testi örnek API kullanır. Canlı model testi ayrıca ve ayrı test veri
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+Dört rolü ayrı fixture ile sınar. Menü gizlemesini değil API 200/403/404 ve owner/shared sınırlarını doğrula. Canlı API/model testini sahte yanıt testinden ayrı raporla.
 ## Doğrulama ve hata davranışı
 
 Test düzeneği → örnek veya canlı ortam seçimi → çalıştırma → gözlenen sonuç. Başarısız testte beklenen ve gözlenen değerleri kaydet. Çalıştırılmayan senaryoyu ayrı işaretle.

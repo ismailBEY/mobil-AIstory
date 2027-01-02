@@ -340,3 +340,13 @@ Docker volume'daki SQLite veritabanı yedeklenip kuru denemede sayıldı. Dört 
 - Mevcut API'deki kullanılmayan `story:moderate`/`user:update` izinleri, tamamlanmamış tam ekran durum matrisi, kör yeniden üretim ve auth/AI rate limit (web varsa CORS allowlist) açık iş olarak bırakıldı; uygulanmış gibi gösterilmedi.
 - Öğrenci proje adı, açıklaması ve GitHub bağlantısının ders Excel'ine girildiği kullanıcı tarafından tamamlandı olarak bildirildi; Excel dosyası depo dışında tutulur.
 - Bu tur yalnız dokümantasyon değişikliğidir; uygulama kodu veya testler çalıştırılmadı. Son kaydedilen çalıştırmalar: 47 Flutter testi ve 16 backend testi geçti.
+
+## Uçtan uca teknik prompt denetimi — 2027-01-02
+
+- Tüm 13 numaralı görev promptu ve dokuz modül gerçek `lib/`, `server/`, `supabase/`, Render ve CI sözleşmeleriyle karşılaştırıldı. Her görevde standarttaki 14 zorunlu başlığın bulunduğu denetlendi.
+- Prompt 03 giriş/kayıt başlıkları netleştirildi. Her görevin rol sınırı, merkezi izin sözleşmesine bağlandı ve göreve özgü hale getirildi; viewer/editor'a verilmeyen kişisel rapor/ayar/bildirim erişimleri temizlendi.
+- API belgelerinde profil resmi rotası, kayıt yanıtı/token davranışı, admin kullanıcı sayfalaması ve roles string biçimi, yorum GET alanları, leaderboard unvan tipi, beş soru/dört seçenek quiz akışı ve tam sonuç örnekleri backend ile eşitlendi.
+- Dashboard'ın oturum snapshot'ı kullanması; raporun oluşturulan hikâye sayması; puanın sunucuda hesaplanması; Ollama/Gemini ve local/Render ortam ayrımı ortak standartta belirginleştirildi. Kelime kartları ve cümle yapısı/gramer kategorileri dış kapsam olarak korundu.
+- Ortak ekran/durum sözleşmeleri ile dashboard, reporting ve community modüllerindeki çelişkiler giderildi. Bozuk `undefined` modül başlığı kaldırıldı.
+- `git diff --check` ve 13 prompt için zorunlu başlık kontrolü geçti. Uygulama kodu değişmedi; bu dokümantasyon turunda Flutter/backend testleri çalıştırılmadı. Önceden kaydedilmiş 47 Flutter ve 16 backend testi sonucu bu değişikliklerin testi değildir.
+- Açık proje işleri aynı kaldı: tüm ekranların tam hata/boş/responsive kabul matrisi, canlı admin/moderasyon doğrulaması, kullanılmayan izin kararları, rate limit/CORS güvenliği ve güncel promptlarla kör yeniden üretim.

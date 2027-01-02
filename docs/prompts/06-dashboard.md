@@ -46,8 +46,11 @@ Ana sayfa ayrı istek yapmaz. GET /api/auth/me veya giriş yanıtındaki user {"
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+learner/admin beş hızlı eylemi; viewer/editor Keşfet ve Lider tablosu eylemlerini görür. XP/seviye/seri oturum kullanıcısından gelir; dashboard için ayrı hesaplama veya endpoint ekleme.
 ## Doğrulama ve hata davranışı
 
 Oturum yüklenirken splash gösterilir. Oturum hazır olduğunda kartları role göre oluştur. Kart dokunuşu hedef rotaya gider. Geri dönünce güncel oturum özeti gösterilir.

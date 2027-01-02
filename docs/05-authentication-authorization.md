@@ -4,16 +4,18 @@
 
 | Rol | Amaç | Örnek izinler |
 |---|---|---|
-| `admin` | Sistem yönetimi | users/roles yönetimi, tüm hikâyeleri denetleme, rapor okuma |
-| `editor` | Topluluk içerik sorumlusu | paylaşılan hikâye/yorum okuma ve moderasyon |
-| `learner` | Varsayılan uygulama kullanıcısı | kendi hikâyesini üretme, okuma, test, yorum ve yer imi |
-| `viewer` | Salt okunur erişim | herkese açık hikâyeleri ve rapor özetini okuma |
+| `admin` | Sistem yönetimi ve öğrenme | Seed edilen izin kataloğunun tamamı; uygulama ve yönetim rotaları |
+| `editor` | Topluluk moderasyonu | `story:read:public`, `story:moderate`, `comment:moderate`, `leaderboard:read` |
+| `learner` | Varsayılan öğrenen | Kendi hikâyesini üretme/okuma/düzenleme/silme/paylaşma, quiz, yer imi, ilerleme, yorum, profil, bildirim, rapor ve lider tablosu |
+| `viewer` | Salt okunur topluluk erişimi | `story:read:public`, `leaderboard:read`; kişisel rapor ve öğrenme yazma işlemleri yok |
 
 Kayıt olan herkese `learner` atanır. Admin rolü public API üzerinden atanamaz; yalnızca güvenilir seed/komut satırı bootstrap'i veya yetkili admin işlemi ile verilir.
 
 ## İzin kataloğu
 
 `story:create`, `story:read:own`, `story:read:public`, `story:update:own`, `story:delete:own`, `story:share`, `quiz:submit`, `bookmark:manage:own`, `progress:manage:own`, `comment:create`, `comment:moderate`, `profile:read:own`, `profile:update:own`, `notification:read:own`, `report:read:own`, `user:read`, `user:update`, `role:read`, `role:assign`, `story:moderate`.
+
+Gerçek başlangıç atamaları `server/db.js` içindeki `permissionsByRole` tablosuyla tanımlıdır. `story:moderate` ve `user:update` katalogda seed edilir, fakat mevcut HTTP rotalarında kullanılmaz. Bunları çalışan özellik gibi göstermeyin. Admin'in sahiplik filtresini geçebildiği varsayılmamalıdır; hikâye sorguları hâlâ owner/shared koşulunu uygular.
 
 ## Akışlar
 
@@ -32,3 +34,5 @@ Kayıt olan herkese `learner` atanır. Admin rolü public API üzerinden atanama
 - Learner admin rolü atamaya çalışır: 403.
 - Viewer içerik oluşturma/silme/yorum gönderme dener: 403.
 - Admin rolü backend'den kaldırıldıktan sonra önceki token ile yönetim çağrısı: 403.
+- Menü görünürlüğü istemci kolaylığıdır; API her çağrıda rol/izin ve kullanıcı sahipliğini ayrıca doğrular.
+- Editor ve viewer için kişisel `/user/report`, `/user/settings` ve `/user/notifications` rotaları erişilemez; learner/admin için açıktır.

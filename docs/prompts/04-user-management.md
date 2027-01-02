@@ -46,8 +46,11 @@ GET /api/user/settings → {"preferred_level":"B1","native_language":"Turkish","
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+Profil ve ayarlar yalnız learner/admin ekranlarında düzenlenir. Her istek oturum sahibinin kaydını değiştirir; avatar yollarını API sözleşmesindeki gerçek rotalardan seç.
 ## Doğrulama ve hata davranışı
 
 Ayarlar yükleniyor → form hazır → değiştirildi → kaydediliyor. Başarıda sunucu değerlerini yeniden al. Hata halinde değiştirilen alanları koru. Profil düzenlemesi başarıda geri döner.

@@ -61,7 +61,7 @@ Hikâye üretimi stories kayıtlarını, quiz tamamlanması quiz_attempts ve XP 
 
 ## Mimari ve kodlama kuralları
 
-ActivityReportScreen account_screens.dart içinde Future.wait ile iki yanıtı alır. Tarihte shared.dart prettyDate kullan. Başlık ve API sayım anlamını birlikte güncelle.
+ActivityReportScreen account_screens.dart içinde Future.wait ile iki yanıtı alır. Tarihte shared.dart prettyDate kullan. İki isteğin birisi hata verirse ekranın ortak yüklemesi hata durumuna geçer. Başlık ve API sayım anlamını birlikte güncelle.
 
 ## Test senaryoları
 
@@ -88,7 +88,7 @@ Ortak görünüm, kaynak sınırı ve doğrulama kuralları için [bağımsız �
 Bu modülün görevi [görev promptu](../prompts/09-reporting.md) ile yürütülür. [Kod standardı](../15-coding-standards.md) ve [UI/UX kuralları](../10-ui-ux-guidelines.md) ortaktır.
 
 **Sorumluluk:** ActivityReportScreen account_screens.dart içinde rapor ve son testleri birleştirir.
-**Yöntemler:** loadReport, formatLocalDate. GET /user/report ve GET /user/quiz-attempts yanıtlarını birlikte bekle.
+**Yöntemler:** loadReport, prettyDate. GET /user/report ve GET /user/quiz-attempts yanıtlarını birlikte bekle; ikisinden biri başarısızsa ortak tekrar deneme göster.
 **Görünüm:** Özet kartı Bu hafta oluşturulan hikâye, Tamamlanan test, Toplam XP, Günlük seri sırasındadır. Altında Son testler, konu, tarih ve doğru/toplam bulunur. En çok 10 satır.
 **Veri:** storiesThisWeek son 7 günde oluşturulan hikâyeler, quizzesThisWeek tamamlanan testlerdir. xp ve streak sunucudan alınır.
 **Kabul:** Okuma konumu değişince oluşturma sayısı değişmez. Boş geçmişte özet kalır. İsteklerden biri başarısızsa tekrar dene göster.

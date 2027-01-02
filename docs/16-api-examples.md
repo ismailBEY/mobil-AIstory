@@ -1,6 +1,6 @@
 # API örnekleri
 
-Yollar /api köküne göre yazılmıştır. Yöntem ve erişim tablosu [API sözleşmesindedir](06-api-contracts.md). Aşağıdaki kimlikler ve metinler örnektir. Yanıtlar tüketici için gerekli alanları gösterir ve kısaltılmıştır. Boş yanıt örneği, gövdeye bağımlı olunmayan işlemi belirtir. Gerçek hikâye ve quiz beş soru içerir; tek sorulu örnek yalnız veri biçimini gösterir. Uygulama puanı sunucudan alır.
+Yollar /api köküne göre yazılmıştır. Yöntem ve erişim tablosu [API sözleşmesindedir](06-api-contracts.md). Aşağıdaki kimlikler ve metinler temsilidir. Yanıt örnekleri gerçek backend alan ve şekillerini kullanır; kısaltma açıkça belirtilir. Hikâye quiz'i beş soru içerir ve puanı sunucu hesaplar.
 
 ## Giriş ve profil
 
@@ -17,7 +17,7 @@ Yollar /api köküne göre yazılmıştır. Yöntem ve erişim tablosu [API söz
 }
 ```
 
-Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısaltılmış örnekte gösterilmeyen gövdeye dayanmaz.
+ HTTP 201 yanıtı: `{"message":"User registered successfully","userId":7,"roles":["learner"]}`. Kayıt token üretmez; kullanıcı giriş ekranına yönlendirilir.
 
 ### POST /auth/login
 
@@ -85,7 +85,7 @@ Başarılı yanıtın örnek alanları
 }
 ```
 
-Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısaltılmış örnekte gösterilmeyen gövdeye dayanmaz.
+Başarılı yanıt: `{"message":"Settings updated"}`. Sonraki açılışta ayarlar GET ile yeniden okunur.
 
 ### PATCH /user/profile
 
@@ -97,7 +97,15 @@ Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısalt
 }
 ```
 
-Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısaltılmış örnekte gösterilmeyen gövdeye dayanmaz.
+Başarılı yanıt: `{"message":"Profile updated"}`. Ardından `/auth/me` çağrısıyla oturumdaki kullanıcı görünümü yenilenir.
+
+### PATCH /user/profile-picture
+
+```json
+{"avatar":"data:image/png;base64,<image-data>"}
+```
+
+Başarı yanıtı `{"message":"Profile picture updated"}` olur. Silmek için `DELETE /user/profile-picture` çağrılır; yanıt `{"message":"Profile picture deleted"}` biçimindedir.
 
 ## Hikâye ve öğrenme
 
@@ -176,7 +184,7 @@ Başarılı yanıtın örnek alanları
 }
 ```
 
-Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısaltılmış örnekte gösterilmeyen gövdeye dayanmaz.
+Başarılı yanıt: `{"message":"Story shared","changes":1}`. Paylaşımı kapatınca `message` değeri `Story unshared` olur.
 
 ### GET /stories/12/questions
 
@@ -184,28 +192,11 @@ Başarılı yanıtın örnek alanları
 
 ```json
 [
-  {
-    "id": 31,
-    "question": "What did the cat do?",
-    "options": [
-      {
-        "id": 41,
-        "label": "It ran."
-      },
-      {
-        "id": 42,
-        "label": "It slept."
-      },
-      {
-        "id": 43,
-        "label": "It ate."
-      },
-      {
-        "id": 44,
-        "label": "It hid."
-      }
-    ]
-  }
+  {"id":31,"question":"Where did Mia find the cat?","language":"English","options":[{"id":41,"label":"Near the park"},{"id":42,"label":"At school"},{"id":43,"label":"In a shop"},{"id":44,"label":"At home"}]},
+  {"id":32,"question":"Why did Mia give the cat a towel?","language":"English","options":[{"id":45,"label":"It was hungry"},{"id":46,"label":"It was cold and wet"},{"id":47,"label":"It was asleep"},{"id":48,"label":"It was noisy"}]},
+  {"id":33,"question":"What did Mia see on the collar?","language":"English","options":[{"id":49,"label":"A blue ribbon"},{"id":50,"label":"A small bell"},{"id":51,"label":"A phone number"},{"id":52,"label":"A photo"}]},
+  {"id":34,"question":"What did the man bring?","language":"English","options":[{"id":53,"label":"A red box"},{"id":54,"label":"A towel"},{"id":55,"label":"A bowl"},{"id":56,"label":"A blue bag"}]},
+  {"id":35,"question":"What is the main idea?","language":"English","options":[{"id":57,"label":"Mia helped a lost cat find its owner"},{"id":58,"label":"Mia bought a cat"},{"id":59,"label":"A man lost a bag"},{"id":60,"label":"A cat went to school"}]}
 ]
 ```
 
@@ -220,7 +211,7 @@ Başarılı yanıtın örnek alanları
 }
 ```
 
-Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısaltılmış örnekte gösterilmeyen gövdeye dayanmaz.
+Başarılı yanıt: `{"storyId":12,"lastPosition":120,"completed":false}`. GET çıktısında konum alanı `last_position` adını taşır.
 
 ### POST /stories/12/quiz-attempts
 
@@ -229,10 +220,11 @@ Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısalt
 ```json
 {
   "answers": [
-    {
-      "questionId": 31,
-      "optionId": 41
-    }
+    {"questionId":31,"optionId":41},
+    {"questionId":32,"optionId":46},
+    {"questionId":33,"optionId":51},
+    {"questionId":34,"optionId":56},
+    {"questionId":35,"optionId":57}
   ]
 }
 ```
@@ -242,10 +234,10 @@ Başarılı yanıtın örnek alanları
 ```json
 {
   "attemptId": 9,
-  "score": 1,
+  "score": 5,
   "total": 5,
-  "percent": 20,
-  "xpEarned": 0
+  "percent": 100,
+  "xpEarned": 20
 }
 ```
 
@@ -259,7 +251,7 @@ Başarılı yanıtın örnek alanları
 }
 ```
 
-Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısaltılmış örnekte gösterilmeyen gövdeye dayanmaz.
+Başarılı yanıt: `{"storyId":12,"bookmarked":true}`. Aynı yer imini tekrar eklemek ikinci kayıt üretmez.
 
 ## Topluluk ve raporlama
 
@@ -286,9 +278,11 @@ Başarılı yanıtın örnek alanları
 [
   {
     "id": 31,
+    "story_id": 12,
+    "user_id": 7,
     "username": "deniz",
     "body": "Güzel",
-    "status": "visible"
+    "created_at": "2026-12-31T10:00:00Z"
   }
 ]
 ```
@@ -303,7 +297,7 @@ Başarılı yanıtın örnek alanları
 }
 ```
 
-Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısaltılmış örnekte gösterilmeyen gövdeye dayanmaz.
+HTTP 201 yanıtında `id,story_id,user_id,body,created_at` bulunur. Örnek: `{"id":31,"story_id":12,"user_id":7,"body":"Güzel","created_at":"2026-12-31T10:00:00Z"}`.
 
 ### PATCH /comments/31/moderation
 
@@ -315,7 +309,7 @@ Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısalt
 }
 ```
 
-Başarıda ilgili görünümü yenile veya sonraki adıma geç. İstemci kısaltılmış örnekte gösterilmeyen gövdeye dayanmaz.
+Başarılı yanıt: `{"id":31,"status":"hidden"}`. Yalnız `visible` ve `hidden` değerleri kabul edilir.
 
 ### GET /leaderboard
 
@@ -325,7 +319,7 @@ Başarılı yanıtın örnek alanları
 [
   {
     "username": "deniz",
-    "rank": 1,
+    "rank": "Gezgin",
     "xp": 120
   }
 ]
@@ -396,13 +390,13 @@ Başarılı yanıtın örnek alanları
 
 ```json
 {
+  "page": 1,
+  "limit": 50,
   "users": [
     {
       "id": 12,
       "username": "deniz",
-      "roles": [
-        "learner"
-      ]
+      "roles": "learner"
     }
   ]
 }
@@ -437,6 +431,8 @@ Başarılı yanıtın örnek alanları
 
 GET /stories/:id/progress son konumu, DELETE /stories/:id silme sonucunu, PATCH /stories/:id konu güncellemesini, GET/DELETE /user/bookmarks yer imlerini, PATCH /user/change-password parola değişimini, GET /admin/roles rol ve izin kataloğunu sağlar. GET /health servis durumunu döndürür. Ayrıntılı görev davranışları ilgili prompttadır.
 
+Başarı yanıtları: `POST /user/bookmarks` → `{"storyId":12,"bookmarked":true}`; `DELETE /user/bookmarks/12` → `{"storyId":12,"bookmarked":false,"changes":1}`; `PUT /stories/12/progress` → `{"storyId":12,"lastPosition":120,"completed":false}`; `PATCH /stories/12` → `{"id":12,"topic":"The lost cat"}`; `DELETE /stories/12` → `{"message":"Story deleted successfully","changes":1}`. `PATCH /user/settings` → `{"message":"Settings updated"}`.
+
 ## Hata ve eksik veri
 
 400 alan doğrulamasında form açık kalır. 401 oturum gerektirir. 403 işlem izni olmadığını, 404 kaynağın bulunamadığını gösterir. 5xx ve bağlantı hatasında kullanıcıya yeniden deneme sunulur. Örnek hata gövdesi
@@ -444,6 +440,8 @@ GET /stories/:id/progress son konumu, DELETE /stories/:id silme sonucunu, PATCH 
 ```json
 {"error":"Could not update"}
 ```
+
+Yaygın örnekler: yetkisiz `401 {"error":"Token is not valid"}`, izin yok `403 {"error":"Forbidden","permission":"story:create"}`, bulunamadı `404 {"error":"Story not found"}`, model/üretim kullanılamıyor `503 {"error":"Hikâye üretimi başarısız. Seçili AI sağlayıcısının bağlantısını ve ayarlarını kontrol edin."}`. Bazı doğrulama hataları endpoint'e özgü İngilizce veya Türkçe mesaj döndürebilir; mobil arayüz bunları kullanıcıya anlaşılır Türkçe sunar.
 
 Hata metni farklı veya gövde boş olabilir. İstemci durum koduna göre Türkçe mesaj gösterir. Zorunlu id yoksa ayrıntı eylemi açılmaz. is_shared ve notifications_enabled için 0/1 ve boolean değerlerini dönüştür. Tarih eksikse — göster. Başarısız yazmada taslak ve önceki görünüm korunur. Yanıt anahtarı soru okuma yanıtında bulunmaz.
 

@@ -34,8 +34,11 @@ GET /api/health → {"status":"ok"}. Sağlık yanıtından sonra giriş ve hikâ
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+Release ve deploy adımları rol verisini değiştirmez. Health, giriş, üretim ve quiz ayrı hesap/ortam kanıtlarıyla doğrulanır; secret veya kişisel kayıt loga yazılmaz.
 ## Doğrulama ve hata davranışı
 
 Derleme → cihaz kurulumu → uygulama açılışı → API yanıtı. Her aşamayı ayrı kaydet. Uzak adres veya cihaz yoksa ilgili aşama bekliyor kalır.

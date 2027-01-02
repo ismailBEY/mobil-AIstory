@@ -43,11 +43,11 @@ Ana sayfa doğrudan ayrı istek yapmaz. AuthController oturum kullanıcısını 
 ### Gezinme örneği
 - Yeni hikâye üret → /stories/generate, Kitaplığım → /library, Topluluğu keşfet → /explore.
 - Etkinlik raporu → /activity ve Lider tablosu → /leaderboard ek sayfa olarak açılır.
-- viewer rolünde üretim, kitaplık ve etkinlik raporu kartları görünmez. XP verisi eksikse 0, seviye eksikse A1 kullan.
+- viewer/editor rollerinde üretim, kitaplık ve etkinlik raporu kartları görünmez. XP verisi eksikse 0, seviye eksikse A1 kullan.
 
 ## Roller ve erişim
 
-learner/admin tüm kartları görür. viewer/editor üretim, kitaplık ve kişisel rapor kartlarını görmez. Alt menü de aynı rol ayrımını izler.
+learner/admin tüm kartları görür. viewer/editor üretim, kitaplık ve kişisel rapor kartlarını görmez. Alt menüde Ana Sayfa, Keşfet ve Profil kalır. Dashboard auth user snapshot'ı dışında API isteği yapmaz.
 
 ## Doğrulama ve hata davranışı
 

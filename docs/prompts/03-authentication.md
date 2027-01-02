@@ -24,7 +24,7 @@ SessionUser: id int, username String, email String, roles List<String>, xp int, 
 
 68 dp tam genişlik kitap şeridi, ortalı 34 dp ikon. 28 dp sonra 34 sp iki satır başlık İngilizceyi / hikâyelerle keşfet. 12 dp sonra 15 sp açıklama.
 
-### /login
+### Giriş alanları
 
 `Column → kullanıcı adı veya e-posta → şifre → Giriş yap → kayıt bağlantısı`
 
@@ -34,7 +34,7 @@ Açıklama Seviyene uygun hikâyelerle her gün biraz daha ilerle. Alanlar 14 dp
 
 `Aynı form → kullanıcı adı → e-posta → şifre → Hesap oluştur`
 
-Yeni bir sayfa aç. başlığı ve Hesabını oluştur, öğrenme yolculuğuna başla. açıklaması. Başarıda /login ve SnackBar.
+Kayıt modunda başlık `Yeni bir sayfa aç.`, açıklama `Hesabını oluştur, öğrenme yolculuğuna başla.` olur. Başarıda parola alanını temizle, `/login` moduna dön ve kayıt başarılı mesajı göster.
 
 ## İş kuralları
 
@@ -46,8 +46,11 @@ POST /api/auth/register {"username":"deniz","email":"deniz@example.com","passwor
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+Register yalnız learner rolünü verir. Login kullanıcı adı veya e-posta kabul eder. Token auth_token anahtarıyla secure storage içinde saklanır; login/register çağrısına eski token eklenmez. Çıkış tokenı siler.
 ## Doğrulama ve hata davranışı
 
 Form boş → yerel doğrulama → gönderiliyor → başarı veya hata. Hata halinde alanlar korunur. Oturum geri yüklemede bağlantı hatası yeniden denemeye, geçersiz oturum girişe gider.

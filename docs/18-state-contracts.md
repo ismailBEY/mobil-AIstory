@@ -15,7 +15,7 @@ Her ekranın yükleme durumu idle → loading → data, empty veya error olur. Y
 | Sahip | Alanlar ve ilk değer | Olay ve geçiş |
 |---|---|---|
 | LoginScreen (initiallyRegistering ile kayıt modu) | form taslağı boş, submitting=false, error=null | Geçersiz formda istek yok. Gönderim true olur. Başarıda oturum akışına geç, hatada taslağı koru. finally ile submitting=false. |
-| DashboardScreen | stats=null, loading=true, error=null | İstatistik yüklenir. Hata kısa yolları kaldırmaz. Yenilemede mevcut kart korunur. |
+| DashboardScreen | oturum user snapshot'ı | `authControllerProvider` değişince username/xp/streak/preferred_level yeniden çizilir. Ayrı dashboard isteği yoktur; eksik alanlar Öğrenci/0/0/A1 olur. |
 | StoryGeneratorScreen | level=A1, topic='', sourceLanguage=English, targetLanguage=Turkish | Alan değişimi yereldir. Geçerli gönderim taslağı StoryGeneratingScreen ekranına aktarır. |
 | StoryGeneratingScreen | requestStarted=false, error=null | Ekran açılışında bir POST başlat. Başarıda hikâye id ile okuyucuya geç. Hata aynı taslağı korur. Tekrar dene yeni bir istek başlatır. |
 | StoryReaderScreen | story=null, position=0, completed=false, bookmarkPending=false | Hikâye ve konumu ayrı yükle. Konum hatasında 0 kullan. Yerleşim bitince konumu sınırla. Konum kaydetme ve yer imi işlemlerinde başarı sonrası görünümü güncelle. Quiz öncesinde tamamlanma kaydını bekle. |
@@ -29,7 +29,7 @@ Her ekranın yükleme durumu idle → loading → data, empty veya error olur. Y
 | EditProfileScreen | username=mevcut ad, submitting=false | Boş ad gönderilmez. Başarıda oturumu yenile ve profile dön. Hatada taslak kalır. |
 | SettingsScreen | settings=null, draft=null, submitting=false | GET ile taslağı doldur. Değişiklik yalnız taslağı etkiler. PATCH başarısında güncel değerleri yükle. Hatada taslağı koru. |
 | NotificationsScreen | items=[], pendingId:int?=null | Listeyi yükle. Okunmamış satırda PATCH başlat. Başarıda satırı güncelle. Hatada önceki okuma durumu kalır. |
-| ActivityReportScreen | report=null, attempts=[], loading=true | Rapor ve test geçmişini yükle. Bir bölüm hata verirse diğerini göster ve hatalı bölüme tekrar dene sun. |
+| ActivityReportScreen | report=null, attempts=[], loading=true | Rapor ve test geçmişi için iki GET'i birlikte bekle. İkisinden biri başarısızsa yükleme hata durumuna geç ve her iki veriyi yeniden dene; eski data varsa yenileme hatasında onu koru. |
 | AdminUsersScreen | users=[], page=1, search='' | Arama ilk sayfaya döner. Sonraki sayfa mevcut aramayı kullanır. Eski arama yanıtı yeni sonucu değiştirmez. |
 | AdminUserRolesScreen | target=null, catalog=[], selected:Set<String>={}, submitting=false | Hedef ve katalog yüklenince seçimleri doldur. Kaydetme başarısında listeye dön. Hatada seçimleri koru. |
 

@@ -25,8 +25,8 @@ E-posta biçimini ve boş alanları doğrula. Başarıda mevcut oturum akışın
 ## Öğrenme
 
 ### /dashboard
-ScreenFrame → kaydırılabilir gövde → kullanıcı adıyla karşılama → ilerleme kartı (ikon, seviye, XP, seri) → Hızlı başlangıç başlığı → Hikâye oluştur, Kitaplık, Keşfet kartları → son etkinlik.
-Her kartta ikon, başlık, açıklama ve sağ ok bulunur. Kartlar ilgili rotayı açar. İstatistik hatası kısa yolları engellemez. Viewer için kişisel öğrenme eylemlerini gizle.
+ScreenFrame(title: English Stories) → ListView(padding:20) → `Merhaba, {username} 👋` → `Bugün kısa bir hikâyeyle İngilizce pratiği yap.` → açık yeşil ilerleme Card (34 dp ateş, `Öğrenme ilerlemen`, `{xp} XP · {streak} günlük seri`, sağda seviye) → hızlı eylem kartları.
+learner/admin kart sırası Yeni hikâye üret, Kitaplığım, Topluluğu keşfet, Etkinlik raporu, Lider tablosu; viewer/editor yalnız Topluluğu keşfet ve Lider tablosu görür. Kartlar auth user snapshot'ı kullanır, ayrı dashboard API isteği yapmaz. Her kartın leading ikonu, başlığı, açıklaması ve trailing chevron'ı vardır.
 
 ### /stories/generate
 ScreenFrame → Form → açıklama → seviye seçimi → konu alanı → kaynak dil → çeviri dili → Hikâye oluştur.

@@ -36,8 +36,11 @@ Bu görev yeni mobil API açmaz. GET /api/health → {"status":"ok"} yalnız haz
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+Dört rolü ve izinleri docs/05-authentication-authorization.md ile server/db.js eşleşecek şekilde idempotent seed et. Rol atamalarında birleşik tekilliği koru; kullanılmayan izinleri çalışan özellik gibi sunma.
 ## Doğrulama ve hata davranışı
 
 Başlatma bekliyor → şema hazır → servis hazır. Geçiş hata verirse hazır durumu yayınlanmaz. Tekrar çalıştırmada aynı başlangıç kayıtları korunur.

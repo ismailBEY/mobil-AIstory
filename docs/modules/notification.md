@@ -38,8 +38,6 @@ Sadece oturum sahibinin kayıtlarını göster. Başarılı okundu işleminden s
 
 GET /api/user/notifications bildirim dizisini döndürür. PATCH /api/user/notifications/12/read ilgili kaydı okundu olarak işaretler. İstek gövdesi gerekmez.
 
-### undefined
-
 ## Roller ve erişim
 
 learner/admin kişisel bildirim ekranını açar. Kayıtlar oturum sahibine aittir.

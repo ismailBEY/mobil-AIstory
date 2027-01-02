@@ -58,8 +58,11 @@ POST /api/stories/generate {"level":"A2","topic":"A lost cat","sourceLanguage":"
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+Üretim, quiz, yer imi ve ilerleme learner/admin içindir. viewer/editor yalnız erişebildiği paylaşılan metni okuyabilir; quiz ve kişisel ilerleme eylemleri gösterilmez. API her hikâyede owner/shared koşulunu denetler.
 ## Doğrulama ve hata davranışı
 
 Form hazır → üretim bekliyor → okuyucu veya hata. Okuyucuda konum yüklenir; kaydetme başarıyla bitince bildirim gösterilir. Tamamlandı kaydı → quiz → gönderiliyor → sonuç. Hata halinde seçimler korunur.

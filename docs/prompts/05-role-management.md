@@ -14,7 +14,7 @@ Ortak sözleşmeler için [API örnekleri](../16-api-examples.md), [ekran sözle
 
 ## Veri modelleri ve ilişkiler
 
-AdminUser: id int, username ve email String, roles rol kodları listesi. Role: code, name, description String, permissions List<String>. Seçim Set<String> olarak tutulur.
+AdminUser: id int, username/email String, roles API'de comma-separated String (ör. `learner,editor`) ve istemci modelinde trim edilerek List<String>. Role: code, name, description String, permissions List<String>. Seçim Set<String> olarak tutulur. GET users yanıtı `{page,limit,users}` biçimindedir; varsayılan limit 20, izinli 1–100.
 
 ## Ekranlar ve kullanıcı akışları
 
@@ -36,12 +36,15 @@ Doğrudan rota extra olmadan açılırsa kullanıcıyı sayfalı listede id ile 
 
 ## API ve veri iletişimi
 
-GET /api/admin/users?page=1&limit=50&search=deniz → {"users":[{"id":12,"username":"deniz","roles":["learner"]}]}. GET /api/admin/roles → code, name, description, permissions dizisi. PUT /api/admin/users/12/roles {"roleCodes":["learner","editor"]} → {"userId":12,"roles":["learner","editor"]}.
+GET /api/admin/users?page=1&limit=50&search=deniz → {"page":1,"limit":50,"users":[{"id":12,"username":"deniz","roles":"learner"}]}. GET /api/admin/roles → code, name, description, permissions dizisi. PUT /api/admin/users/12/roles {"roleCodes":["learner","editor"]} → {"userId":12,"roles":["learner","editor"]}.
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+Yalnız admin yönetim rotalarını görür. user:read, role:read ve role:assign izinlerini ayrı uygula. Yönetici kendi admin rolünü kaldıramaz (409).
 ## Doğrulama ve hata davranışı
 
 Liste yükleniyor → sonuç veya boş. Rol ekranı hedef ve katalog hazır olmadan kaydedilemez. Yerel seçim → kaydediliyor → başarıda geri dönüş. Hata halinde seçim korunur.

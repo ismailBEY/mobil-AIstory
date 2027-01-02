@@ -34,8 +34,11 @@ GET /api/user/report → {"storiesThisWeek":2,"quizzesThisWeek":1,"xp":120,"stre
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+Yalnız learner/admin kendi rapor ve quiz geçmişini görür. Viewer/editor için kişisel rapor çağrısı gönderilmez. storiesThisWeek oluşturulan hikâye sayısıdır.
 ## Doğrulama ve hata davranışı
 
 İki yanıt bekleniyor → ikisi hazırsa özet ve geçmiş. Bir istek başarısızsa hata ve yeniden deneme. Geçmiş boşsa özet görünür kalır.
@@ -51,7 +54,7 @@ learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullan�
 |---|---|---|
 | `lib/src/screens/account_screens.dart` | `ActivityReportScreen` | Özet ve son test listesini gösterir. |
 | `lib/src/screens/account_screens.dart` | `loadReport() → Future<void>` | Rapor ve test geçmişini birlikte yükler. |
-| `lib/src/screens/shared.dart` | `formatLocalDate(dynamic value) → String` | Geçerli tarihi dd.MM.yyyy, eksik tarihi — olarak biçimler. |
+| `lib/src/screens/shared.dart` | `prettyDate(dynamic value) → String` | Geçerli tarihi dd.MM.yyyy, eksik tarihi — olarak biçimler. |
 
 İmzalar yeni üretim için hedef sözleşmedir. Aynı sorumluluktaki yöntemleri ilgili sınıfta tut; ayrı bir global durum oluşturma. Widget geçici form durumunu, Riverpod ortak oturum durumunu yönetir. Asenkron işlem tamamlandığında widget hâlâ bağlıysa görünümü güncelle. Controller kaynaklarını dispose et.
 
@@ -65,7 +68,7 @@ learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullan�
 
 ### Uygulama ayrıntısı
 
-formatLocalDate UTC zamanını yerel tarihe dönüştürür. Örnek 2026-12-31T10:00:00Z için cihaz saat dilimi kullanılır. Rapor ve geçmiş Future.wait ile yüklenebilir. Başarısızlıkta önceki veri varsa hata bildirimiyle koru.
+prettyDate UTC zamanını cihazın yerel saat dilimine dönüştürür. Örnek 2026-12-31T10:00:00Z için yerel takvim gününü dd.MM.yyyy biçiminde göster. Rapor ve geçmiş Future.wait ile yüklenebilir. Başarısızlıkta önceki veri varsa hata bildirimiyle koru.
 
 ### Rapor durum sözleşmesi
 ReportSummary alanları storiesThisWeek:int, quizzesThisWeek:int, xp:int, streak:int, level:int. QuizAttempt alanları topic:String?, score:int, totalQuestions:int, completedAt:DateTime?. loadReport() → Future<ReportData> iki GET sonucunu birleştirir.

@@ -12,7 +12,7 @@ Ortak veri modeli docs/03-database-design.md, ekran envanteri docs/04-screen-inv
 
 ## Veri modelleri ve ilişkiler
 
-stories is_shared ile görünürlüğü taşır. story_comments id,story_id,user_id,body,status,created_at; yanıt username alanını içerir. Lider tablosu username,rank,xp alanlarını kullanır. Yorum durumu visible veya hidden olabilir.
+stories is_shared ile görünürlüğü taşır. story_comments tablosu id,story_id,user_id,body,status,created_at tutar. GET comments yalnız visible kayıtları `id,story_id,user_id,body,created_at,username` alanlarıyla döndürür; status alanı response'ta yoktur. Lider tablosu username, XP unvanı rank:String ve xp alanlarını taşır; ekrandaki sıra indeks + 1'dir.
 
 ## Ekranlar ve kullanıcı akışları
 

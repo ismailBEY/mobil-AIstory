@@ -41,7 +41,7 @@ Tek harfli belirsiz adlardan kaçın. Ekran sınıfı Screen, tekrar kullanılan
 | Okuma konumu | saveReadingProgress | kaydedilen konum |
 | Quiz | submitQuiz | sunucudan gelen sonuç |
 | Arama | applyStoryFilters | mevcut listeye birleşik filtre |
-| Tarih | formatLocalDate | dd.MM.yyyy veya — |
+| Tarih | prettyDate | dd.MM.yyyy veya — |
 
 Bunlar yeni uygulama için tutarlı ad önerileridir. Mevcut eşdeğer yöntem varsa onu kullan ve eşlemesini kaydet. Yöntem tek iş yapar. Dışarıdan gelen alanları dönüştürürken eksik değerleri açıkça ele al. Asenkron yöntemler Future döndürür, çağıran taraf hata ve beklemeyi işler. Widget yaşam süresi bittiyse görünümü güncelleme. Controller ve dinleyicileri dispose et.
 

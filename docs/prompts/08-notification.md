@@ -34,8 +34,11 @@ GET /api/user/notifications → [{"id":2,"type":"story_generated","payload_json"
 
 ## Roller ve erişim
 
-learner kişisel öğrenme işlemlerini, viewer paylaşılan içerikleri kullanır. editor yorum moderasyonu, admin yönetim ve öğrenme işlemlerini görür. Bu görevde yalnız kapsamına giren işlemleri aç. Kişisel veriler oturum sahibine aittir.
+Yetki kodları ve tam rol matrisi [kimlik doğrulama sözleşmesinde](../05-authentication-authorization.md) tanımlıdır. UI görünürlüğü backend authorization yerine geçmez. Her korumalı istek Bearer JWT, endpoint izni ve gerekiyorsa kullanıcı/kaynak sahipliğiyle doğrulanır.
 
+### Bu göreve özel rol sınırı
+
+Yalnız learner/admin kendi bildirimlerini listeler/okundu işaretler. Push/Firebase bu görevin parçası değildir. Olay türleri ve preference davranışı modülün bildirim olayları tablosundadır.
 ## Doğrulama ve hata davranışı
 
 Liste yükleniyor → dolu, boş veya hata. Okundu → bekliyor → yeniden yükleme. read_at dolunca düğme kalkar. PATCH hata verirse satır okunmamış kalır.
